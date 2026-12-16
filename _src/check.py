@@ -35,6 +35,7 @@ for url in urls:
         assert robots.can_fetch(agent, url)
     body = Path(url[len(base):]+'index.html').read_text()
     Document().feed(body)
+    assert body.count("gtm.js?id=GTM-5M3BM6TW") == 1, url
     assert re.findall('<link rel="canonical" href="(.*?)"',body) == [url], url
     headings = [int(level) for level in re.findall(r'<h([1-6])\b', body)]
     assert 'noindex' not in body and headings.count(1) == 1 and headings[0] == 1, url
