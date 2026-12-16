@@ -314,10 +314,10 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
         <li><a href="{MAPS}" target="_blank" rel="noopener">50 Alness St, Unit 1, North York, ON M3J 2G9</a></li>
       </ul>
     </div>
-    <div><h4>Services</h4><ul>{svc_links}<li><a href="{rel}emergency-service/">24/7 emergency service</a></li></ul></div>
-    <div><h4>Who we serve</h4><ul>{ind_links}</ul></div>
-    <div><h4>Service areas</h4><ul>{area_links}</ul></div>
-    <div><h4>Company</h4><ul><li><a href="{rel}about/">About</a></li><li><a href="{rel}knowledge-centre/">Knowledge centre</a></li><li><a href="{rel}faq/">FAQ</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}contact/#request">Request service</a></li></ul></div>
+    <div><h2>Services</h2><ul>{svc_links}<li><a href="{rel}emergency-service/">24/7 emergency service</a></li></ul></div>
+    <div><h2>Who we serve</h2><ul>{ind_links}</ul></div>
+    <div><h2>Service areas</h2><ul>{area_links}</ul></div>
+    <div><h2>Company</h2><ul><li><a href="{rel}about/">About</a></li><li><a href="{rel}knowledge-centre/">Knowledge centre</a></li><li><a href="{rel}faq/">FAQ</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}contact/#request">Request service</a></li></ul></div>
     <p class="legal">© 2026 UTS Service. All rights reserved.</p>
   </div>
 </footer>

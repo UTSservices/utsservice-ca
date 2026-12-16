@@ -281,7 +281,7 @@ h2.h{font-family:var(--display);font-stretch:125%;font-weight:600;font-size:clam
 footer{padding:90px 0 60px;color:var(--text-secondary);font-size:15px}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;border-top:1px solid var(--glass-edge);padding-top:56px}
 footer img{height:44px;width:auto;margin-bottom:18px}
-footer h4{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-primary);margin-bottom:14px}
+footer h2{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-primary);margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:8px}
 footer a{text-decoration:none;transition:color .3s var(--ease-out)}
 footer a:hover{color:var(--text-primary)}

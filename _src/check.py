@@ -36,7 +36,9 @@ for url in urls:
     body = Path(url[len(base):]+'index.html').read_text()
     Document().feed(body)
     assert re.findall('<link rel="canonical" href="(.*?)"',body) == [url], url
-    assert 'noindex' not in body and body.count('<h1') == 1, url
+    headings = [int(level) for level in re.findall(r'<h([1-6])\b', body)]
+    assert 'noindex' not in body and headings.count(1) == 1 and headings[0] == 1, url
+    assert all(b <= a + 1 for a, b in zip(headings, headings[1:])), (url, headings)
     title, = re.findall('<title>(.*?)</title>',body)
     assert title and title not in titles, url
     titles.add(title)
