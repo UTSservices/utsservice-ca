@@ -1,4 +1,10 @@
 {
   "trailingSlash": true,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/_src/(.*)",
+      "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]
+    }
+  ]
 }

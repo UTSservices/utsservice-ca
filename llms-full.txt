@@ -3,9 +3,9 @@
 Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the Greater Toronto Area and southern Ontario.
 
 ## Contact
-- Business name: UTS Service
+- Business name: UTS Service Inc
 - Address: 50 Alness St, Unit 1, North York, ON M3J 2G9, Canada
-- Phone: 647-777-7411 and 647-676-4408
+- Phone: +1 647-676-4408
 - Email: Admin@utsservice.ca
 - Website: https://www.utsservice.ca/
 - Request service: https://www.utsservice.ca/contact/#request
@@ -97,6 +97,22 @@ Questions:
 - Q: Do push-button openers help with accessibility?
   A: Yes. A power operator with a push button is a common way to make an entrance barrier-free, which many Ontario buildings are required to provide. We install hardware that meets the code requirements for your building.
 
+### Door maintenance
+Start with the busiest entrance, the accessible route and any door with repeat service calls. UTS Service can check the hardware and access equipment together. If a door is unsafe or will not secure, call for 24/7 emergency service instead of waiting for a scheduled visit.
+
+- Closing and latching: Check whether the door returns to its frame and catches without an extra pull.
+- Hinges and pivots: Look for wear and uneven clearances that can put pressure on the latch.
+- Locks and strikes: Review binding keys and latches that scrape the strike.
+- Automatic entrances: Check operator movement and activation at the accessible entrance.
+- Controlled entry: Compare reader responses with what the lock and door actually do.
+- Recurring faults: Review previous calls by door so a seasonal problem is included in the visit.
+
+Questions:
+- Q: How often should we schedule door maintenance?
+  A: Use the equipment instructions, traffic level and repair history to plan visits. A busy lobby and a seldom-used storage door may need different schedules.
+- Q: What should we prepare before a maintenance visit?
+  A: List each entrance by name, the symptoms and when they occur. Include the person who can authorize access and any restrictions on work hours.
+
 ### Building Program
 One account for every lock, reader and door across a portfolio of buildings: fob management, master key systems, scheduled checks and a priority line.
 
@@ -158,13 +174,23 @@ Halton runs from lakeside condos and offices in Oakville and Burlington to fast-
 Cities and towns: Hamilton, Barrie, Guelph, Cambridge, Kitchener, Waterloo, St. Catharines, Niagara Falls, Brantford.
 Beyond the GTA we mostly work for property managers and brands with several sites, such as franchise locations, retail chains and buildings in a portfolio, who want one team and one standard across every location in Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.
 
+## Knowledge centre
+- [All guides](https://www.utsservice.ca/knowledge-centre/)
+- [Why a commercial door closes but fails to latch](https://www.utsservice.ca/knowledge-centre/door-wont-latch/)
+- [What to report when an automatic entrance stops working](https://www.utsservice.ca/knowledge-centre/automatic-door-faults/)
+- [Rekey or replace a commercial lock after a tenant change?](https://www.utsservice.ca/knowledge-centre/rekey-or-replace/)
+- [Why a fob is accepted but the door stays locked](https://www.utsservice.ca/knowledge-centre/fob-entry/)
+- [How to build a useful door maintenance log](https://www.utsservice.ca/knowledge-centre/door-maintenance-log/)
+
+24/7 emergency service: https://www.utsservice.ca/emergency-service/
+
 ## General questions
 - Q: What does UTS Service do?
   A: UTS Service is a commercial security company in North York, Ontario. We do locksmith work, access control, door repair and automatic doors for apartment buildings and businesses across the GTA.
 - Q: Do you work with property management companies?
   A: Yes. Most of our work is for managers with more than one building. One account, one team, every site.
 - Q: How fast can you get here?
-  A: Building emergencies get priority. Call and we'll give you a real arrival time on the phone.
+  A: Emergency service is available 24/7. Call and we'll give you a real arrival time on the phone.
 - Q: Do you quote before starting?
   A: Always. You'll know the price before we touch a door.
 - Q: Is the work code compliant?
@@ -172,6 +198,4 @@ Beyond the GTA we mostly work for property managers and brands with several site
 - Q: Which areas do you cover?
   A: Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.
 - Q: How do I request service?
-  A: Use the online request form, email Admin@utsservice.ca, or call 647-777-7411.
-
-Last updated: 2026-11-24
+  A: Use the online request form, email Admin@utsservice.ca, or call +1 647-676-4408.

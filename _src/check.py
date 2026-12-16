@@ -1,0 +1,62 @@
+"""Run from the repository root with Python 3.9+ after building."""
+import json, re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
+from xml.etree import ElementTree
+
+base = 'https://www.utsservice.ca/'
+urls = [n.text for n in ElementTree.parse('sitemap.xml').iterfind('.//{*}loc')]
+assert len(urls) == len(set(urls))
+assert set(urls) == {base + str(p)[:-10] for p in Path('.').rglob('index.html')}
+robots = RobotFileParser()
+robots.parse(Path('robots.txt').read_text().splitlines())
+titles, descriptions, links, ids = set(), set(), [], {}
+
+class Document(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a:
+            ids[url].add(a['id'])
+        if tag == 'meta' and a.get('name') == 'description':
+            assert a['content'] and a['content'] not in descriptions, url
+            descriptions.add(a['content'])
+        for key in ('href','src','srcset'):
+            if a.get(key):
+                for part in (a[key].split(',') if key == 'srcset' else [a[key]]):
+                    target = urljoin(url, part.split()[0])
+                    if target.startswith(base):
+                        links.append((url,urlsplit(target)))
+
+for url in urls:
+    ids[url] = set()
+    for agent in 'Googlebot Bingbot Google-Extended OAI-SearchBot ChatGPT-User Claude-SearchBot PerplexityBot'.split():
+        assert robots.can_fetch(agent, url)
+    body = Path(url[len(base):]+'index.html').read_text()
+    Document().feed(body)
+    assert re.findall('<link rel="canonical" href="(.*?)"',body) == [url], url
+    assert 'noindex' not in body and body.count('<h1') == 1, url
+    title, = re.findall('<title>(.*?)</title>',body)
+    assert title and title not in titles, url
+    titles.add(title)
+    graph = json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',body)[1])['@graph']
+    types = {item['@type'] for item in graph}
+    assert {'WebSite','Locksmith'} <= types and sum(t.endswith('Page') for t in types) == 1, url
+    if url != base:
+        assert 'BreadcrumbList' in types
+    if re.search('/(services|service-areas)/[^/]+/$',url):
+        assert 'Service' in types
+    if re.search('/knowledge-centre/[^/]+/$',url):
+        assert 'TechArticle' in types
+assert len(descriptions) == len(urls)
+for source,t in links:
+    dest = base+t.path[1:]
+    assert dest in ids or Path(t.path[1:]).is_file(), (source,dest)
+    if t.fragment and dest in ids:
+        assert t.fragment in ids[dest], (source,t)
+assert 'noindex' in Path('404.html').read_text()
+for filename in ['llms.txt','llms-full.txt']:
+    for link in re.findall(r'\]\((https://www\.utsservice\.ca/[^)]+)\)', Path(filename).read_text()):
+        assert link.split('#')[0] in urls + [base+'llms-full.txt'], link
+print(len(urls), 'pages and', len(links), 'internal references passed')

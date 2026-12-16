@@ -28,6 +28,34 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)r
   if(!d.get('access_key')){const body=['Name: '+d.get('name'),'Company: '+(d.get('company')||''),'Email: '+d.get('email'),'Phone: '+d.get('phone'),'Address: '+(d.get('address')||''),'Property: '+d.get('property_type'),'Urgency: '+d.get('urgency'),'Services: '+d.get('services'),'','Details:',d.get('message')||''].join('\n');location.href='mailto:Admin@utsservice.ca?subject='+encodeURIComponent(d.get('subject'))+'&body='+encodeURIComponent(body);st.innerHTML='Your email app should open with everything filled in. Press send there. Reference <strong>#'+ref+'</strong>.';return}
   btn.disabled=true;btn.textContent='Sending...';f.classList.remove('err');
   try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:d});const j=await r.json();if(!j.success)throw 0;
-    f.classList.add('sent');f.innerHTML='<p class="mono ptitle">Request sent</p><h3 class="sent-h">Thanks, we have it.</h3><p class="pnote">Your reference is <strong>#'+ref+'</strong>. We will get back to you the same business day. If it cannot wait, call <a href="tel:+16477777411">647-777-7411</a>.</p>';
-  }catch(_){f.classList.add('err');st.innerHTML='That did not go through. Please call <a href="tel:+16477777411">647-777-7411</a> or email <a href="mailto:Admin@utsservice.ca">Admin@utsservice.ca</a>.';btn.disabled=false;btn.textContent='Send request'}
+    document.dispatchEvent(new Event('uts:sent'));f.classList.add('sent');f.innerHTML='<p class="mono ptitle">Request sent</p><h3 class="sent-h">Thanks, we have it.</h3><p class="pnote">Your reference is <strong>#'+ref+'</strong>. We will get back to you the same business day. If it cannot wait, call <a href="tel:+16476764408">+1 647-676-4408</a>.</p>';
+  }catch(_){f.classList.add('err');st.innerHTML='That did not go through. Please call <a href="tel:+16476764408">+1 647-676-4408</a> or email <a href="mailto:Admin@utsservice.ca">Admin@utsservice.ca</a>.';btn.disabled=false;btn.textContent='Send request'}
 });})();
+
+// Local queue for a consent-managed analytics container. No storage or beacons.
+(() => {
+  const canonical = document.querySelector('link[rel=canonical]');
+  if (!canonical) return;
+  const page = new URL(canonical.href).pathname;
+  const hosts = {
+    'chatgpt.com':'chatgpt', 'chat.openai.com':'chatgpt', 'gemini.google.com':'gemini',
+    'perplexity.ai':'perplexity', 'claude.ai':'claude', 'copilot.microsoft.com':'copilot',
+    'google.ca':'google', 'google.com':'google', 'bing.com':'bing'
+  };
+  const host = document.referrer ? new URL(document.referrer).hostname : '';
+  const domain = Object.keys(hosts).find(d => host === d || host.endsWith('.' + d));
+  const source = !host ? 'unknown' : host === location.hostname ? 'internal' : hosts[domain] || 'other';
+  const emit = event => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({event, uts_page:page, uts_referrer:source});
+  };
+  emit('uts_view');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    if (a.protocol === 'tel:') emit('uts_call_click');
+    else if (a.protocol === 'mailto:') emit('uts_email_click');
+    else if (a.hash === '#request') emit('uts_request_click');
+  });
+  document.addEventListener('uts:sent', () => emit('uts_request_success'));
+})();

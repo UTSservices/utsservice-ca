@@ -1,6 +1,6 @@
 # UTS Service
 
-> Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the Greater Toronto Area. Based at 50 Alness St, Unit 1, North York, ON M3J 2G9. Phone 647-777-7411. Email Admin@utsservice.ca.
+> Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the Greater Toronto Area. Based at 50 Alness St, Unit 1, North York, ON M3J 2G9. Phone +1 647-676-4408. Email Admin@utsservice.ca.
 
 UTS Service works for property managers, condo boards, retail and franchise operators, offices and public sector buildings. Customers are buildings and businesses, not individual homeowners.
 
@@ -9,8 +9,9 @@ UTS Service works for property managers, condo boards, retail and franchise oper
 - [Access control](https://www.utsservice.ca/services/access-control/): Access control replaces keys with credentials you can switch on and off: fobs, cards, PIN codes or fingerprints. UTS Service designs, installs and manages these systems for apartment buildings and businesses across the GTA, and takes over systems another company installed.
 - [Door repair](https://www.utsservice.ca/services/door-repair/): Most door problems come from four parts: the closer, the hinges, the strike and the frame. UTS Service repairs and replaces all of them on commercial, storefront and apartment building doors across the GTA, so the door closes, latches and locks every time.
 - [Automatic doors](https://www.utsservice.ca/services/automatic-doors/): UTS Service installs, repairs and maintains automatic doors for commercial properties and apartment buildings across the GTA. That covers sliding doors, swing door operators and push-button openers that make an entrance easier for everyone to use.
+- [Door maintenance](https://www.utsservice.ca/services/maintenance/): Start with the busiest entrance, the accessible route and any door with repeat service calls. UTS Service can check the hardware and access equipment together. If a door is unsafe or will not secure, call for 24/7 emergency service instead of waiting for a scheduled visit.
 - [Building Program](https://www.utsservice.ca/building-program/): One account for every lock, reader and door across a portfolio of buildings.
-- [Emergency service](https://www.utsservice.ca/emergency-service/): Building door, lock and access emergencies. Call 647-777-7411.
+- [Emergency service](https://www.utsservice.ca/emergency-service/): 24/7 building door, lock and access emergencies. Call +1 647-676-4408.
 
 ## Who we serve
 - [Apartments and condos](https://www.utsservice.ca/industries/apartments-condos/): UTS Service looks after the entrances of apartment and condo buildings across the GTA: fob and intercom systems, lobby and automatic doors, garage entrances, unit rekeys at move-out, and master key systems for property managers and condo boards.
@@ -25,6 +26,14 @@ UTS Service works for property managers, condo boards, retail and franchise oper
 - [Durham Region](https://www.utsservice.ca/service-areas/durham/): Pickering, Ajax, Whitby, Oshawa, Clarington, Uxbridge, Scugog, Brock
 - [Halton Region](https://www.utsservice.ca/service-areas/halton/): Burlington, Oakville, Milton, Halton Hills
 - [Beyond the GTA](https://www.utsservice.ca/service-areas/southern-ontario/): Hamilton, Barrie, Guelph, Cambridge, Kitchener, Waterloo, St. Catharines, Niagara Falls, Brantford
+
+## Knowledge centre
+- [All guides](https://www.utsservice.ca/knowledge-centre/)
+- [Why a commercial door closes but fails to latch](https://www.utsservice.ca/knowledge-centre/door-wont-latch/)
+- [What to report when an automatic entrance stops working](https://www.utsservice.ca/knowledge-centre/automatic-door-faults/)
+- [Rekey or replace a commercial lock after a tenant change?](https://www.utsservice.ca/knowledge-centre/rekey-or-replace/)
+- [Why a fob is accepted but the door stays locked](https://www.utsservice.ca/knowledge-centre/fob-entry/)
+- [How to build a useful door maintenance log](https://www.utsservice.ca/knowledge-centre/door-maintenance-log/)
 
 ## Company
 - [Full reference with every question and answer](https://www.utsservice.ca/llms-full.txt)

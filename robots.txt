@@ -1,4 +1,5 @@
-# Search engines and AI assistants are welcome to read and cite this site.
+# Googlebot covers Search and AI Overviews. Bingbot supports Bing and Copilot.
+# Search, user retrieval and training agents retain their existing access.
 User-agent: Googlebot
 Allow: /
 

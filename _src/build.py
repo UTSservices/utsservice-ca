@@ -5,16 +5,15 @@ Two switches matter at launch:
   BASE      the address the site lives at (change to https://utsservice.ca when it moves there)
   INDEXABLE False while this is a preview, True the day it becomes the real site
 """
-import os, json, html, datetime, shutil
+import os, json, html
+from resources import MAINTENANCE, GUIDES, AREA_NOTES
 
 BASE = 'https://www.utsservice.ca'
 INDEXABLE = True
-TODAY = datetime.date.today().isoformat()
-UPDATED = datetime.date.today().strftime('%B %-d, %Y')
 JOBBER = 'https://clienthub.getjobber.com/client_hubs/6c2a5043-8d20-4ca8-a7c5-82753914a5b7/public/work_request/new?source=social_media'  # no longer linked
 # Web3Forms access key: get one at web3forms.com for the inbox that should receive requests
 W3F_KEY = 'f8b0cff3-5d5b-40ea-9d48-481d79aeeeb8'
-PHONE, PHONE_TEL, PHONE2, PHONE2_TEL = '647-777-7411', '+16477777411', '647-676-4408', '+16476764408'
+PHONE, PHONE_TEL = '+1 647-676-4408', '+16476764408'
 EMAIL = 'Admin@utsservice.ca'
 MAPS = 'https://maps.app.goo.gl/TbrvcE7bR3gVnLHUA'
 SRC = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(SRC)
@@ -144,6 +143,8 @@ SERVICES = [
         ('Do push-button openers help with accessibility?', 'Yes. A power operator with a push button is a common way to make an entrance barrier-free, which many Ontario buildings are required to provide. We install hardware that meets the code requirements for your building.')]),
 ]
 
+SERVICES.append(MAINTENANCE)
+
 INDUSTRIES = [
  dict(slug='apartments-condos', name='Apartments and condos', title='Locks, Fobs and Doors for Apartments & Condos | UTS Service',
   desc='Fob systems, lobby doors, unit rekeys and master keys for apartment and condo buildings across the GTA. One team for property managers and condo boards.',
@@ -202,24 +203,31 @@ INDUSTRIES = [
 GENERAL_FAQS = [
  ('What does UTS Service do?', 'UTS Service is a commercial security company in North York, Ontario. We do locksmith work, access control, door repair and automatic doors for apartment buildings and businesses across the GTA.'),
  ('Do you work with property management companies?', 'Yes. Most of our work is for managers with more than one building. One account, one team, every site.'),
- ('How fast can you get here?', "Building emergencies get priority. Call and we'll give you a real arrival time on the phone."),
+ ('How fast can you get here?', "Emergency service is available 24/7. Call and we'll give you a real arrival time on the phone."),
  ('Do you quote before starting?', "Always. You'll know the price before we touch a door."),
  ('Is the work code compliant?', "Yes. We install hardware that meets fire code and accessibility requirements, and we'll tell you if something you have doesn't."),
  ('Which areas do you cover?', 'Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.'),
  ('How do I request service?', 'Use the online request form, email ' + EMAIL + ', or call ' + PHONE + '.'),
 ]
-HOME_FAQS = [GENERAL_FAQS[1], SERVICES[1]['faqs'][3], GENERAL_FAQS[2], GENERAL_FAQS[4], GENERAL_FAQS[3]]
 
 NAV = [('Services', 'services/'), ('Buildings', 'building-program/'), ('Industries', 'industries/'), ('Areas', 'service-areas/'), ('About', 'about/'), ('FAQ', 'faq/')]
 
-BUSINESS = {"@type": "Locksmith", "@id": BASE + "/#business", "name": "UTS Service", "url": BASE + "/", "telephone": "+1-647-777-7411", "email": EMAIL,
+BUSINESS = {"@type": "Locksmith", "@id": BASE + "/#business", "name": "UTS Service", "url": BASE + "/", "telephone": PHONE_TEL, "email": EMAIL,
  "image": BASE + "/assets/hero-ending.jpg", "logo": BASE + "/assets/apple-touch-icon.png",
  "description": "Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the GTA.",
  "address": {"@type": "PostalAddress", "streetAddress": "50 Alness St, Unit 1", "addressLocality": "North York", "addressRegion": "ON", "postalCode": "M3J 2G9", "addressCountry": "CA"},
  "hasMap": MAPS, "areaServed": ALL_CITIES,
  "knowsAbout": ["Commercial locksmith", "Access control systems", "Door repair", "Automatic doors", "Master key systems"]}
 
-pages = []  # (path, lastmod)
+BUSINESS.update(legalName="UTS Service Inc", contactPoint={
+    "@type": "ContactPoint", "contactType": "24/7 emergency service",
+    "telephone": PHONE_TEL, "url": BASE + "/emergency-service/",
+    "hoursAvailable": {"@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00", "closes": "23:59"}})
+WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/",
+           "name": "UTS Service", "publisher": {"@id": BUSINESS["@id"]}, "inLanguage": "en-CA"}
+pages = []
 
 def faq_ld(qas):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qas]}
@@ -232,7 +240,18 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
     req = '#request' if path in ('', 'contact/') else rel + 'contact/#request'
     url = BASE + '/' + path
     if path != '404':
-        ld = list(ld) + [{"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en-CA", "dateModified": TODAY, "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#business"}}]
+        # Give each URL one page entity, including FAQ, contact and about pages.
+        page = {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en-CA", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BUSINESS["@id"]}}
+        entities = [BUSINESS, WEBSITE]
+        for node in ld:
+            if node["@type"].endswith("Page"):
+                page.update(node)
+            else:
+                entities.append(node)
+                if node["@type"] in ("Service", "TechArticle"):
+                    node["@id"] = node.get("@id", url + "#service")
+                    page["mainEntity"] = {"@id": node["@id"]}
+        ld = entities + [page]
     graph = {"@context": "https://schema.org", "@graph": ld}
     nav = ''.join('<li><a href="%s%s"%s>%s</a></li>' % (rel, p, ' aria-current="page"' if path.startswith(p) else '', n) for n, p in NAV)
     mnav = ''.join('<a href="%s%s">%s</a>' % (rel, p, n) for n, p in NAV) + '<a href="%scontact/">Contact</a>' % rel
@@ -252,7 +271,7 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
 <meta property="og:site_name" content="UTS Service">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if any(x['@type']=='TechArticle' for x in ld) else 'website'}">
 <meta property="og:locale" content="en_CA">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/{og}">
@@ -291,16 +310,15 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
       <p>Locksmith, access control, door repair and automatic doors across Ontario.</p>
       <ul>
         <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
-        <li><a href="tel:{PHONE2_TEL}">{PHONE2}</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><a href="{MAPS}" target="_blank" rel="noopener">50 Alness St, Unit 1, North York, ON M3J 2G9</a></li>
       </ul>
     </div>
-    <div><h4>Services</h4><ul>{svc_links}<li><a href="{rel}emergency-service/">Emergency service</a></li></ul></div>
+    <div><h4>Services</h4><ul>{svc_links}<li><a href="{rel}emergency-service/">24/7 emergency service</a></li></ul></div>
     <div><h4>Who we serve</h4><ul>{ind_links}</ul></div>
     <div><h4>Service areas</h4><ul>{area_links}</ul></div>
-    <div><h4>Company</h4><ul><li><a href="{rel}about/">About</a></li><li><a href="{rel}faq/">FAQ</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}contact/#request">Request service</a></li></ul></div>
-    <p class="legal">© 2026 UTS Service. All rights reserved. <span class="upd">Page updated <time datetime="{TODAY}">{UPDATED}</time>.</span></p>
+    <div><h4>Company</h4><ul><li><a href="{rel}about/">About</a></li><li><a href="{rel}knowledge-centre/">Knowledge centre</a></li><li><a href="{rel}faq/">FAQ</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}contact/#request">Request service</a></li></ul></div>
+    <p class="legal">© 2026 UTS Service. All rights reserved.</p>
   </div>
 </footer>
 <div class="sticky-call">
@@ -364,7 +382,8 @@ def pic(rel, s):
     return f'<figure class="pfig reveal"><picture><source type="image/webp" srcset="{rel}assets/{s["img"]}.webp"><img src="{rel}assets/{s["img"]}.jpg" alt="{e(s["alt"])}" loading="lazy" width="1600" height="1200"></picture></figure>'
 
 def svc_ld(name, path, desc, area=None):
-    return {"@type": "Service", "name": name, "serviceType": name, "description": desc, "url": BASE + '/' + path, "provider": {"@id": BASE + "/#business"}, "areaServed": area or ALL_CITIES}
+    return {"@type": "Service", "name": name, "serviceType": name,
+            **({"hoursAvailable": BUSINESS["contactPoint"]["hoursAvailable"]} if path == 'emergency-service/' else {}), "description": desc, "url": BASE + '/' + path, "provider": {"@id": BASE + "/#business"}, "areaServed": area or ALL_CITIES}
 
 def main(*blocks):
     return '<main id="main" tabindex="-1">' + ''.join(blocks) + '</main>'
@@ -372,17 +391,52 @@ def main(*blocks):
 SVC = {s['slug']: s for s in SERVICES}
 svc_blurb = {'locksmith': 'Rekeys, master keys and high-security locks', 'access-control': 'Fobs, cards, keypads and biometrics', 'door-repair': 'Closers, hinges, strikes and frames', 'automatic-doors': 'Sliding and swing operators'}
 
+svc_blurb['maintenance'] = 'Scheduled checks for entrances and hardware'
+CENTRE = 'knowledge-centre/'
+
+def guide_link(key):
+    slug, title, intro, _ = GUIDES[key]
+    return title, CENTRE + slug + '/', intro
+
+def knowledge():
+    trail = [('Home', ''), ('Knowledge centre', CENTRE)]
+    shell(CENTRE, 'Commercial Door and Access Guides | UTS Service',
+          'Technical guides for building managers on door faults, automatic entrances, keys, fobs and preventive maintenance.',
+          hero('../', trail, 'Knowledge centre', 'Commercial door and access guides',
+               'Observe a fault safely, record the details and decide when to call.') +
+          main(linkrow('../', 'Field guides', 'What is happening at the door?',
+                       [guide_link(k) for k in GUIDES]), cta('../')), [crumbs_ld(trail)])
+    for key, (slug, title, intro, sections) in GUIDES.items():
+        path = CENTRE + slug + '/'
+        crumbs = trail + [(SVC[key]['name'], path)]
+        article = {"@type":"TechArticle", "@id":BASE+'/'+path+'#article',
+                   "headline":title, "description":intro, "inLanguage":"en-CA",
+                   "mainEntityOfPage":{"@id":BASE+'/'+path+'#webpage'},
+                   "author":{"@id":BUSINESS["@id"]}, "publisher":{"@id":BUSINESS["@id"]},
+                   "image":BASE+'/assets/'+SVC[key]['img']+'.jpg'}
+        shell(path, title+' | UTS Service', intro,
+              hero('../../', crumbs, 'Technical guide', title, intro) +
+              main('<article>', *(answer(body, 'Step %d' % n, heading)
+                   for n,(heading,body) in enumerate(sections,1)), '</article>',
+                   linkrow('../../', 'Next steps', 'Get help with this entrance.', [
+                       (SVC[key]['name'], 'services/'+key+'/', svc_blurb[key]),
+                       ('24/7 emergency service','emergency-service/','For urgent door, lock or access problems'),
+                       ('Knowledge centre',CENTRE,'Browse all guides')])),
+              [crumbs_ld(crumbs), article], og='assets/'+SVC[key]['img']+'.jpg')
+
 def build():
+    pages.clear()
+    knowledge()
     # shared assets
     open(os.path.join(ROOT, 'assets/site.css'), 'w', encoding='utf-8').write(rd('home.css') + '\n' + rd('inner.css'))
     for n in ('home.js', 'site.js'):
-        open(os.path.join(ROOT, 'assets', n), 'w', encoding='utf-8').write(rd(n) + '\n' + rd('form.js'))
+        open(os.path.join(ROOT, 'assets', n), 'w', encoding='utf-8').write(rd(n) + '\n' + rd('form.js') + '\n' + rd('visibility.js'))
 
     # ---- home ----
-    shell('', 'UTS Service | Locks, Access Control and Doors in the GTA',
+    shell('', 'Commercial Locksmith and Door Service in Toronto & GTA | UTS Service',
           'Locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the GTA. One team for every entrance.',
           rd('home.body.html').replace('{{REL}}', '').replace('{{FORM}}', rd('form.html').replace('{{W3F_KEY}}', W3F_KEY)),
-          [BUSINESS, {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "UTS Service", "publisher": {"@id": BASE + "/#business"}, "inLanguage": "en-CA"}, faq_ld(HOME_FAQS)],
+          [],
           extra_head=rd('home.head.html'), scripts=('assets/home.js',), home=True)
 
     # ---- services hub ----
@@ -396,7 +450,7 @@ def build():
               steps(rel),
               linkrow(rel, 'Who we serve', 'Built for buildings, not one-off calls.', [('Building Program', 'building-program/', 'One account for every door')] + [(i['name'], 'industries/%s/' % i['slug'], i['lede']) for i in INDUSTRIES]),
               faq(GENERAL_FAQS[:5]), cta(rel)),
-          [crumbs_ld(T), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s['name'], "url": BASE + '/services/%s/' % s['slug']} for i, s in enumerate(SERVICES)]}, faq_ld(GENERAL_FAQS[:5])])
+          [crumbs_ld(T), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s['name'], "url": BASE + '/services/%s/' % s['slug']} for i, s in enumerate(SERVICES)]}])
 
     # ---- service pages ----
     rel = '../../'
@@ -409,9 +463,10 @@ def build():
                   cards('What we do', 'What is included.', s['do'], cols=3),
                   checklist('When to call', 'Signs it is time to call us.', s['signs'], pic(rel, s)),
                   steps(rel), faq(s['faqs']),
+                  linkrow(rel, 'Knowledge centre', 'Before a service visit.', [guide_link(s['slug'])]),
                   linkrow(rel, 'Related', 'Often done on the same visit.', others + [('Service areas', 'service-areas/', 'Where we work')]),
                   cta(rel)),
-              [crumbs_ld(T), svc_ld(s['name'], p, s['desc']), faq_ld(s['faqs'])], og='assets/%s.jpg' % s['img'])
+              [crumbs_ld(T), svc_ld(s['name'], p, s['desc'])], og='assets/%s.jpg' % s['img'])
 
     # ---- building program ----
     rel = '../'; p = 'building-program/'; T = [('Home', ''), ('Building Program', p)]
@@ -428,7 +483,7 @@ def build():
               checklist('Who it is for', 'A fit if this sounds familiar.', ['You manage more than one building', "You aren't sure who still has keys or fobs", 'The same door keeps getting patched', 'Three vendors each blame the other two', 'You want one invoice and one phone number']),
               linkrow(rel, 'By building type', 'See how it works for your kind of building.', [(i['name'], 'industries/%s/' % i['slug'], i['lede']) for i in INDUSTRIES]),
               steps(rel), faq(bp_faqs), cta(rel, 'Put every door on one account.')),
-          [crumbs_ld(T), svc_ld('Building Program', p, 'One account for locksmith work, access control, door repair and automatic doors across a portfolio of buildings.'), faq_ld(bp_faqs)])
+          [crumbs_ld(T), svc_ld('Building Program', p, 'One account for locksmith work, access control, door repair and automatic doors across a portfolio of buildings.')])
 
     # ---- industries ----
     rel = '../'; T = [('Home', ''), ('Industries', 'industries/')]
@@ -440,7 +495,7 @@ def build():
               cards('By building type', 'Find your kind of building.', [(i['name'], i['lede'], 'industries/%s/' % i['slug']) for i in INDUSTRIES], cols=2, rel=rel),
               linkrow(rel, 'For portfolios', 'More than one building?', [('Building Program', 'building-program/', 'One account for every door'), ('Services', 'services/', 'The four trades we cover'), ('Service areas', 'service-areas/', 'Where we work')]),
               steps(rel), faq(ind_faqs), cta(rel)),
-          [crumbs_ld(T), faq_ld(ind_faqs)])
+          [crumbs_ld(T)])
     rel = '../../'
     for i in INDUSTRIES:
         p = 'industries/%s/' % i['slug']; T = [('Home', ''), ('Industries', 'industries/'), (i['name'], p)]
@@ -452,20 +507,20 @@ def build():
                   note,
                   linkrow(rel, 'Services', 'What we usually do here.', [(SVC[k]['name'], 'services/%s/' % k, svc_blurb[k]) for k in i['svc']]),
                   steps(rel), faq(i['faqs']), cta(rel)),
-              [crumbs_ld(T), svc_ld('Locksmith, access control and door services for ' + i['name'].lower(), p, i['desc']), faq_ld(i['faqs'])])
+              [crumbs_ld(T), svc_ld('Locksmith, access control and door services for ' + i['name'].lower(), p, i['desc'])])
 
     # ---- service areas ----
     rel = '../'; T = [('Home', ''), ('Service areas', 'service-areas/')]
     groups = ''.join('<div class="region reveal"><p class="mono rlabel"><a href="%s/">%s</a></p><ul class="cities">%s</ul></div>' % (r[0], e(r[1]), ''.join('<li>%s</li>' % e(c) for c in r[2])) for r in REGIONS)
     area_faqs = [GENERAL_FAQS[5], ('Where is UTS Service based?', 'Our shop is at 50 Alness St, Unit 1, in North York, Ontario.'), ('Do you travel outside the GTA?', 'Yes. We travel to Hamilton, Barrie, Guelph, Cambridge, Kitchener, Waterloo, St. Catharines, Niagara Falls and Brantford.')]
-    shell('service-areas/', 'Service Areas: Toronto, the GTA and Beyond | UTS Service',
+    shell('service-areas/', 'Door and Lock Service in Toronto and the GTA | UTS Service',
           'UTS Service covers Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.',
-          hero(rel, T, 'Coverage', 'Across the GTA and well beyond it.', 'Based in North York. Working in %d cities and towns across southern Ontario.' % len(ALL_CITIES)) + main(
+          hero(rel, T, 'Coverage', 'Across the GTA and well beyond it.', 'Based in North York. Serving %d locations across southern Ontario.' % len(ALL_CITIES)) + main(
               answer('UTS Service is based at 50 Alness St in North York and works across Toronto, Peel, York, Durham and Halton regions. We also travel to Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.', q='Where does UTS Service work?'),
               '<section class="psec"><div class="wrap cov"><div><p class="kick mono reveal">%sBy region</p><h2 class="h reveal">Every place we work.</h2><div class="regions">%s</div></div>%s</div></section>' % (KICK, groups, rd('map.svg')),
               cards('Regions', 'Pick your region for the details.', [(r[1], r[3], 'service-areas/%s/' % r[0]) for r in REGIONS], cols=3, rel=rel),
               steps(rel), faq(area_faqs), cta(rel)),
-          [crumbs_ld(T), faq_ld(area_faqs)])
+          [crumbs_ld(T)])
     rel = '../../'
     for slug, name, cities, blurb in REGIONS:
         p = 'service-areas/%s/' % slug; T = [('Home', ''), ('Service areas', 'service-areas/'), (name, p)]
@@ -475,7 +530,7 @@ def build():
         qas = [('Does UTS Service work %s?' % where, 'Yes. We work in %s.' % clist),
                ('What do you do %s?' % where, 'The same four trades we do everywhere: locksmith work, access control, door repair and automatic doors, for apartment buildings and businesses.'),
                ('Can one account cover all our buildings %s?' % where, 'Yes. Property managers and brands with several sites can put every building on one account through our Building Program, with one team and one record of the locks, keys and fobs at each site.'),
-               ('Do you handle door emergencies %s?' % where, "Yes. Call %s. Building emergencies go to the front of our queue, and we'll give you a real arrival time on the phone." % PHONE),
+               ('Do you handle door emergencies %s?' % where, "Yes. Call %s for 24/7 service. Building emergencies go to the front of our queue, and we'll give you a real arrival time on the phone." % PHONE),
                ('How do I book a visit?', 'Use the online request form, email %s, or call %s.' % (EMAIL, PHONE))]
         chips = '<section class="psec"><div class="wrap"><p class="kick mono reveal">%sCities and towns</p><h2 class="h reveal">Where we work %s.</h2><ul class="cities big reveal">%s</ul></div></section>' % (KICK, where, ''.join('<li>%s</li>' % e(c) for c in cities))
         others = [(r[1], 'service-areas/%s/' % r[0], ', '.join(r[2][:3]) + (' and more' if len(r[2]) > 3 else '')) for r in REGIONS if r[0] != slug]
@@ -485,6 +540,8 @@ def build():
               hero(rel, T, name, h1, blurb) + main(
                   answer('Yes, UTS Service works %s. We cover %s, handling locksmith work, access control, door repair and automatic doors for apartment buildings and businesses.' % (where, clist), q='Does UTS Service work %s?' % where),
                   chips,
+                  answer(AREA_NOTES[slug][1], 'Planning service', AREA_NOTES[slug][0]),
+                  linkrow(rel, 'Knowledge centre', 'A guide for your site.', [guide_link(AREA_NOTES[slug][2])]),
                   '<section class="psec"><div class="wrap"><p class="kick mono reveal">%sThe buildings</p><h2 class="h reveal">What we see %s.</h2><p class="lede reveal">%s</p></div></section>' % (KICK, where, e(REGION_COPY[slug][0])),
                   cards('What we handle', 'Common work %s.' % where, REGION_COPY[slug][1], cols=2),
                   linkrow(rel, 'Services', 'What we do %s.' % where, [(s['name'], 'services/%s/' % s['slug'], svc_blurb[s['slug']]) for s in SERVICES]),
@@ -492,15 +549,15 @@ def build():
                   faq(qas),
                   linkrow(rel, 'Other areas', 'We also work in these regions.', others),
                   cta(rel)),
-              [crumbs_ld(T), svc_ld('Commercial locksmith and access control', p, desc, cities), faq_ld(qas)])
+              [crumbs_ld(T), svc_ld('Commercial locksmith and access control', p, desc, cities)])
 
     # ---- emergency ----
     rel = '../'; p = 'emergency-service/'; T = [('Home', ''), ('Emergency service', p)]
     em_faqs = [GENERAL_FAQS[2], ('What counts as a building emergency?', 'An entrance that will not lock, a door that will not open, an automatic door stuck open or shut, an access system that is down, or a break-in that left a door unsecured.'), ('What should I do while I wait?', 'Keep someone at the unsecured door if you can, do not force a jammed automatic door, and note which door or reader has the problem so we arrive with the right parts.')]
-    shell(p, 'Emergency Locksmith and Door Service, GTA | UTS Service',
-          "Front door won't lock? Reader down? Automatic door stuck? Call UTS Service at 647-777-7411 for building door emergencies across the GTA.",
-          hero(rel, T, 'Building emergencies', "Front door won't lock at 2 a.m.?", "Garage door stuck. Lobby door wide open. Reader dead. Call and we're on the way.") + main(
-              answer("If a door won't lock, won't open, or an access system is down, call %s. Building emergencies go to the front of our queue, and we'll give you a real arrival time on the phone." % PHONE, 'What to do right now', q="What should I do if a building door won't lock?"),
+    shell(p, '24/7 Emergency Locksmith and Door Service, GTA | UTS Service',
+          "Front door won't lock? Reader down? Automatic door stuck? Call UTS Service at +1 647-676-4408 for building door emergencies across the GTA.",
+          hero(rel, T, '24/7 building emergencies', "Front door won't lock at 2 a.m.?", "Garage door stuck. Lobby door wide open. Reader dead. Call and we're on the way.") + main(
+              answer("If a door won't lock, won't open, or an access system is down, call %s for 24/7 service. Building emergencies go to the front of our queue, and we'll give you a real arrival time on the phone." % PHONE, 'What to do right now', q="What should I do if a building door won't lock?"),
               cards('What we come out for', 'The calls that cannot wait.', [
                   ('Entrance will not lock', 'A front or back door that will not secure the building.'),
                   ('Locked out', 'A unit, office or storefront nobody can get into.'),
@@ -511,7 +568,7 @@ def build():
               faq(em_faqs),
               linkrow(rel, 'Stop the next one', 'Most emergencies start as small problems.', [('Building Program', 'building-program/', 'Scheduled checks and a priority line'), ('Door repair', 'services/door-repair/', 'Fix it before it fails'), ('Automatic doors', 'services/automatic-doors/', 'Regular service')]),
               cta(rel, 'Call now: ' + PHONE, 'Or send the details through the request form and we will call you back.')),
-          [crumbs_ld(T), svc_ld('Emergency locksmith and door service', p, 'Emergency door, lock and access control service for buildings across the GTA.'), faq_ld(em_faqs)])
+          [crumbs_ld(T), svc_ld('Emergency locksmith and door service', p, 'Emergency door, lock and access control service for buildings across the GTA.')])
 
     # ---- about ----
     p = 'about/'; T = [('Home', ''), ('About', p)]
@@ -531,7 +588,7 @@ def build():
                   ('Services', 'Commercial locksmith, access control, door repair and automatic doors'),
                   ('Customers', 'Apartment and condo buildings, retail and franchise locations, offices and public buildings'),
                   ('Service area', 'Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie'),
-                  ('Phone', '<a href="tel:%s">%s</a> or <a href="tel:%s">%s</a>' % (PHONE_TEL, PHONE, PHONE2_TEL, PHONE2)),
+                  ('Phone', '<a href="tel:%s">%s</a>' % (PHONE_TEL, PHONE)),
                   ('Email', '<a href="mailto:%s">%s</a>' % (EMAIL, EMAIL)),
                   ('Request service', '<a href="%scontact/#request">Online request form</a>' % rel)])),
               cards('What we do', 'Four trades, one crew.', [(s['name'], s['lede'], 'services/%s/' % s['slug']) for s in SERVICES], cols=2, rel=rel),
@@ -557,46 +614,47 @@ def build():
     contact = f'''<section class="psec" id="request"><div class="wrap split2 top">
       <div class="reveal"><p class="kick mono in">{KICK}Reach us</p><h2 class="h">Call, email or send a request.</h2>
         <ul class="nap">
-          <li><span class="mono">Phone</span><a href="tel:{PHONE_TEL}">{PHONE}</a> <a href="tel:{PHONE2_TEL}">{PHONE2}</a></li>
+          <li><span class="mono">Phone</span><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
           <li><span class="mono">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><span class="mono">Address</span><a href="{MAPS}" target="_blank" rel="noopener">50 Alness St, Unit 1<br>North York, ON M3J 2G9</a></li>
         </ul></div>
       {planner}
     </div></section>'''
     shell(p, 'Contact UTS Service | Request Locksmith or Door Service',
-          'Call 647-777-7411, email Admin@utsservice.ca or send a service request online. UTS Service, 50 Alness St, Unit 1, North York, ON.',
-          hero(rel, T, 'Contact', 'Let us through your front door.', "Fill in the form and we'll get back to you the same business day.", img='hero-ending.jpg') + main(contact, steps(rel), faq([GENERAL_FAQS[6], GENERAL_FAQS[2], GENERAL_FAQS[3], GENERAL_FAQS[5], ('What should I put in the request?', 'Your name and phone number, the building address, the kind of property, which doors or systems need work and how urgent it is. The more detail you give, the better we can prepare before we arrive.')], 'Before you reach out')),
-          [crumbs_ld(T), {"@type": "ContactPage", "url": BASE + '/' + p, "about": {"@id": BASE + "/#business"}}, faq_ld([GENERAL_FAQS[6], GENERAL_FAQS[2], GENERAL_FAQS[3], GENERAL_FAQS[5], ('What should I put in the request?', 'Your name and phone number, the building address, the kind of property, which doors or systems need work and how urgent it is. The more detail you give, the better we can prepare before we arrive.')])])
+          'Call +1 647-676-4408, email Admin@utsservice.ca or send a service request online. UTS Service, 50 Alness St, Unit 1, North York, ON.',
+          hero(rel, T, 'Contact', 'Let us through your front door.', "For 24/7 emergency service, call +1 647-676-4408. For routine work, use the form below.", img='hero-ending.jpg') + main(contact, steps(rel), faq([GENERAL_FAQS[6], GENERAL_FAQS[2], GENERAL_FAQS[3], GENERAL_FAQS[5], ('What should I put in the request?', 'Your name and phone number, the building address, the kind of property, which doors or systems need work and how urgent it is. The more detail you give, the better we can prepare before we arrive.')], 'Before you reach out')),
+          [crumbs_ld(T), {"@type": "ContactPage", "url": BASE + '/' + p, "about": {"@id": BASE + "/#business"}}])
 
     # ---- 404 ----
-    body404 = f'<main id="main" tabindex="-1"><section class="psec p404"><div class="wrap"><p class="kick mono in">{KICK}404</p><h1>This door is locked.</h1><p class="lede">The page you were looking for is not here.</p><div class="row"><a class="btn btn-primary" href="{BASE}/">Back to the front entrance</a><a class="btn btn-glass" href="{BASE}/services/">Services</a></div></div></section></main>'
+    body404 = f'<main id="main" tabindex="-1"><section class="psec p404"><div class="wrap"><p class="kick mono in">{KICK}404</p><h1>This door is locked.</h1><p class="lede">The page you were looking for is not here.</p><div class="row"><a class="btn btn-primary" href="/">Back to the front entrance</a><a class="btn btn-glass" href="/services/">Services</a></div></div></section></main>'
     out_pages = list(pages)
     shell('404', 'Page not found | UTS Service', 'This page does not exist.', body404, [])
     s404 = open(os.path.join(ROOT, '404.html'), encoding='utf-8').read()
-    s404 = s404.replace('href="favicon.', 'href="%s/favicon.' % BASE)
-    for a in ('href="assets/', 'src="assets/'):
-        s404 = s404.replace(a, a.split('"')[0] + '"' + BASE + '/assets/')
-    for n, pth in NAV: s404 = s404.replace('href="%s"' % pth, 'href="%s/%s"' % (BASE, pth))
-    for extra in ['contact/', 'about/', 'faq/', 'emergency-service/', 'building-program/'] + ['services/%s/' % s['slug'] for s in SERVICES] + ['industries/%s/' % i['slug'] for i in INDUSTRIES] + ['service-areas/%s/' % r[0] for r in REGIONS]:
-        s404 = s404.replace('href="%s"' % extra, 'href="%s/%s"' % (BASE, extra))
-    s404 = s404.replace('href="./"', 'href="%s/"' % BASE).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
+    # Resolve relative assets and navigation even on deep missing URLs.
+    s404 = s404.replace('<head>', '<head><base href="/">')
+    s404 = '\n'.join(line for line in s404.splitlines()
+                      if 'rel="canonical"' not in line and 'property="og:url"' not in line)
+    s404 = s404.replace('index, follow, max-image-preview:large', 'noindex')
     open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(s404)
 
     # ---- sitemap, robots, llms.txt ----
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n' % (BASE, pth, TODAY) for pth in out_pages) + '</urlset>\n'
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('<url><loc>%s/%s</loc></url>\n' % (BASE, pth) for pth in out_pages) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
     bots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'Amazonbot', 'CCBot']
-    open(os.path.join(ROOT, 'robots.txt'), 'w').write('# Search engines and AI assistants are welcome to read and cite this site.\n' + ''.join('User-agent: %s\nAllow: /\n\n' % b for b in bots) + 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write('# Googlebot covers Search and AI Overviews. Bingbot supports Bing and Copilot.\n# Search, user retrieval and training agents retain their existing access.\n' + ''.join('User-agent: %s\nAllow: /\n\n' % b for b in bots) + 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)
     L = ['# UTS Service', '', '> Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the Greater Toronto Area. Based at 50 Alness St, Unit 1, North York, ON M3J 2G9. Phone %s. Email %s.' % (PHONE, EMAIL), '',
          'UTS Service works for property managers, condo boards, retail and franchise operators, offices and public sector buildings. Customers are buildings and businesses, not individual homeowners.', '', '## Services']
     L += ['- [%s](%s/services/%s/): %s' % (s['name'], BASE, s['slug'], s['answer']) for s in SERVICES]
-    L += ['- [Building Program](%s/building-program/): One account for every lock, reader and door across a portfolio of buildings.' % BASE, '- [Emergency service](%s/emergency-service/): Building door, lock and access emergencies. Call %s.' % (BASE, PHONE), '', '## Who we serve']
+    L += ['- [Building Program](%s/building-program/): One account for every lock, reader and door across a portfolio of buildings.' % BASE, '- [Emergency service](%s/emergency-service/): 24/7 building door, lock and access emergencies. Call %s.' % (BASE, PHONE), '', '## Who we serve']
     L += ['- [%s](%s/industries/%s/): %s' % (i['name'], BASE, i['slug'], i['answer']) for i in INDUSTRIES]
     L += ['', '## Service areas'] + ['- [%s](%s/service-areas/%s/): %s' % (r[1], BASE, r[0], ', '.join(r[2])) for r in REGIONS]
+    guides = ['', '## Knowledge centre', '- [All guides](%s/knowledge-centre/)' % BASE]
+    guides += ['- [%s](%s/%s)' % (title, BASE, path) for title,path,_ in map(guide_link, GUIDES)]
+    L += guides
     L += ['', '## Company', '- [Full reference with every question and answer](%s/llms-full.txt)' % BASE, '- [About](%s/about/)' % BASE, '- [FAQ](%s/faq/)' % BASE, '- [Contact](%s/contact/)' % BASE, '- [Request service](%s/contact/#request)' % BASE, '']
     open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(L))
     F = ['# UTS Service: full reference', '', 'Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the Greater Toronto Area and southern Ontario.', '',
-         '## Contact', '- Business name: UTS Service', '- Address: 50 Alness St, Unit 1, North York, ON M3J 2G9, Canada', '- Phone: %s and %s' % (PHONE, PHONE2), '- Email: %s' % EMAIL, '- Website: %s/' % BASE, '- Request service: %s/contact/#request' % BASE, '',
+         '## Contact', '- Business name: UTS Service Inc', '- Address: 50 Alness St, Unit 1, North York, ON M3J 2G9, Canada', '- Phone: %s' % PHONE, '- Email: %s' % EMAIL, '- Website: %s/' % BASE, '- Request service: %s/contact/#request' % BASE, '',
          '## Who we work for', 'Property managers, condo boards, landlords, retail and franchise operators, offices and public sector buildings. Not individual homeowners.', '',
          '## Services']
     for s in SERVICES:
@@ -607,7 +665,8 @@ def build():
     F += ['', '## Service areas']
     for r in REGIONS:
         F += ['', '### %s' % r[1], 'Cities and towns: %s.' % ', '.join(r[2]), REGION_COPY[r[0]][0]]
-    F += ['', '## General questions'] + ['- Q: %s\n  A: %s' % qa for qa in GENERAL_FAQS] + ['', 'Last updated: %s' % TODAY, '']
+    F += guides + ['', '24/7 emergency service: %s/emergency-service/' % BASE]
+    F += ['', '## General questions'] + ['- Q: %s\n  A: %s' % qa for qa in GENERAL_FAQS] + ['']
     open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8').write('\n'.join(F))
     print('built', len(out_pages), 'pages')
 
