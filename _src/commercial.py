@@ -1,7 +1,7 @@
 """Customer-facing service directory, request options and field guides."""
 
 GROUPS = [
-    ('Doors & storefronts', 'automatic-doors', ['storefront', 'glass', 'automatic-doors', 'door-repair']),
+    ('Doors & storefronts', 'automatic-doors', ['storefront', 'glass', 'automatic-doors', 'universal-washroom-automation', 'door-repair']),
     ('Security & parking', 'access-control', ['cctv', 'access-control', 'barrier-arm-gates']),
     ('Locks & hardware', 'locksmith', ['locksmith', 'hardware-supply', 'hardware-installation']),
     ('Maintenance & emergencies', 'door-repair', ['maintenance', 'emergency-service']),
@@ -9,10 +9,23 @@ GROUPS = [
 
 SUMMARY = ('UTS Service Inc serves commercial properties and apartment buildings across Toronto and the GTA. '
            'We install and repair storefronts and glass, service and install barrier arm gates, and provide CCTV, '
-           'access control, locksmith services, automatic doors, door repair and preventive maintenance. '
+           'access control, locksmith services, automatic doors, universal washroom automation, door repair and preventive maintenance. '
            'Order door hardware on its own or request installation. Emergency service is available 24/7.')
 
 EXTRA = [
+    dict(slug='universal-washroom-automation', name='Universal washroom automation', img='svc-auto',
+         title='Universal Washroom Door Service in the GTA | UTS Service',
+         desc='Request repairs or a small upgrade for an automated washroom door in the GTA. Report a faulty control, loss of privacy or an incorrect occupancy indicator.',
+         h1='Repairs and upgrades for automated washroom doors',
+         lede='If someone cannot leave, follow your emergency procedure immediately. Call 911 if anyone is in danger. Do not wait for an online reply.',
+         q='The door opens. Why does the room still show occupied?',
+         answer='Door movement and the occupancy display tell you different things. If the sign still reads occupied after a visitor leaves, report both observations. UTS Service helps GTA facility teams assess existing washroom doors, operators and privacy controls for repair or a small upgrade.',
+         do=[('On arrival', 'Did the outside control fail to respond, or did the door begin to move and stop? Describe what the visitor reported without asking them to repeat it.'),
+             ('During use', 'If privacy fails, follow the building procedure for taking the room out of use. Direct visitors to another accessible option where available. Never test with a person inside.'),
+             ('After exit', 'Record the wording or symbol that remained on the display and when staff noticed it. An indicator alone cannot establish whether the room is empty.')],
+         signs=['Floor and room location', 'Which control or indicator was involved', 'When the issue began and whether it recurs', 'Whether another accessible washroom is available'],
+         faqs=[('Can we keep the existing operator?', 'Possibly. Tell us which part of the visit is difficult. A site assessment can establish whether the existing door and controls are suitable for the proposed change.'),
+               ('What should we confirm before reopening?', 'Ask the technician which functions were checked, what remains unresolved and who is responsible for follow-up. Follow your facility’s return-to-service procedure.')]),
     dict(slug='storefront', name='Storefront installation & repair', img='svc-auto',
          h1='Commercial storefront installation and repair',
          title='Storefront Installation & Repair in Toronto & GTA | UTS Service',
@@ -104,7 +117,8 @@ RELATED = {
     'locksmith': ['hardware-supply','hardware-installation','access-control'],
     'hardware-supply': ['hardware-installation','locksmith','door-repair'],
     'hardware-installation': ['hardware-supply','door-repair','access-control'],
-    'maintenance': ['door-repair','automatic-doors','hardware-installation']
+    'universal-washroom-automation': ['automatic-doors', 'maintenance', 'door-repair'],
+    'maintenance': ['universal-washroom-automation', 'door-repair','automatic-doors','hardware-installation']
 }
 
 FIELD_GUIDES = {

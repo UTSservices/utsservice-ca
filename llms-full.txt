@@ -1,6 +1,6 @@
 # UTS Service: full reference
 
-UTS Service Inc serves commercial properties and apartment buildings across Toronto and the GTA. We install and repair storefronts and glass, service and install barrier arm gates, and provide CCTV, access control, locksmith services, automatic doors, door repair and preventive maintenance. Order door hardware on its own or request installation. Emergency service is available 24/7.
+UTS Service Inc serves commercial properties and apartment buildings across Toronto and the GTA. We install and repair storefronts and glass, service and install barrier arm gates, and provide CCTV, access control, locksmith services, automatic doors, universal washroom automation, door repair and preventive maintenance. Order door hardware on its own or request installation. Emergency service is available 24/7.
 
 ## Contact
 - Business name: UTS Service Inc
@@ -78,7 +78,7 @@ Questions:
 - Q: What does a door closer do?
   A: A door closer is the arm at the top of the door that pulls it shut at a controlled speed. Set properly, it closes and latches the door without slamming. A leaking or worn closer is the most common reason a door slams or stays open.
 - Q: Why does it matter if a fire door latches?
-  A: A fire-rated door only does its job when it closes and latches by itself. If it is propped open, or the closer or latch has failed, it should be repaired promptly.
+  A: A door that fails to close or latch may compromise fire separation. Report it immediately under your building safety procedure and identify the opening for qualified review.
 
 ### Automatic doors
 https://www.utsservice.ca/services/automatic-doors/
@@ -87,7 +87,7 @@ UTS Service installs, repairs and maintains automatic doors for commercial prope
 - Sliding automatic doors: For lobbies and storefronts with steady foot traffic.
 - Swing door operators: A motor added to a regular door so it opens by itself.
 - Push-button openers: The accessible entrance button, installed and wired.
-- Sensors and safety checks: Sensors tested so doors open for people and never close on them.
+- Sensors and safety checks: We check sensor response and door movement. Report unexpected contact immediately and keep people clear.
 - Repairs: Doors that stick, shudder or stop are diagnosed and fixed.
 - Scheduled maintenance: Regular visits that catch wear before the door fails.
 
@@ -95,11 +95,11 @@ Questions:
 - Q: Can an existing door be made automatic?
   A: Often, yes. A swing door operator can be fitted to many existing doors, with a push button or sensor to trigger it. We check the door, frame and power supply first to confirm it will work.
 - Q: Sliding or swing: which automatic door do I need?
-  A: Sliding doors suit wide entrances with constant traffic, like lobbies and storefronts. Swing operators suit a single existing door, and cost less because the door and frame stay.
+  A: Sliding doors suit wide entrances with constant traffic, like lobbies and storefronts. A swing operator may suit an existing door if the frame, approach and swing clearance allow it.
 - Q: Do automatic doors need regular service?
-  A: Yes. Sensors, motors and safety features wear with use. Regular checks keep the door safe and catch problems before the entrance goes out of service.
+  A: Yes. Sensors, motors and safety features wear with use. Scheduled checks can identify wear and changes in door movement.
 - Q: Do push-button openers help with accessibility?
-  A: Yes. A power operator with a push button is a common way to make an entrance barrier-free, which many Ontario buildings are required to provide. We install hardware that meets the code requirements for your building.
+  A: An operator can reduce the effort of opening the door. The route to the control, its position and the space available as the door swings also matter. Describe where visitors encounter difficulty.
 
 ### Door maintenance
 https://www.utsservice.ca/services/maintenance/
@@ -117,6 +117,20 @@ Questions:
   A: Use the equipment instructions, traffic level and repair history to plan visits. A busy lobby and a seldom-used storage door may need different schedules.
 - Q: What should we prepare before a maintenance visit?
   A: List each entrance by name, the symptoms and when they occur. Include the person who can authorize access and any restrictions on work hours.
+
+### Universal washroom automation
+https://www.utsservice.ca/services/universal-washroom-automation/
+Door movement and the occupancy display tell you different things. If the sign still reads occupied after a visitor leaves, report both observations. UTS Service helps GTA facility teams assess existing washroom doors, operators and privacy controls for repair or a small upgrade.
+
+- On arrival: Did the outside control fail to respond, or did the door begin to move and stop? Describe what the visitor reported without asking them to repeat it.
+- During use: If privacy fails, follow the building procedure for taking the room out of use. Direct visitors to another accessible option where available. Never test with a person inside.
+- After exit: Record the wording or symbol that remained on the display and when staff noticed it. An indicator alone cannot establish whether the room is empty.
+
+Questions:
+- Q: Can we keep the existing operator?
+  A: Possibly. Tell us which part of the visit is difficult. A site assessment can establish whether the existing door and controls are suitable for the proposed change.
+- Q: What should we confirm before reopening?
+  A: Ask the technician which functions were checked, what remains unresolved and who is responsible for follow-up. Follow your facility’s return-to-service procedure.
 
 ### Storefront installation & repair
 https://www.utsservice.ca/services/storefront/
@@ -231,9 +245,9 @@ UTS Service sets up and manages access for offices across the GTA: card and fob 
   A: Their card or fob is switched off in the system. If they also held keys, the affected locks are rekeyed.
 
 ### Public sector
-UTS Service installs and maintains locks, access control and automatic doors in public buildings across the GTA. We use code-compliant hardware, keep entrances accessible, and work around the people who use the building every day.
+UTS Service installs and maintains locks, access control and automatic doors in public buildings across the GTA. If the usual entrance is unavailable, tell us which services are affected, whether another accessible route is available and who can coordinate access during public hours.
 - Q: Is your work code compliant?
-  A: Yes. We install hardware that meets fire code and accessibility requirements, and we'll tell you if something you have doesn't.
+  A: Requirements depend on the building and the work proposed. Share any approved specifications or inspection notes before requesting a quote. Confirm applicable fire and accessibility requirements with your building professional.
 - Q: Can you work while the building is open?
   A: Yes. We plan the work so entrances stay usable and secure while the building is occupied.
 
@@ -279,7 +293,7 @@ Beyond the GTA we mostly work for property managers and brands with several site
 
 ## General questions
 - Q: What does UTS Service do?
-  A: UTS Service Inc serves commercial properties and apartment buildings across Toronto and the GTA. We install and repair storefronts and glass, service and install barrier arm gates, and provide CCTV, access control, locksmith services, automatic doors, door repair and preventive maintenance. Order door hardware on its own or request installation. Emergency service is available 24/7.
+  A: UTS Service Inc serves commercial properties and apartment buildings across Toronto and the GTA. We install and repair storefronts and glass, service and install barrier arm gates, and provide CCTV, access control, locksmith services, automatic doors, universal washroom automation, door repair and preventive maintenance. Order door hardware on its own or request installation. Emergency service is available 24/7.
 - Q: Do you work with property management companies?
   A: Yes. Most of our work is for managers with more than one building. One account, one team, every site.
 - Q: How fast can you get here?
@@ -287,7 +301,7 @@ Beyond the GTA we mostly work for property managers and brands with several site
 - Q: Do you quote before starting?
   A: Always. You'll know the price before work begins.
 - Q: Is the work code compliant?
-  A: Yes. We install hardware that meets fire code and accessibility requirements, and we'll tell you if something you have doesn't.
+  A: Requirements depend on the building and the work proposed. Share any approved specifications or inspection notes before requesting a quote. Confirm applicable fire and accessibility requirements with your building professional.
 - Q: Which areas do you cover?
   A: Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.
 - Q: How do I request service?

@@ -63,11 +63,15 @@ for path in ['index.html', 'services/index.html', 'contact/index.html']:
         for key in services:
             assert 'services/'+key+'/' in content, (path, key)
     if path != 'services/index.html':
-        assert sorted(re.findall('data-service="([^"]+)"',content)) == sorted(services)
+        assert 'aria-describedby="request-help"' in content and 'id="request-help"' in content
+        assert 'data-service="intercom" value="Intercom or buzzer"' in content
+        assert sorted(re.findall('data-service="([^"]+)"',content)) == sorted(services | {"intercom"})
     nodes = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html)[1])['@graph']
     catalog = next(n['hasOfferCatalog'] for n in nodes if n['@type']=='Locksmith')
     assert {i['itemOffered']['url'] for i in catalog['itemListElement']} == {
         base+'services/'+key+'/' for key in services}
+assert 'universal-washroom-automation' in services
+assert 'contact/?service=intercom#request' in Path('services/access-control/index.html').read_text()
 for key in services:
     page = Path('services',key,'index.html').read_text()
     assert 'contact/?service='+key+'#request' in page

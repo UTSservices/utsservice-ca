@@ -44,7 +44,7 @@ REGION_COPY = {
    [('High-rise apartments and condos', 'Fob and intercom systems, lobby doors, garage entrances and unit rekeys between tenants.'),
     ('Offices and towers', 'Card access by floor, master key systems for back-of-house rooms, and entry records.'),
     ('Storefronts and malls', 'Aluminum and glass storefront doors, panic bars and locks that close properly at night.'),
-    ('Public and institutional buildings', 'Code-compliant exit hardware and accessible entrances in buildings that stay open while we work.')]),
+    ('Public and institutional buildings', 'Exit hardware and accessible entrances in buildings that stay open while we work.')]),
  'peel': ("Peel mixes dense condo towers in Mississauga with warehouses and industrial units around Pearson and plazas across Brampton and Caledon. Heavy doors, shipping areas and shared entrances take a beating, and multi-unit buildings need tight control over who has keys and fobs.",
    [('Warehouses and industrial units', 'Steel doors, closers and hinges rated for heavy use, plus locks on shipping and staff doors.'),
     ('Condos and rental buildings', 'Fob systems, lobby doors and move-out rekeys for property managers.'),
@@ -54,12 +54,12 @@ REGION_COPY = {
    [('New condo and townhouse communities', 'Fob and intercom management, lobby and garage doors, and master key systems.'),
     ('Business parks and offices', 'Card access by suite or floor, entry records and master keys.'),
     ('Plazas and retail', 'Storefront doors, locks and closers, and rekeys after staff changes.'),
-    ('Municipal and community buildings', 'Accessible entrances and code-compliant exit hardware.')]),
+    ('Municipal and community buildings', 'Accessible entrances and exit hardware.')]),
  'durham': ("Durham covers lakeshore cities like Pickering, Ajax, Whitby and Oshawa and rural townships up to Brock. Rental apartment buildings, plazas, schools, offices and municipal buildings all depend on entrances that lock, open and close the way they should.",
    [('Rental apartment buildings', 'Unit rekeys, fob systems, lobby doors and master keys for landlords and managers.'),
     ('Plazas and storefronts', 'Storefront locks, closers and panic bars for tenants and property owners.'),
     ('Offices and industrial sites', 'Access control, steel door repair and high-security locks.'),
-    ('Public buildings', 'Accessible push-button entrances and exit hardware that meets code.')]),
+    ('Public buildings', 'Accessible push-button entrances and exit hardware service.')]),
  'halton': ("Halton runs from lakeside condos and offices in Oakville and Burlington to fast-growing Milton and the industrial parks of Halton Hills. Busy entrances, office suites and shared buildings all need locks, readers and doors that one team keeps track of.",
    [('Offices and corporate sites', 'Card and fob access, master key systems and entry records.'),
     ('Condos and apartment buildings', 'Fob management, intercoms, lobby doors and unit rekeys.'),
@@ -124,7 +124,7 @@ SERVICES = [
   faqs=[("Why won't my door latch?", 'A door that will not latch usually has a closer that needs adjusting, hinges that have sagged, or a strike plate that no longer lines up with the latch. All three can be fixed without replacing the door.'),
         ('Should a commercial door be repaired or replaced?', 'Repair it when the door itself is sound and the problem is hardware: closer, hinges, strike or lock. Replace it when the door or frame is bent, rusted through or cracked, because new hardware on a damaged door will fail again.'),
         ('What does a door closer do?', 'A door closer is the arm at the top of the door that pulls it shut at a controlled speed. Set properly, it closes and latches the door without slamming. A leaking or worn closer is the most common reason a door slams or stays open.'),
-        ('Why does it matter if a fire door latches?', 'A fire-rated door only does its job when it closes and latches by itself. If it is propped open, or the closer or latch has failed, it should be repaired promptly.')]),
+        ('Why does it matter if a fire door latches?', 'A door that fails to close or latch may compromise fire separation. Report it immediately under your building safety procedure and identify the opening for qualified review.')]),
  dict(slug='automatic-doors', q='Who installs and repairs automatic doors in the GTA?', name='Automatic doors', img='svc-auto', alt='Automatic glass sliding doors opening onto a lit lobby',
   title='Automatic Door Installation and Repair, GTA | UTS Service',
   desc='Sliding and swing automatic doors and push-button openers installed, repaired and maintained for commercial and apartment buildings across the GTA.',
@@ -134,14 +134,14 @@ SERVICES = [
   do=[('Sliding automatic doors', 'For lobbies and storefronts with steady foot traffic.'),
       ('Swing door operators', 'A motor added to a regular door so it opens by itself.'),
       ('Push-button openers', 'The accessible entrance button, installed and wired.'),
-      ('Sensors and safety checks', 'Sensors tested so doors open for people and never close on them.'),
+      ('Sensors and safety checks', 'We check sensor response and door movement. Report unexpected contact immediately and keep people clear.'),
       ('Repairs', "Doors that stick, shudder or stop are diagnosed and fixed."),
       ('Scheduled maintenance', 'Regular visits that catch wear before the door fails.')],
   signs=['Doors that open slowly, partly or not at all', "Doors that don't sense people", 'Doors that close too fast', "An entrance that isn't accessible", 'A door that is noisy or shudders'],
   faqs=[('Can an existing door be made automatic?', 'Often, yes. A swing door operator can be fitted to many existing doors, with a push button or sensor to trigger it. We check the door, frame and power supply first to confirm it will work.'),
-        ('Sliding or swing: which automatic door do I need?', 'Sliding doors suit wide entrances with constant traffic, like lobbies and storefronts. Swing operators suit a single existing door, and cost less because the door and frame stay.'),
-        ('Do automatic doors need regular service?', 'Yes. Sensors, motors and safety features wear with use. Regular checks keep the door safe and catch problems before the entrance goes out of service.'),
-        ('Do push-button openers help with accessibility?', 'Yes. A power operator with a push button is a common way to make an entrance barrier-free, which many Ontario buildings are required to provide. We install hardware that meets the code requirements for your building.')]),
+        ('Sliding or swing: which automatic door do I need?', 'Sliding doors suit wide entrances with constant traffic, like lobbies and storefronts. A swing operator may suit an existing door if the frame, approach and swing clearance allow it.'),
+        ('Do automatic doors need regular service?', 'Yes. Sensors, motors and safety features wear with use. Scheduled checks can identify wear and changes in door movement.'),
+        ('Do push-button openers help with accessibility?', 'An operator can reduce the effort of opening the door. The route to the control, its position and the space available as the door swings also matter. Describe where visitors encounter difficulty.')]),
 ]
 
 SERVICES.append(MAINTENANCE)
@@ -189,16 +189,16 @@ INDUSTRIES = [
         ('What happens when an employee leaves?', 'Their card or fob is switched off in the system. If they also held keys, the affected locks are rekeyed.')],
   svc=['access-control', 'locksmith', 'door-repair', 'automatic-doors']),
  dict(slug='public-sector', name='Public sector', title='Door Hardware and Access for Public Buildings | UTS Service',
-  desc='Code-compliant locks, accessible entrances and door repair for municipal, institutional and non-profit buildings across the GTA.',
+  desc='Commercial locks, accessible entrances and door repair for municipal, institutional and non-profit buildings across the GTA.',
   h1='Door hardware for public buildings',
-  lede='Code-compliant hardware and crews who know how to work in public buildings.',
-  answer='UTS Service installs and maintains locks, access control and automatic doors in public buildings across the GTA. We use code-compliant hardware, keep entrances accessible, and work around the people who use the building every day.',
-  items=[('Code-compliant hardware', 'Locks and exit devices that meet the requirements for your building.'),
-         ('Accessible entrances', 'Power operators and push buttons that make an entrance barrier-free.'),
+  lede='Door hardware and entrance repairs planned around public hours.',
+  answer='UTS Service installs and maintains locks, access control and automatic doors in public buildings across the GTA. If the usual entrance is unavailable, tell us which services are affected, whether another accessible route is available and who can coordinate access during public hours.',
+  items=[('Locks and exit devices', 'Share the door number and any approved hardware schedule before requesting replacements.'),
+         ('Accessible entrances', 'Power operators and activation controls for accessible routes.'),
          ('High-traffic doors', 'Hardware chosen for doors that open thousands of times a week.'),
          ('Occupied buildings', 'Work planned so the building stays open and secure while we are on site.')],
   note="Public and non-profit names we've worked for include the City of Toronto, the Ontario Provincial Police, Canada Post and Fred Victor.",
-  faqs=[('Is your work code compliant?', "Yes. We install hardware that meets fire code and accessibility requirements, and we'll tell you if something you have doesn't."),
+  faqs=[('Is your work code compliant?', "Requirements depend on the building and the work proposed. Share any approved specifications or inspection notes before requesting a quote. Confirm applicable fire and accessibility requirements with your building professional."),
         ('Can you work while the building is open?', 'Yes. We plan the work so entrances stay usable and secure while the building is occupied.')],
   svc=['automatic-doors', 'door-repair', 'access-control', 'locksmith']),
 ]
@@ -208,7 +208,7 @@ GENERAL_FAQS = [
  ('Do you work with property management companies?', 'Yes. Most of our work is for managers with more than one building. One account, one team, every site.'),
  ('How fast can you get here?', "Emergency service is available 24/7. Call and we'll give you a real arrival time on the phone."),
  ('Do you quote before starting?', "Always. You'll know the price before work begins."),
- ('Is the work code compliant?', "Yes. We install hardware that meets fire code and accessibility requirements, and we'll tell you if something you have doesn't."),
+ ('Is the work code compliant?', "Requirements depend on the building and the work proposed. Share any approved specifications or inspection notes before requesting a quote. Confirm applicable fire and accessibility requirements with your building professional."),
  ('Which areas do you cover?', 'Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.'),
  ('How do I request service?', 'Use the online request form, email ' + EMAIL + ', or call ' + PHONE + '.'),
 ]
@@ -442,6 +442,12 @@ def service_menu(rel):
             f'{directory(rel, menu=True)}</div></details>')
 
 
+def visitor_entry(rel):
+    return linkrow(rel, 'Visitor entry', 'Trouble at the lobby panel?', [
+        ('Intercom and buzzer faults', 'services/access-control/#intercom',
+         'Describe a missed call, one-way audio or an entrance that stays locked.')])
+
+
 def request_form():
     options = ''.join(f'<label><input type="checkbox" name="service" data-service="{key}" '
                       f'value="{e(s["name"])}">{e(s["name"])}</label>'
@@ -451,10 +457,12 @@ def request_form():
 
 def service_content(rel, s, trail):
     key = s['slug']
-    guide = {'glass':'storefront', 'hardware-installation':'hardware-supply'}.get(key, key)
+    guide = {'universal-washroom-automation':'automatic-doors', 'glass':'storefront', 'hardware-installation':'hardware-supply'}.get(key, key)
     related = [(SVC[k]['name'], 'services/'+k+'/', svc_blurb[k]) for k in RELATED[key]]
     if s in EXTRA:
         overview = cards('Project details', 'What to consider.', s['do'])
+        if key == 'universal-washroom-automation':
+            overview = cards('Service request', 'Where did the problem occur?', s['do'])
         title, path, intro = guide_link(guide)
         aside = (f'<aside class="reveal"><p class="kick mono">Knowledge centre</p>'
                  f'<a class="lcard" href="{rel}{path}"><span>{e(title)}</span>'
@@ -466,6 +474,18 @@ def service_content(rel, s, trail):
                    checklist('When to call', 'Signs it is time to call us.', s['signs'], pic(rel, s)),
                    steps(rel), faq(s['faqs']),
                    linkrow(rel, 'Knowledge centre', 'Before a service visit.', [guide_link(key)])]
+    if key == 'automatic-doors':
+        content.insert(1, cards('Accessible entrances', 'Choosing controls for an existing entrance', [
+            ('Push plate', 'A visitor presses a control to request opening. Can someone reach it from the approach without moving into the swing path?'),
+            ('Wave switch', 'A nearby hand movement requests opening without contact. Describe where visitors wait and whether passing traffic triggers unwanted openings.'),
+            ('Two doors in sequence', 'For a vestibule, name the street door and lobby door separately. Explain where visitors have to stop, turn or back up.')]))
+        content.insert(2, linkrow(rel, 'Privacy controls', 'Is the door inside a washroom?', [
+            ('Universal washroom automation', 'services/universal-washroom-automation/', 'Report a privacy or occupancy indicator fault.')]))
+    if key == 'access-control':
+        content.insert(1, '<div id="intercom" style="scroll-margin-top:7rem">' + linkrow(
+            rel, 'Intercom troubleshooting', 'The visitor can call but the door stays locked', [
+                ('Request intercom service', 'contact/?service=intercom#request',
+                 'A conversation confirms the call connected. It does not confirm the door opened. Tell us whether the listing appeared, the call rang and both people could hear. Note whether one listing or several are affected. Leave out resident names and codes.')]) + '</div>')
     return hero(rel, trail, s['name'], s['h1'], s['lede']) + main(
         answer(s['answer'], q=s['q']), *content,
         linkrow(rel, 'Related services', 'You may also need.', related + [('All services','services/','Explore the full range')]),
@@ -550,7 +570,7 @@ def build():
                   ('Priority line', 'Building emergencies go to the front of the queue.')], cols=2),
               checklist('Who it is for', 'A fit if this sounds familiar.', ['You manage more than one building', "You aren't sure who still has keys or fobs", 'The same door keeps getting patched', 'Three vendors each blame the other two', 'You want one invoice and one phone number']),
               linkrow(rel, 'By building type', 'See how it works for your kind of building.', [(i['name'], 'industries/%s/' % i['slug'], i['lede']) for i in INDUSTRIES]),
-              steps(rel), faq(bp_faqs), cta(rel, 'Put every door on one account.')),
+              visitor_entry(rel), steps(rel), faq(bp_faqs), cta(rel, 'Put every door on one account.')),
           [crumbs_ld(T), svc_ld('Building Program', p, 'One account for locksmith work, access control, door repair and automatic doors across a portfolio of buildings.')])
 
     # ---- industries ----
@@ -568,8 +588,8 @@ def build():
     additional = {
         'retail-franchise':['storefront','glass','cctv'],
         'apartments-condos':['barrier-arm-gates','cctv','maintenance'],
-        'offices':['hardware-installation','cctv'],
-        'public-sector':['hardware-supply','hardware-installation']
+        'offices':['universal-washroom-automation','hardware-installation','cctv'],
+        'public-sector':['universal-washroom-automation','hardware-supply','hardware-installation']
     }
     for i in INDUSTRIES:
         p = 'industries/%s/' % i['slug']; T = [('Home', ''), ('Industries', 'industries/'), (i['name'], p)]
@@ -578,7 +598,7 @@ def build():
               hero(rel, T, i['name'], i['h1'], i['lede'], img='hero-ending.jpg') + main(
                   answer(i['answer'], q='What does UTS Service do for %s?' % i['name'].lower()),
                   cards('What we handle', 'The door problems this kind of building has.', i['items'], cols=2),
-                  note,
+                  note, visitor_entry(rel) if i['slug'] == 'apartments-condos' else '',
                   linkrow(rel, 'Services', 'What we usually do here.', [(SVC[k]['name'], 'services/%s/' % k, svc_blurb[k]) for k in i['svc'] + additional[i['slug']]]),
                   steps(rel), faq(i['faqs']), cta(rel)),
               [crumbs_ld(T), svc_ld('Locksmith, access control and door services for ' + i['name'].lower(), p, i['desc'])])

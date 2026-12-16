@@ -11,15 +11,17 @@
           <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
           <label class="full">Building address<input name="address" autocomplete="street-address"></label>
           <label>Property type<select name="property_type" required><option value="">Choose one</option><option>Apartment or condo</option><option>Retail or franchise</option><option>Office or commercial</option><option>Industrial</option><option>Government or public building</option><option>Other</option></select></label>
-          <label>How urgent?<select name="urgency" required><option value="">Choose one</option><option>Within 3 hours</option><option>Today</option><option>Any time this week</option><option>When available</option></select></label>
+          <label>Requested timing (subject to confirmation)<select name="urgency" required><option value="">Choose one</option><option>Within 3 hours</option><option>Today</option><option>Any time this week</option><option>When available</option></select></label>
         </div>
         <fieldset><legend>What do you need? (pick any)</legend><div class="checks">
           {{OPTIONS}}
           <label><input type="checkbox" name="service" value="Fire-rated doors">Fire-rated doors</label>
-          <label><input type="checkbox" name="service" value="Intercom or buzzer">Intercom or buzzer</label>
+          <label><input type="checkbox" name="service" data-service="intercom" value="Intercom or buzzer">Intercom or buzzer</label>
           <label><input type="checkbox" name="service" value="Other">Other</label>
         </div></fieldset>
-        <label class="full">Details<textarea name="message" rows="4" placeholder="Describe the work or list the parts and quantities you need. Please leave out passwords and key codes."></textarea></label>
+        <label class="full">Details<textarea aria-describedby="request-help" name="message" rows="4" placeholder="Describe the work or list the parts and quantities you need. Please leave out passwords and key codes."></textarea></label>
+        <p class="pnote" id="request-help">Name the entrance or room and when the issue began. Tell us if the accessible route is unavailable. Leave out passwords, entry codes, resident names and footage. Never send photos from inside a washroom.</p>
+        <p class="pnote">This form sends your details to UTS Service through Web3Forms to respond to your request. For privacy questions, <a href="mailto:Admin@utsservice.ca">email UTS Service</a>.</p>
         <div class="row"><button type="submit" class="btn btn-primary">Send request</button></div>
         <p class="pnote" data-status aria-live="polite">Goes straight to the UTS team. Rather talk? Call <a href="tel:+16476764408">+1 647-676-4408</a>.</p>
       </form>
