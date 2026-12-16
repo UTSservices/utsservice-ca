@@ -1,4 +1,4 @@
-// Local queue for a consent-managed analytics container. No storage or beacons.
+// Keep preview events local. Only the production head initializes gtag.
 (() => {
   const canonical = document.querySelector('link[rel=canonical]');
   if (!canonical) return;
@@ -13,7 +13,11 @@
   const source = !host ? 'unknown' : host === location.hostname ? 'internal' : hosts[domain] || 'other';
   const emit = event => {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event, uts_page:page, uts_referrer:source});
+    const params = {uts_page:page, uts_referrer:source};
+    window.dataLayer.push({event, ...params});
+    const name = event === 'uts_view' ? 'page_view' :
+                 event === 'uts_request_success' ? 'generate_lead' : event;
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
   };
   emit('uts_view');
   document.addEventListener('click', e => {

@@ -8,9 +8,16 @@
     ad_personalization: 'denied', analytics_storage: 'denied'
   });
   window.gtag('js', new Date());
+  const id = 'G-FBTDJ3ZKVH';
+  // Send a single explicit page view with the same attribution as lead events.
+  window.gtag('config', id, {
+    send_page_view: false,
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+  });
   const tag = document.createElement('script');
   tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5M3BM6TW';
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   document.head.appendChild(tag);
 })();
 </script>
