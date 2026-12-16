@@ -16,6 +16,39 @@ if(sticky&&req)new IntersectionObserver(es=>sticky.classList.toggle('hide',es[0]
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
 })();
 
+(() => {
+  const menus = document.querySelectorAll('.service-menu');
+  for (const menu of menus) {
+    document.addEventListener('click', e => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener('focusin', e => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        const button = menu.closest('.mnav') ? document.getElementById('menu-btn') : menu.querySelector('summary');
+        button.focus();
+      }
+    });
+  }
+
+  const form = document.getElementById('reqform');
+  if (!form) return;
+  const requested = new URLSearchParams(location.search).get('service');
+  const choice = [...form.querySelectorAll('[data-service]')].find(input => input.dataset.service === requested);
+  if (choice) choice.checked = true;
+
+  const supply = form.querySelector('[data-service="hardware-supply"]');
+  const title = form.querySelector('.ptitle');
+  const updateTitle = () => {
+    title.textContent = supply.checked ? 'Request a hardware quote' : 'Request service';
+  };
+  supply.addEventListener('change', updateTitle);
+  updateTitle();
+})();
+
 /* service request form (Web3Forms) */
 (()=>{const f=document.getElementById('reqform');if(!f)return;const st=f.querySelector('[data-status]'),btn=f.querySelector('button[type=submit]'),orig=st.innerHTML;
 f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)return;
@@ -28,7 +61,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)r
   if(!d.get('access_key')){const body=['Name: '+d.get('name'),'Company: '+(d.get('company')||''),'Email: '+d.get('email'),'Phone: '+d.get('phone'),'Address: '+(d.get('address')||''),'Property: '+d.get('property_type'),'Urgency: '+d.get('urgency'),'Services: '+d.get('services'),'','Details:',d.get('message')||''].join('\n');location.href='mailto:Admin@utsservice.ca?subject='+encodeURIComponent(d.get('subject'))+'&body='+encodeURIComponent(body);st.innerHTML='Your email app should open with everything filled in. Press send there. Reference <strong>#'+ref+'</strong>.';return}
   btn.disabled=true;btn.textContent='Sending...';f.classList.remove('err');
   try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:d});const j=await r.json();if(!j.success)throw 0;
-    document.dispatchEvent(new Event('uts:sent'));f.classList.add('sent');f.innerHTML='<p class="mono ptitle">Request sent</p><h3 class="sent-h">Thanks, we have it.</h3><p class="pnote">Your reference is <strong>#'+ref+'</strong>. We will get back to you the same business day. If it cannot wait, call <a href="tel:+16476764408">+1 647-676-4408</a>.</p>';
+    document.dispatchEvent(new CustomEvent('uts:sent',{detail: Array.from(f.querySelectorAll('[data-service]:checked'), input => input.dataset.service)}));f.classList.add('sent');f.innerHTML='<p class="mono ptitle">Request sent</p><h3 class="sent-h">Thanks, we have it.</h3><p class="pnote">Your reference is <strong>#'+ref+'</strong>. We will get back to you the same business day. If it cannot wait, call <a href="tel:+16476764408">+1 647-676-4408</a>.</p>';
   }catch(_){f.classList.add('err');st.innerHTML='That did not go through. Please call <a href="tel:+16476764408">+1 647-676-4408</a> or email <a href="mailto:Admin@utsservice.ca">Admin@utsservice.ca</a>.';btn.disabled=false;btn.textContent='Send request'}
 });})();
 
@@ -45,9 +78,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)r
   const host = document.referrer ? new URL(document.referrer).hostname : '';
   const domain = Object.keys(hosts).find(d => host === d || host.endsWith('.' + d));
   const source = !host ? 'unknown' : host === location.hostname ? 'internal' : hosts[domain] || 'other';
-  const emit = event => {
+  const emit = (event, services = []) => {
     window.dataLayer = window.dataLayer || [];
     const params = {uts_page:page, uts_referrer:source};
+    if (services.length) params.uts_service = services.length === 1 ? services[0] : services.includes('hardware-supply') && services.includes('hardware-installation') ? 'hardware-both' : 'multiple';
     window.dataLayer.push({event, ...params});
     const name = event === 'uts_view' ? 'page_view' :
                  event === 'uts_request_success' ? 'generate_lead' : event;
@@ -61,5 +95,5 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)r
     else if (a.protocol === 'mailto:') emit('uts_email_click');
     else if (a.hash === '#request') emit('uts_request_click');
   });
-  document.addEventListener('uts:sent', () => emit('uts_request_success'));
+  document.addEventListener('uts:sent', e => emit('uts_request_success', e.detail));
 })();

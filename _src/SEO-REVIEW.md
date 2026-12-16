@@ -1,8 +1,22 @@
 # UTS Service Inc search visibility review
 
-Work is on seo-ai-review-2026-12-15, starting at 8514289. The original repository used a Python static generator with 23 sitemap URLs, www canonicals, trailing slashes, regional copy, FAQ and service markup, two AI reference files and open crawler rules. It had no configured analytics collector in the site templates. The new build contains 30 sitemap URLs. Production has not been changed.
+## Expanded commercial services preview
 
-## Implementation
+The expanded-commercial-services branch starts at production commit 1ce8dcd. It brings the sitemap from 30 to 40 URLs. The original launch notes below describe the preceding release.
+
+Customers can choose a service from the homepage, service hub, regional directories, desktop dropdown or mobile menu. The six additions are CCTV, storefronts, glass, hardware supply only, hardware installation and barrier arm gates. The directory retains the original service URLs and links to 24/7 emergency help. Each service passes its slug to the request page as an editable preselection. The clean contact URL stays canonical.
+
+Four new guides cover describing storefront damage, preparing a hardware schedule, planning a camera view and recording a gate fault. The HTML, offer catalogue, form options and AI reference files share the same service records. Automated checks verify these lists agree. Site search visibility and inclusion in AI answers remain up to each platform.
+
+For GA4, register uts_service as an event-scoped custom dimension to break down generate_lead. Values include hardware-supply, hardware-installation, hardware-both and multiple. Only predefined option identifiers are used. Browser tests used simulated submissions. No additional customer inquiry was sent.
+
+Before publishing, confirm service wording and review the preview. After approval, check the live sitemap in Google Search Console and Bing Webmaster Tools and review service landing pages, inquiries and Bing AI Performance after enough traffic accumulates.
+
+## Initial release
+
+The original work started at 8514289 on seo-ai-review-2026-12-15. The original repository used a Python static generator with 23 sitemap URLs, www canonicals, trailing slashes, regional copy, FAQ and service markup, two AI reference files and open crawler rules. It had no configured analytics collector in the site templates. The new build contains 30 sitemap URLs. Production has not been changed.
+
+## Original implementation
 
 1. **Technical search.** Kept the existing host, URL structure and four established service routes. Updated homepage and coverage titles. Omitted unverified modification dates from the footer, schema, sitemap and full reference because the previous generator advanced them on every build. The 404 page uses root-based navigation even for deep paths, with no canonical or social URL pointing at an error page. Vercel configuration requests noindex for source files. A source header is not access control.
 2. **Machine-readable content.** Reused the existing Googlebot, Bingbot, OpenAI, Perplexity and Claude permissions. Search retrieval and training permissions are distinct. Google-Extended is not the switch for AI Overviews. Googlebot and Bingbot access supports Google and Microsoft search discovery. ChatGPT, Gemini, Perplexity, Claude and Copilot each decide which sources to retrieve and cite. Updated both optional llms files. Each page now identifies the same business and website and uses a single page entity. Service and TechArticle entities link to their pages. Repeated FAQ markup is concentrated on the FAQ page while visible answers remain available elsewhere. A 24/7 emergency contact and emergency service schedule avoid implying all-day office hours.

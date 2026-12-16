@@ -6,6 +6,7 @@ Two switches matter at launch:
   INDEXABLE False while this is a preview, True the day it becomes the real site
 """
 import os, json, html
+from commercial import EXTRA, GROUPS, SUMMARY, RELATED, FIELD_GUIDES
 from resources import MAINTENANCE, GUIDES, AREA_NOTES
 
 BASE = 'https://www.utsservice.ca'
@@ -144,6 +145,8 @@ SERVICES = [
 ]
 
 SERVICES.append(MAINTENANCE)
+SERVICES.extend(EXTRA)
+GUIDES.update(FIELD_GUIDES)
 
 INDUSTRIES = [
  dict(slug='apartments-condos', name='Apartments and condos', title='Locks, Fobs and Doors for Apartments & Condos | UTS Service',
@@ -201,10 +204,10 @@ INDUSTRIES = [
 ]
 
 GENERAL_FAQS = [
- ('What does UTS Service do?', 'UTS Service is a commercial security company in North York, Ontario. We do locksmith work, access control, door repair and automatic doors for apartment buildings and businesses across the GTA.'),
+ ('What does UTS Service do?', SUMMARY),
  ('Do you work with property management companies?', 'Yes. Most of our work is for managers with more than one building. One account, one team, every site.'),
  ('How fast can you get here?', "Emergency service is available 24/7. Call and we'll give you a real arrival time on the phone."),
- ('Do you quote before starting?', "Always. You'll know the price before we touch a door."),
+ ('Do you quote before starting?', "Always. You'll know the price before work begins."),
  ('Is the work code compliant?', "Yes. We install hardware that meets fire code and accessibility requirements, and we'll tell you if something you have doesn't."),
  ('Which areas do you cover?', 'Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.'),
  ('How do I request service?', 'Use the online request form, email ' + EMAIL + ', or call ' + PHONE + '.'),
@@ -214,7 +217,7 @@ NAV = [('Services', 'services/'), ('Buildings', 'building-program/'), ('Industri
 
 BUSINESS = {"@type": "Locksmith", "@id": BASE + "/#business", "name": "UTS Service", "url": BASE + "/", "telephone": PHONE_TEL, "email": EMAIL,
  "image": BASE + "/assets/hero-ending.jpg", "logo": BASE + "/assets/apple-touch-icon.png",
- "description": "Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the GTA.",
+ "description": SUMMARY,
  "address": {"@type": "PostalAddress", "streetAddress": "50 Alness St, Unit 1", "addressLocality": "North York", "addressRegion": "ON", "postalCode": "M3J 2G9", "addressCountry": "CA"},
  "hasMap": MAPS, "areaServed": ALL_CITIES,
  "knowsAbout": ["Commercial locksmith", "Access control systems", "Door repair", "Automatic doors", "Master key systems"]}
@@ -227,6 +230,15 @@ BUSINESS.update(legalName="UTS Service Inc", contactPoint={
         "opens": "00:00", "closes": "23:59"}})
 WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/",
            "name": "UTS Service", "publisher": {"@id": BUSINESS["@id"]}, "inLanguage": "en-CA"}
+BUSINESS['knowsAbout'].extend(s['name'] for s in EXTRA)
+BUSINESS['hasOfferCatalog'] = {
+    '@type': 'OfferCatalog', 'name': 'Commercial services',
+    'url': BASE + '/services/',
+    'itemListElement': [{'@type':'Offer', 'itemOffered':{
+        '@type':'Service', 'name':s['name'],
+        '@id':BASE+'/services/'+s['slug']+'/#service',
+        'url':BASE+'/services/'+s['slug']+'/'}} for s in SERVICES]
+}
 pages = []
 
 def faq_ld(qas):
@@ -253,9 +265,16 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
                     page["mainEntity"] = {"@id": node["@id"]}
         ld = entities + [page]
     graph = {"@context": "https://schema.org", "@graph": ld}
-    nav = ''.join('<li><a href="%s%s"%s>%s</a></li>' % (rel, p, ' aria-current="page"' if path.startswith(p) else '', n) for n, p in NAV)
-    mnav = ''.join('<a href="%s%s">%s</a>' % (rel, p, n) for n, p in NAV) + '<a href="%scontact/">Contact</a>' % rel
-    svc_links = ''.join('<li><a href="%sservices/%s/">%s</a></li>' % (rel, s['slug'], s['name']) for s in SERVICES)
+    if path.startswith('services/') and path.count('/') == 2:
+        key = path.split('/')[1]
+        req = rel + 'contact/?service=' + key + '#request'
+        body = body.replace(rel + 'contact/#request', req)
+        if key == 'hardware-supply':
+            body = body.replace('>Request service</a>', '>Request hardware quote</a>')
+    menu = service_menu(rel)
+    nav = '<li>'+menu+'</li>' + ''.join('<li><a href="%s%s"%s>%s</a></li>' % (rel,p,' aria-current="page"' if path.startswith(p) else '',n) for n,p in NAV if p != 'services/')
+    mnav = menu + ''.join('<a href="%s%s">%s</a>' % (rel,p,n) for n,p in NAV if p != 'services/') + '<a href="%scontact/">Contact</a>' % rel
+    svc_links = ''.join('<li><a href="%sservices/%s/">%s</a></li>' % (rel, s['slug'], e(s['name'])) for s in SERVICES)
     ind_links = '<li><a href="%sbuilding-program/">Building Program</a></li>' % rel + ''.join('<li><a href="%sindustries/%s/">%s</a></li>' % (rel, s['slug'], s['name']) for s in INDUSTRIES)
     area_links = ''.join('<li><a href="%sservice-areas/%s/">%s</a></li>' % (rel, r[0], r[1]) for r in REGIONS)
     out = f'''<!doctype html>
@@ -308,7 +327,7 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
   <div class="wrap fwrap">
     <div class="fbrand">
       <img src="{rel}assets/uts-logo.png" alt="UTS Service" width="444" height="160" loading="lazy">
-      <p>Locksmith, access control, door repair and automatic doors across Ontario.</p>
+      <p>Commercial doors, glass, hardware, security and parking gates across the GTA.</p>
       <ul>
         <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -318,7 +337,7 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
     <div><h2>Services</h2><ul>{svc_links}<li><a href="{rel}emergency-service/">24/7 emergency service</a></li></ul></div>
     <div><h2>Who we serve</h2><ul>{ind_links}</ul></div>
     <div><h2>Service areas</h2><ul>{area_links}</ul></div>
-    <div><h2>Company</h2><ul><li><a href="{rel}about/">About</a></li><li><a href="{rel}knowledge-centre/">Knowledge centre</a></li><li><a href="{rel}faq/">FAQ</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}contact/#request">Request service</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="{rel}about/">About</a></li><li><a href="{rel}knowledge-centre/">Knowledge centre</a></li><li><a href="{rel}faq/">FAQ</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{req}">Request service</a></li></ul></div>
     <p class="legal">© 2026 UTS Service. All rights reserved.</p>
   </div>
 </footer>
@@ -361,12 +380,12 @@ def checklist(kicker, h2, items, aside=''):
     return f'<section class="psec"><div class="wrap split2"><div><p class="kick mono reveal">{KICK}{e(kicker)}</p><h2 class="h reveal">{e(h2)}</h2><ul class="prog-list reveal">{li}</ul></div>{aside}</div></section>'
 
 def steps(rel):
-    S = [('Tell us what you have', 'Use the request form or call. A few details about the building and the doors is enough.'),
-         ('We look at it', 'For anything beyond a simple fix, we walk the site and see the doors in person.'),
-         ('You get a price first', "You'll know the price before we touch a door."),
-         ('We do the work', 'One crew handles the lock, the reader and the door, and shows you what was done.')]
+    S = [('Tell us what you have', 'Use the request form or call. Include the site address and the part, equipment or opening involved.'),
+         ('We look at it', 'We review the parts list or arrange a site visit if the work needs an assessment.'),
+         ('You get a price first', "You'll know the price before work begins."),
+         ('We do the work', 'For installations and repairs, we review the completed work with you.')]
     c = ''.join('<li class="reveal"><span class="mono">%02d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, e(a), e(b)) for i, (a, b) in enumerate(S))
-    return f'<section class="psec"><div class="wrap"><p class="kick mono reveal">{KICK}How it works</p><h2 class="h reveal">From first call to finished door.</h2><ol class="steps">{c}</ol></div></section>'
+    return f'<section class="psec"><div class="wrap"><p class="kick mono reveal">{KICK}How it works</p><h2 class="h reveal">How your request works.</h2><ol class="steps">{c}</ol></div></section>'
 
 def faq(qas, h2='Questions people ask us', open_first=True):
     d = ''.join('<details%s><summary>%s</summary><p>%s</p></details>' % (' open' if (i == 0 and open_first) else '', e(q), e(a)) for i, (q, a) in enumerate(qas))
@@ -395,17 +414,75 @@ svc_blurb = {'locksmith': 'Rekeys, master keys and high-security locks', 'access
 svc_blurb['maintenance'] = 'Scheduled checks for entrances and hardware'
 CENTRE = 'knowledge-centre/'
 
+svc_blurb.update({s['slug']:s['lede'] for s in EXTRA})
+
+def service_link(key):
+    if key == 'emergency-service':
+        return '24/7 emergency service', 'emergency-service/'
+    return SVC[key]['name'], 'services/' + key + '/'
+
+
+def directory(rel, photos=False, menu=False):
+    blocks = []
+    for title, image, keys in GROUPS:
+        links = ''.join(f'<a href="{rel}{path}">{e(name)}</a>'
+                        for name, path in map(service_link, keys))
+        if menu:
+            blocks.append(f'<div><strong>{e(title)}</strong>{links}</div>')
+        else:
+            photo = pic(rel, SVC[image]) if photos else ''
+            blocks.append(f'<article class="reveal">{photo}<div class="txt"><h3>{e(title)}</h3>{links}</div></article>')
+    classes = 'service-list' if menu else 'svc service-list'
+    return f'<div class="{classes}">{"".join(blocks)}</div>'
+
+
+def service_menu(rel):
+    return (f'<details class="service-menu"><summary>Services</summary>'
+            f'<div class="service-panel"><a href="{rel}services/">All services</a>'
+            f'{directory(rel, menu=True)}</div></details>')
+
+
+def request_form():
+    options = ''.join(f'<label><input type="checkbox" name="service" data-service="{key}" '
+                      f'value="{e(s["name"])}">{e(s["name"])}</label>'
+                      for key, s in SVC.items())
+    return rd('form.html').replace('{{W3F_KEY}}', W3F_KEY).replace('{{OPTIONS}}', options)
+
+
+def service_content(rel, s, trail):
+    key = s['slug']
+    guide = {'glass':'storefront', 'hardware-installation':'hardware-supply'}.get(key, key)
+    related = [(SVC[k]['name'], 'services/'+k+'/', svc_blurb[k]) for k in RELATED[key]]
+    if s in EXTRA:
+        overview = cards('Project details', 'What to consider.', s['do'])
+        title, path, intro = guide_link(guide)
+        aside = (f'<aside class="reveal"><p class="kick mono">Knowledge centre</p>'
+                 f'<a class="lcard" href="{rel}{path}"><span>{e(title)}</span>'
+                 f'<small>{e(intro)}</small></a></aside>')
+        preparation = checklist('Your request', 'Details to include.', s['signs'], aside)
+        content = [overview, preparation, faq(s['faqs'])]
+    else:
+        content = [cards('What we do', 'What is included.', s['do']),
+                   checklist('When to call', 'Signs it is time to call us.', s['signs'], pic(rel, s)),
+                   steps(rel), faq(s['faqs']),
+                   linkrow(rel, 'Knowledge centre', 'Before a service visit.', [guide_link(key)])]
+    return hero(rel, trail, s['name'], s['h1'], s['lede']) + main(
+        answer(s['answer'], q=s['q']), *content,
+        linkrow(rel, 'Related services', 'You may also need.', related + [('All services','services/','Explore the full range')]),
+        cta(rel, 'Request a hardware quote.' if key == 'hardware-supply' else 'Tell us what you need.'))
+
+
 def guide_link(key):
     slug, title, intro, _ = GUIDES[key]
     return title, CENTRE + slug + '/', intro
 
 def knowledge():
     trail = [('Home', ''), ('Knowledge centre', CENTRE)]
-    shell(CENTRE, 'Commercial Door and Access Guides | UTS Service',
-          'Technical guides for building managers on door faults, automatic entrances, keys, fobs and preventive maintenance.',
-          hero('../', trail, 'Knowledge centre', 'Commercial door and access guides',
+    shell(CENTRE, 'Commercial Building Service Guides | UTS Service',
+          'Practical guides to storefront damage, glass, CCTV, gate faults, door hardware, locks and preventive maintenance for building managers.',
+          hero('../', trail, 'Knowledge centre', 'Building service guides',
                'Observe a fault safely, record the details and decide when to call.') +
-          main(linkrow('../', 'Field guides', 'What is happening at the door?',
+          main(linkrow('../', 'Field guides', 'Choose a guide for your project.',
                        [guide_link(k) for k in GUIDES]), cta('../')), [crumbs_ld(trail)])
     for key, (slug, title, intro, sections) in GUIDES.items():
         path = CENTRE + slug + '/'
@@ -419,7 +496,7 @@ def knowledge():
               hero('../../', crumbs, 'Technical guide', title, intro) +
               main('<article>', *(answer(body, 'Step %d' % n, heading)
                    for n,(heading,body) in enumerate(sections,1)), '</article>',
-                   linkrow('../../', 'Next steps', 'Get help with this entrance.', [
+                   linkrow('../../', 'Next steps', 'Find the right service.', [
                        (SVC[key]['name'], 'services/'+key+'/', svc_blurb[key]),
                        ('24/7 emergency service','emergency-service/','For urgent door, lock or access problems'),
                        ('Knowledge centre',CENTRE,'Browse all guides')])),
@@ -431,25 +508,24 @@ def build():
     # shared assets
     open(os.path.join(ROOT, 'assets/site.css'), 'w', encoding='utf-8').write(rd('home.css') + '\n' + rd('inner.css'))
     for n in ('home.js', 'site.js'):
-        open(os.path.join(ROOT, 'assets', n), 'w', encoding='utf-8').write(rd(n) + '\n' + rd('form.js') + '\n' + rd('visibility.js'))
+        open(os.path.join(ROOT, 'assets', n), 'w', encoding='utf-8').write(rd(n) + '\n' + rd('directory.js') + '\n' + rd('form.js') + '\n' + rd('visibility.js'))
 
     # ---- home ----
-    shell('', 'Commercial Locksmith and Door Service in Toronto & GTA | UTS Service',
-          'Locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the GTA. One team for every entrance.',
-          rd('home.body.html').replace('{{REL}}', '').replace('{{FORM}}', rd('form.html').replace('{{W3F_KEY}}', W3F_KEY)),
+    shell('', 'Commercial Doors, Glass & Security in Toronto and the GTA | UTS Service',
+          'UTS Service provides commercial doors, storefronts, glass, locksmith work, CCTV, access control, hardware and barrier arm gates in the GTA. 24/7 emergencies.',
+          rd('home.body.html').replace('{{DIRECTORY}}', directory('', photos=True)).replace('{{REL}}', '').replace('{{FORM}}', request_form()),
           [],
           extra_head=rd('home.head.html'), scripts=('assets/home.js',), home=True)
 
     # ---- services hub ----
     rel = '../'
     T = [('Home', ''), ('Services', 'services/')]
-    shell('services/', 'Locksmith, Access Control and Door Services | UTS Service',
-          'Four trades from one crew: commercial locksmith, access control, door repair and automatic doors for buildings across the GTA.',
-          hero(rel, T, 'Services', 'Four trades. One crew.', 'Locks, access control, door repair and automatic doors, handled by the same team.') + main(
-              answer('UTS Service covers the four trades an entrance depends on: locksmith work, access control, door repair and automatic doors. Having one team do all four means the lock, the reader and the door are set up to work together, and one company answers for the result.', q='What services does UTS Service offer?'),
-              cards('What we do', 'Pick the door problem you have.', [(s['name'], s['lede'], 'services/%s/' % s['slug']) for s in SERVICES], cols=2, rel=rel),
-              steps(rel),
-              linkrow(rel, 'Who we serve', 'Built for buildings, not one-off calls.', [('Building Program', 'building-program/', 'One account for every door')] + [(i['name'], 'industries/%s/' % i['slug'], i['lede']) for i in INDUSTRIES]),
+    shell('services/', 'Commercial Door, Glass, CCTV & Gate Services | UTS Service',
+          'Choose storefront or glass repair, CCTV, gates, access control, locksmith work, door maintenance, hardware supply or installation in Toronto and the GTA.',
+          hero(rel, T, 'Services', 'Commercial building services', 'From a single replacement part to a new storefront. Choose a service or include several in one request.') + main(
+              '<section class="psec"><div class="wrap"><h2 class="h">What do you need?</h2>'+directory(rel)+'</div></section>',
+              answer(SUMMARY, q='What services does UTS Service offer?'),
+              linkrow(rel, 'Who we serve', 'Who we work with.', [('Building Program', 'building-program/', 'One account for every door')] + [(i['name'], 'industries/%s/' % i['slug'], i['lede']) for i in INDUSTRIES]),
               faq(GENERAL_FAQS[:5]), cta(rel)),
           [crumbs_ld(T), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s['name'], "url": BASE + '/services/%s/' % s['slug']} for i, s in enumerate(SERVICES)]}])
 
@@ -457,16 +533,7 @@ def build():
     rel = '../../'
     for s in SERVICES:
         p = 'services/%s/' % s['slug']; T = [('Home', ''), ('Services', 'services/'), (s['name'], p)]
-        others = [(o['name'], 'services/%s/' % o['slug'], svc_blurb[o['slug']]) for o in SERVICES if o is not s]
-        shell(p, s['title'], s['desc'],
-              hero(rel, T, s['name'], s['h1'], s['lede']) + main(
-                  answer(s['answer'], q=s['q']),
-                  cards('What we do', 'What is included.', s['do'], cols=3),
-                  checklist('When to call', 'Signs it is time to call us.', s['signs'], pic(rel, s)),
-                  steps(rel), faq(s['faqs']),
-                  linkrow(rel, 'Knowledge centre', 'Before a service visit.', [guide_link(s['slug'])]),
-                  linkrow(rel, 'Related', 'Often done on the same visit.', others + [('Service areas', 'service-areas/', 'Where we work')]),
-                  cta(rel)),
+        shell(p, s['title'], s['desc'], service_content(rel, s, T),
               [crumbs_ld(T), svc_ld(s['name'], p, s['desc'])], og='assets/%s.jpg' % s['img'])
 
     # ---- building program ----
@@ -491,13 +558,19 @@ def build():
     ind_faqs = [('Do you work for homeowners?', 'No. UTS Service works for buildings and businesses: apartment and condo buildings, retail and franchise locations, offices and public buildings.'), GENERAL_FAQS[1], GENERAL_FAQS[4], GENERAL_FAQS[3]]
     shell('industries/', 'Who We Serve: Buildings and Businesses | UTS Service',
           'Locks, access control and doors for apartment and condo buildings, retail and franchise locations, offices and public buildings across the GTA.',
-          hero(rel, T, 'Who we serve', 'Built for buildings, not one-off calls.', 'Property managers, retailers, offices and public buildings across the GTA.') + main(
+          hero(rel, T, 'Who we serve', 'Who we work with.', 'Property managers, retailers, offices and public buildings across the GTA.') + main(
               answer('UTS Service works for the people responsible for buildings: property managers and condo boards, retail and franchise operators, office and facility managers, and public sector teams. Every customer is a building or a business, and most have more than one site.', q='Who does UTS Service work for?'),
               cards('By building type', 'Find your kind of building.', [(i['name'], i['lede'], 'industries/%s/' % i['slug']) for i in INDUSTRIES], cols=2, rel=rel),
-              linkrow(rel, 'For portfolios', 'More than one building?', [('Building Program', 'building-program/', 'One account for every door'), ('Services', 'services/', 'The four trades we cover'), ('Service areas', 'service-areas/', 'Where we work')]),
+              linkrow(rel, 'For portfolios', 'More than one building?', [('Building Program', 'building-program/', 'One account for every door'), ('Services', 'services/', 'Browse all services'), ('Service areas', 'service-areas/', 'Where we work')]),
               steps(rel), faq(ind_faqs), cta(rel)),
           [crumbs_ld(T)])
     rel = '../../'
+    additional = {
+        'retail-franchise':['storefront','glass','cctv'],
+        'apartments-condos':['barrier-arm-gates','cctv','maintenance'],
+        'offices':['hardware-installation','cctv'],
+        'public-sector':['hardware-supply','hardware-installation']
+    }
     for i in INDUSTRIES:
         p = 'industries/%s/' % i['slug']; T = [('Home', ''), ('Industries', 'industries/'), (i['name'], p)]
         note = '<section class="psec"><div class="wrap"><p class="pnote2 reveal">%s</p></div></section>' % e(i['note']) if i.get('note') else ''
@@ -506,7 +579,7 @@ def build():
                   answer(i['answer'], q='What does UTS Service do for %s?' % i['name'].lower()),
                   cards('What we handle', 'The door problems this kind of building has.', i['items'], cols=2),
                   note,
-                  linkrow(rel, 'Services', 'What we usually do here.', [(SVC[k]['name'], 'services/%s/' % k, svc_blurb[k]) for k in i['svc']]),
+                  linkrow(rel, 'Services', 'What we usually do here.', [(SVC[k]['name'], 'services/%s/' % k, svc_blurb[k]) for k in i['svc'] + additional[i['slug']]]),
                   steps(rel), faq(i['faqs']), cta(rel)),
               [crumbs_ld(T), svc_ld('Locksmith, access control and door services for ' + i['name'].lower(), p, i['desc'])])
 
@@ -529,7 +602,7 @@ def build():
         where = 'outside the GTA' if slug == 'southern-ontario' else 'in ' + name
         h1 = 'Commercial locksmith and access control ' + ('beyond the GTA' if slug == 'southern-ontario' else 'in ' + name)
         qas = [('Does UTS Service work %s?' % where, 'Yes. We work in %s.' % clist),
-               ('What do you do %s?' % where, 'The same four trades we do everywhere: locksmith work, access control, door repair and automatic doors, for apartment buildings and businesses.'),
+               ('What do you do %s?' % where, 'We handle doors, storefronts, glass, locks, CCTV, access control, door hardware and barrier arm gates. Include the site address so we can confirm the work and timing.'),
                ('Can one account cover all our buildings %s?' % where, 'Yes. Property managers and brands with several sites can put every building on one account through our Building Program, with one team and one record of the locks, keys and fobs at each site.'),
                ('Do you handle door emergencies %s?' % where, "Yes. Call %s for 24/7 service. Building emergencies go to the front of our queue, and we'll give you a real arrival time on the phone." % PHONE),
                ('How do I book a visit?', 'Use the online request form, email %s, or call %s.' % (EMAIL, PHONE))]
@@ -539,15 +612,13 @@ def build():
         if len(desc) > 158: desc = 'Locksmith, access control, door repair and automatic doors for apartment buildings and businesses across %s.' % ('southern Ontario' if slug == 'southern-ontario' else name)
         shell(p, ('Locksmith and Access Control %s | UTS Service' % ('Beyond the GTA' if slug == 'southern-ontario' else 'in ' + name)), desc,
               hero(rel, T, name, h1, blurb) + main(
-                  answer('Yes, UTS Service works %s. We cover %s, handling locksmith work, access control, door repair and automatic doors for apartment buildings and businesses.' % (where, clist), q='Does UTS Service work %s?' % where),
+                  answer('Yes, UTS Service works %s. We cover %s, serving commercial properties and apartment buildings. Choose a service below or call for 24/7 emergency help.' % (where, clist), q='Does UTS Service work %s?' % where),
                   chips,
                   answer(AREA_NOTES[slug][1], 'Planning service', AREA_NOTES[slug][0]),
                   linkrow(rel, 'Knowledge centre', 'A guide for your site.', [guide_link(AREA_NOTES[slug][2])]),
                   '<section class="psec"><div class="wrap"><p class="kick mono reveal">%sThe buildings</p><h2 class="h reveal">What we see %s.</h2><p class="lede reveal">%s</p></div></section>' % (KICK, where, e(REGION_COPY[slug][0])),
                   cards('What we handle', 'Common work %s.' % where, REGION_COPY[slug][1], cols=2),
-                  linkrow(rel, 'Services', 'What we do %s.' % where, [(s['name'], 'services/%s/' % s['slug'], svc_blurb[s['slug']]) for s in SERVICES]),
-                  steps(rel),
-                  faq(qas),
+                  '<section class="psec"><div class="wrap"><h2 class="h">Services for your property</h2>'+directory(rel)+'</div></section>',
                   linkrow(rel, 'Other areas', 'We also work in these regions.', others),
                   cta(rel)),
               [crumbs_ld(T), svc_ld('Commercial locksmith and access control', p, desc, cities)])
@@ -574,9 +645,9 @@ def build():
     # ---- about ----
     p = 'about/'; T = [('Home', ''), ('About', p)]
     shell(p, 'About UTS Service | Commercial Security in North York',
-          'UTS Service is a commercial security company in North York. Locksmith, access control, door repair and automatic doors for buildings across Ontario.',
+          'Based in North York, UTS Service handles commercial doors, storefronts, glass, door hardware, locksmith work, CCTV, access control and parking gates.',
           hero(rel, T, 'About us', 'The people who keep the doors working.', 'A commercial security company in North York, serving buildings and businesses across Ontario.', img='hero-ending.jpg') + main(
-              answer('UTS Service is a commercial security company based at 50 Alness St in North York, Ontario. We provide locksmith services, access control systems, door repair and automatic door installation for businesses, commercial properties and apartment buildings.', 'Who we are', q='Who is UTS Service?'),
+              answer(SUMMARY, 'Who we are', q='Who is UTS Service?'),
               cards('What we stand for', 'Four things we hold ourselves to.', [
                   ('Reliability', 'We do what we said we would, on time.'),
                   ('Commitment', 'Customer satisfaction and long relationships come first.'),
@@ -586,14 +657,14 @@ def build():
               '<section class="psec"><div class="wrap"><p class="kick mono reveal">%sAt a glance</p><h2 class="h reveal">UTS Service in one minute.</h2><dl class="facts reveal">%s</dl></div></section>' % (KICK, ''.join('<div><dt class="mono">%s</dt><dd>%s</dd></div>' % (a, b) for a, b in [
                   ('Business', 'UTS Service, a commercial security company'),
                   ('Based in', '50 Alness St, Unit 1, North York, ON M3J 2G9'),
-                  ('Services', 'Commercial locksmith, access control, door repair and automatic doors'),
+                  ('Services', 'Doors, glass, hardware, security systems and parking gates'),
                   ('Customers', 'Apartment and condo buildings, retail and franchise locations, offices and public buildings'),
                   ('Service area', 'Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie'),
                   ('Phone', '<a href="tel:%s">%s</a>' % (PHONE_TEL, PHONE)),
                   ('Email', '<a href="mailto:%s">%s</a>' % (EMAIL, EMAIL)),
                   ('Request service', '<a href="%scontact/#request">Online request form</a>' % rel)])),
-              cards('What we do', 'Four trades, one crew.', [(s['name'], s['lede'], 'services/%s/' % s['slug']) for s in SERVICES], cols=2, rel=rel),
-              linkrow(rel, 'Who we work for', 'Buildings and businesses, not one-off calls.', [(i['name'], 'industries/%s/' % i['slug'], i['lede']) for i in INDUSTRIES]),
+              cards('What we do', 'Services for commercial properties.', [(s['name'], s['lede'], 'services/%s/' % s['slug']) for s in SERVICES], cols=2, rel=rel),
+              linkrow(rel, 'Who we work for', 'Commercial properties and apartment buildings.', [(i['name'], 'industries/%s/' % i['slug'], i['lede']) for i in INDUSTRIES]),
               linkrow(rel, 'Explore', 'What we do and where.', [('Building Program', 'building-program/', 'One account for every door'), ('Service areas', 'service-areas/', 'Where we work'), ('FAQ', 'faq/', 'Plain answers'), ('Contact', 'contact/', 'Phone, email and address')]),
               cta(rel)),
           [crumbs_ld(T), {"@type": "AboutPage", "url": BASE + '/' + p, "about": {"@id": BASE + "/#business"}}])
@@ -605,13 +676,13 @@ def build():
     for s in SERVICES:
         blocks.append(faq(s['faqs'], s['name'], open_first=False)); allq += [q for q in s['faqs'] if q not in allq]
     shell(p, 'Locksmith and Access Control FAQ | UTS Service',
-          'Plain answers about commercial locks, master keys, fob systems, door repair and automatic doors from UTS Service in North York.',
-          hero(rel, T, 'Questions', 'Plain answers about locks, fobs and doors.', 'What property managers and business owners ask us most.') + main(*blocks, cta(rel)),
+          'Answers about storefronts, glass, CCTV, gates, commercial hardware, locks, access control and door repairs from UTS Service in North York.',
+          hero(rel, T, 'Questions', 'Commercial service questions.', 'What property managers and business owners ask us most.') + main(*blocks, cta(rel)),
           [crumbs_ld(T), faq_ld(allq)])
 
     # ---- contact ----
     p = 'contact/'; T = [('Home', ''), ('Contact', p)]
-    planner = rd('form.html').replace('{{W3F_KEY}}', W3F_KEY)
+    planner = request_form()
     contact = f'''<section class="psec" id="request"><div class="wrap split2 top">
       <div class="reveal"><p class="kick mono in">{KICK}Reach us</p><h2 class="h">Call, email or send a request.</h2>
         <ul class="nap">
@@ -621,9 +692,9 @@ def build():
         </ul></div>
       {planner}
     </div></section>'''
-    shell(p, 'Contact UTS Service | Request Locksmith or Door Service',
+    shell(p, 'Contact UTS Service | Request Service or a Hardware Quote',
           'Call +1 647-676-4408, email Admin@utsservice.ca or send a service request online. UTS Service, 50 Alness St, Unit 1, North York, ON.',
-          hero(rel, T, 'Contact', 'Let us through your front door.', "For 24/7 emergency service, call +1 647-676-4408. For routine work, use the form below.", img='hero-ending.jpg') + main(contact, steps(rel), faq([GENERAL_FAQS[6], GENERAL_FAQS[2], GENERAL_FAQS[3], GENERAL_FAQS[5], ('What should I put in the request?', 'Your name and phone number, the building address, the kind of property, which doors or systems need work and how urgent it is. The more detail you give, the better we can prepare before we arrive.')], 'Before you reach out')),
+          hero(rel, T, 'Contact', 'Request service or a quote.', "For 24/7 emergency service, call +1 647-676-4408. For routine work, use the form below.", img='hero-ending.jpg') + main(contact, steps(rel), faq([GENERAL_FAQS[6], GENERAL_FAQS[2], GENERAL_FAQS[3], GENERAL_FAQS[5], ('What should I put in the request?', 'Tell us what you need, the property location and timing. For hardware supply, include quantities, part numbers and finishes if known. Leave passwords and access codes out of the form.')], 'Before you reach out')),
           [crumbs_ld(T), {"@type": "ContactPage", "url": BASE + '/' + p, "about": {"@id": BASE + "/#business"}}])
 
     # ---- 404 ----
@@ -643,7 +714,7 @@ def build():
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
     bots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'Amazonbot', 'CCBot']
     open(os.path.join(ROOT, 'robots.txt'), 'w').write('# Googlebot covers Search and AI Overviews. Bingbot supports Bing and Copilot.\n# Search, user retrieval and training agents retain their existing access.\n' + ''.join('User-agent: %s\nAllow: /\n\n' % b for b in bots) + 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % BASE)
-    L = ['# UTS Service', '', '> Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the Greater Toronto Area. Based at 50 Alness St, Unit 1, North York, ON M3J 2G9. Phone %s. Email %s.' % (PHONE, EMAIL), '',
+    L = ['# UTS Service', '', '> ' + SUMMARY + ' Based at 50 Alness St, Unit 1, North York, ON M3J 2G9. Phone %s. Email %s.' % (PHONE, EMAIL), '',
          'UTS Service works for property managers, condo boards, retail and franchise operators, offices and public sector buildings. Customers are buildings and businesses, not individual homeowners.', '', '## Services']
     L += ['- [%s](%s/services/%s/): %s' % (s['name'], BASE, s['slug'], s['answer']) for s in SERVICES]
     L += ['- [Building Program](%s/building-program/): One account for every lock, reader and door across a portfolio of buildings.' % BASE, '- [Emergency service](%s/emergency-service/): 24/7 building door, lock and access emergencies. Call %s.' % (BASE, PHONE), '', '## Who we serve']
@@ -654,12 +725,12 @@ def build():
     L += guides
     L += ['', '## Company', '- [Full reference with every question and answer](%s/llms-full.txt)' % BASE, '- [About](%s/about/)' % BASE, '- [FAQ](%s/faq/)' % BASE, '- [Contact](%s/contact/)' % BASE, '- [Request service](%s/contact/#request)' % BASE, '']
     open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(L))
-    F = ['# UTS Service: full reference', '', 'Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the Greater Toronto Area and southern Ontario.', '',
+    F = ['# UTS Service: full reference', '', SUMMARY, '',
          '## Contact', '- Business name: UTS Service Inc', '- Address: 50 Alness St, Unit 1, North York, ON M3J 2G9, Canada', '- Phone: %s' % PHONE, '- Email: %s' % EMAIL, '- Website: %s/' % BASE, '- Request service: %s/contact/#request' % BASE, '',
          '## Who we work for', 'Property managers, condo boards, landlords, retail and franchise operators, offices and public sector buildings. Not individual homeowners.', '',
          '## Services']
     for s in SERVICES:
-        F += ['', '### %s' % s['name'], s['answer'], ''] + ['- %s: %s' % x for x in s['do']] + ['', 'Questions:'] + ['- Q: %s\n  A: %s' % qa for qa in s['faqs']]
+        F += ['', '### %s' % s['name'], BASE + '/services/' + s['slug'] + '/', s['answer'], ''] + ['- %s: %s' % x for x in s['do']] + ['', 'Questions:'] + ['- Q: %s\n  A: %s' % qa for qa in s['faqs']]
     F += ['', '### Building Program', 'One account for every lock, reader and door across a portfolio of buildings: fob management, master key systems, scheduled checks and a priority line.', '', '## Building types']
     for i in INDUSTRIES:
         F += ['', '### %s' % i['name'], i['answer']] + ['- Q: %s\n  A: %s' % qa for qa in i['faqs']]

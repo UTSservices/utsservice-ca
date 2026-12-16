@@ -1,6 +1,6 @@
 # UTS Service
 
-> Commercial locksmith, access control, door repair and automatic doors for apartment buildings and businesses across the Greater Toronto Area. Based at 50 Alness St, Unit 1, North York, ON M3J 2G9. Phone +1 647-676-4408. Email Admin@utsservice.ca.
+> UTS Service Inc serves commercial properties and apartment buildings across Toronto and the GTA. We install and repair storefronts and glass, service and install barrier arm gates, and provide CCTV, access control, locksmith services, automatic doors, door repair and preventive maintenance. Order door hardware on its own or request installation. Emergency service is available 24/7. Based at 50 Alness St, Unit 1, North York, ON M3J 2G9. Phone +1 647-676-4408. Email Admin@utsservice.ca.
 
 UTS Service works for property managers, condo boards, retail and franchise operators, offices and public sector buildings. Customers are buildings and businesses, not individual homeowners.
 
@@ -10,6 +10,12 @@ UTS Service works for property managers, condo boards, retail and franchise oper
 - [Door repair](https://www.utsservice.ca/services/door-repair/): Most door problems come from four parts: the closer, the hinges, the strike and the frame. UTS Service repairs and replaces all of them on commercial, storefront and apartment building doors across the GTA, so the door closes, latches and locks every time.
 - [Automatic doors](https://www.utsservice.ca/services/automatic-doors/): UTS Service installs, repairs and maintains automatic doors for commercial properties and apartment buildings across the GTA. That covers sliding doors, swing door operators and push-button openers that make an entrance easier for everyone to use.
 - [Door maintenance](https://www.utsservice.ca/services/maintenance/): Start with the busiest entrance, the accessible route and any door with repeat service calls. UTS Service can check the hardware and access equipment together. If a door is unsafe or will not secure, call for 24/7 emergency service instead of waiting for a scheduled visit.
+- [Storefront installation & repair](https://www.utsservice.ca/services/storefront/): UTS Service installs and repairs commercial storefronts. Choose storefront service for a new opening or damage involving the frame, door and adjacent panels. If the frame is sound and only the closer or latch is giving you trouble, choose door repair.
+- [Glass installation & repair](https://www.utsservice.ca/services/glass/): UTS Service installs and repairs commercial glass across Toronto and the GTA. Tell us whether the glass moves with the door or sits in a fixed panel. If the glass is cracked or loose, keep people away and leave measurements to a professional.
+- [CCTV & video surveillance](https://www.utsservice.ca/services/cctv/): UTS Service handles commercial CCTV inquiries in Toronto and the GTA. Tell us what you need to see, where and under what lighting. For an existing system, describe whether the issue affects a live view, recorded video or both. We will confirm the scope for your equipment.
+- [Barrier arm gates](https://www.utsservice.ca/services/barrier-arm-gates/): UTS Service installs and services barrier arm gates in Toronto and the GTA. For a new gate, describe the lane and vehicle traffic. For a service call, identify the entry or exit lane and whether vehicles can still pass safely.
+- [Hardware supply only](https://www.utsservice.ca/services/hardware-supply/): Yes. UTS Service supplies commercial door hardware separately from installation. Send a parts list with quantities and any model or finish requirements. If you have a door schedule, include the door numbers so each part can be matched to its opening.
+- [Hardware installation](https://www.utsservice.ca/services/hardware-installation/): UTS Service installs commercial door hardware. Describe the door, what needs fitting and what the opening should do when the work is complete. If hardware has already been purchased, include its details so compatibility and installation scope can be confirmed.
 - [Building Program](https://www.utsservice.ca/building-program/): One account for every lock, reader and door across a portfolio of buildings.
 - [Emergency service](https://www.utsservice.ca/emergency-service/): 24/7 building door, lock and access emergencies. Call +1 647-676-4408.
 
@@ -34,6 +40,10 @@ UTS Service works for property managers, condo boards, retail and franchise oper
 - [Rekey or replace a commercial lock after a tenant change?](https://www.utsservice.ca/knowledge-centre/rekey-or-replace/)
 - [Why a fob is accepted but the door stays locked](https://www.utsservice.ca/knowledge-centre/fob-entry/)
 - [How to build a useful door maintenance log](https://www.utsservice.ca/knowledge-centre/door-maintenance-log/)
+- [Which part of the storefront needs repair?](https://www.utsservice.ca/knowledge-centre/storefront-damage/)
+- [How to prepare a door hardware list for a quote](https://www.utsservice.ca/knowledge-centre/door-hardware-schedule/)
+- [How to describe a useful CCTV view](https://www.utsservice.ca/knowledge-centre/camera-view-planning/)
+- [What to record after a parking barrier fault](https://www.utsservice.ca/knowledge-centre/parking-gate-service-log/)
 
 ## Company
 - [Full reference with every question and answer](https://www.utsservice.ca/llms-full.txt)

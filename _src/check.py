@@ -53,6 +53,26 @@ for url in urls:
         assert 'Service' in types
     if re.search('/knowledge-centre/[^/]+/$',url):
         assert 'TechArticle' in types
+# Each service must be discoverable without JavaScript and selectable on both forms.
+services = {u[len(base+'services/'):].strip('/') for u in urls
+            if u.startswith(base+'services/') and u != base+'services/'}
+for path in ['index.html', 'services/index.html', 'contact/index.html']:
+    html = Path(path).read_text()
+    content = html.split('<main ',1)[1].split('</main>')[0]
+    if path != 'contact/index.html':
+        for key in services:
+            assert 'services/'+key+'/' in content, (path, key)
+    if path != 'services/index.html':
+        assert sorted(re.findall('data-service="([^"]+)"',content)) == sorted(services)
+    nodes = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html)[1])['@graph']
+    catalog = next(n['hasOfferCatalog'] for n in nodes if n['@type']=='Locksmith')
+    assert {i['itemOffered']['url'] for i in catalog['itemListElement']} == {
+        base+'services/'+key+'/' for key in services}
+for key in services:
+    page = Path('services',key,'index.html').read_text()
+    assert 'contact/?service='+key+'#request' in page
+    for reference in ['llms.txt','llms-full.txt']:
+        assert base+'services/'+key+'/' in Path(reference).read_text()
 assert len(descriptions) == len(urls)
 for source,t in links:
     dest = base+t.path[1:]

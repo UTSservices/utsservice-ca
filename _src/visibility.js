@@ -11,9 +11,10 @@
   const host = document.referrer ? new URL(document.referrer).hostname : '';
   const domain = Object.keys(hosts).find(d => host === d || host.endsWith('.' + d));
   const source = !host ? 'unknown' : host === location.hostname ? 'internal' : hosts[domain] || 'other';
-  const emit = event => {
+  const emit = (event, services = []) => {
     window.dataLayer = window.dataLayer || [];
     const params = {uts_page:page, uts_referrer:source};
+    if (services.length) params.uts_service = services.length === 1 ? services[0] : services.includes('hardware-supply') && services.includes('hardware-installation') ? 'hardware-both' : 'multiple';
     window.dataLayer.push({event, ...params});
     const name = event === 'uts_view' ? 'page_view' :
                  event === 'uts_request_success' ? 'generate_lead' : event;
@@ -27,5 +28,5 @@
     else if (a.protocol === 'mailto:') emit('uts_email_click');
     else if (a.hash === '#request') emit('uts_request_click');
   });
-  document.addEventListener('uts:sent', () => emit('uts_request_success'));
+  document.addEventListener('uts:sent', e => emit('uts_request_success', e.detail));
 })();

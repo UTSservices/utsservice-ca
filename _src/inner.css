@@ -106,3 +106,32 @@ footer .wrap.fwrap{grid-template-columns:1.5fr repeat(4,1fr);gap:34px}
 .facts a{color:var(--text-primary)}
 footer .upd{opacity:.8}
 @media (max-width:900px){.facts{grid-template-columns:1fr}.facts div{grid-template-columns:120px 1fr}}
+
+/* Service directory and navigation */
+.service-menu summary{list-style:none;cursor:pointer;font-size:15px;color:var(--text-secondary)}
+.service-menu summary::-webkit-details-marker{display:none}
+.service-menu summary::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:10px}
+.service-menu[open] summary::after{transform:rotate(225deg)}
+.service-menu[open] summary,.service-menu summary:hover{color:var(--text-primary)}
+.service-panel{background:var(--canvas);border:1px solid var(--glass-edge);border-radius:20px;padding:22px 26px;box-shadow:0 20px 60px #0005}
+.nav .service-panel{position:absolute;top:68px;left:50%;transform:translateX(-50%);width:min(1120px,94vw);max-height:calc(100dvh - 90px);overflow:auto}
+.service-panel .service-list{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:15px}
+.service-panel strong{display:block;margin-bottom:8px;font-size:16px}
+.service-list a,.service-panel>a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;min-height:44px;padding:9px 0;gap:8px;border-top:1px solid var(--glass-edge);color:var(--text-primary)}
+.service-list a::after,.service-panel>a::after{content:"→";color:var(--accent);transition:transform .2s}
+.service-list a:hover::after{transform:translateX(3px)}
+.service-list a:hover,.nav .service-panel>a{color:var(--accent-hover)}
+.service-panel>a{border-top:none;border-bottom:1px solid var(--glass-edge);padding:0 0 10px}
+.svc.service-list figure{aspect-ratio:2.6;border-radius:0;border:0}
+.svc.service-list h3{margin-bottom:18px}
+.svc.service-list .txt{padding-bottom:18px}
+.service-list a:focus-visible,.service-menu summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mnav{max-height:calc(100dvh - 94px);overflow:auto;overscroll-behavior:contain}
+.mnav .service-menu summary{padding:14px 16px;color:var(--text-primary);font-size:17px}
+.mnav .service-panel{padding:12px 16px;box-shadow:none}
+.mnav .service-list{grid-template-columns:1fr}
+.mnav .service-list a{border-radius:0;font-size:16px}
+.reqform .checks label{display:inline-flex}
+@media(max-width:540px){.svc.service-list .txt{padding:20px}.svc.service-list h3{font-size:21px}.svc.service-list a{font-size:16px}}
+/* At the request anchor, put the editable form first on narrow screens. */
+@media(max-width:1000px){.inner #request .split2.top .reqform{order:-1}}
