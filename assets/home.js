@@ -54,7 +54,7 @@ mio.observe($('#clients'));
 const hero=$('#hero'), stage=$('#stage'), video=$('#hero-video'), poster=$('#poster'), ringFill=$('#ring-fill');
 const chip=$('#chip'), chipTxt=$('#chip-txt');
 const PORTRAIT=matchMedia('(max-width: 720px),(orientation: portrait) and (max-width: 1024px)').matches, TOUCH=matchMedia('(pointer: coarse)').matches;
-const VIDEO_URL=PORTRAIT?'assets/hero-scrub-m.mp4':'assets/hero-scrub.mp4', VIDEO_BYTES=PORTRAIT?1061192:5634505, POSTER_URL=PORTRAIT?'assets/hero-poster-m.jpg':'assets/hero-poster.jpg';
+const VIDEO_URL=PORTRAIT?'assets/hero-scrub-m.mp4':'assets/hero-scrub.mp4', VIDEO_BYTES=PORTRAIT?1061192:3061524, POSTER_URL=PORTRAIT?'assets/hero-poster-m.jpg':'assets/hero-poster.jpg';
 const railEl=$('#rail');let railP=-1;
 const bands=$$('.band').map(el=>({el,a:+el.dataset.a,b:+el.dataset.b,op:-1,k:-1,live:null}));
 const GATES=['(orientation: landscape) and (pointer: coarse) and (max-height: 560px)','(prefers-reduced-motion: reduce)'];
@@ -220,6 +220,44 @@ RM.addEventListener('change',e=>{if(e.matches)pinToFinalStates();else{unpinFinal
   updateTitle();
 })();
 
+// Native disclosures keep the directory usable without scripts.
+(() => {
+  const library = document.querySelector('.library');
+  if (!library) return;
+  const controls = library.querySelector('.guide-controls');
+  const search = controls.querySelector('input');
+  const topic = controls.querySelector('select');
+  const groups = library.querySelectorAll('details');
+  const filter = () => {
+    const words = search.value.toLowerCase().trim().split(/\s+/);
+    const active = Boolean(words[0] || topic.value);
+    let count = 0;
+    for (const group of groups) {
+      let matches = 0;
+      for (const card of group.querySelectorAll('a')) {
+        const text = Array.from(card.children, el => el.textContent).join(' ').toLowerCase() + ' ' + card.pathname.replace(/-/g, ' ');
+        card.hidden = Boolean(topic.value && topic.value !== group.dataset.topic) ||
+          !words.every(word => text.includes(word));
+        if (!card.hidden) matches++;
+      }
+      group.hidden = !matches;
+      group.open = active && matches > 0;
+      count += matches;
+    }
+    library.querySelector('.picks').hidden = active;
+    library.querySelector('[role=status]').textContent = count ?
+      count + (count === 1 ? ' guide' : ' guides') : 'No matches. Try a shorter search or reset the filters.';
+  };
+  controls.hidden = false;
+  controls.querySelector('button').onclick = () => {
+    search.value = topic.value = '';
+    filter();
+    search.focus();
+  };
+  search.oninput = topic.onchange = filter;
+  filter();
+})();
+
 /* service request form (Web3Forms) */
 (()=>{const f=document.getElementById('reqform');if(!f)return;const st=f.querySelector('[data-status]'),btn=f.querySelector('button[type=submit]'),orig=st.innerHTML;
 f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)return;
@@ -232,7 +270,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)r
   if(!d.get('access_key')){const body=['Name: '+d.get('name'),'Company: '+(d.get('company')||''),'Email: '+d.get('email'),'Phone: '+d.get('phone'),'Address: '+(d.get('address')||''),'Property: '+d.get('property_type'),'Urgency: '+d.get('urgency'),'Services: '+d.get('services'),'','Details:',d.get('message')||''].join('\n');location.href='mailto:Admin@utsservice.ca?subject='+encodeURIComponent(d.get('subject'))+'&body='+encodeURIComponent(body);st.innerHTML='Your email app should open with everything filled in. Press send there. Reference <strong>#'+ref+'</strong>.';return}
   btn.disabled=true;btn.textContent='Sending...';f.classList.remove('err');
   try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:d});const j=await r.json();if(!j.success)throw 0;
-    document.dispatchEvent(new CustomEvent('uts:sent',{detail: Array.from(f.querySelectorAll('[data-service]:checked'), input => input.dataset.service)}));f.classList.add('sent');f.innerHTML='<p class="mono ptitle">Request sent</p><h3 class="sent-h">Thanks, we have it.</h3><p class="pnote">Your reference is <strong>#'+ref+'</strong>. We will get back to you the same business day. If it cannot wait, call <a href="tel:+16476764408">+1 647-676-4408</a>.</p>';
+    document.dispatchEvent(new CustomEvent('uts:sent',{detail: Array.from(f.querySelectorAll('[data-service]:checked'), input => input.dataset.service)}));f.classList.add('sent');f.innerHTML='<p class="mono ptitle">Request sent</p><h3 class="sent-h">Thanks, we have it.</h3><p class="pnote">Your reference is <strong>#'+ref+'</strong>. We will contact you to confirm the next steps. If it cannot wait, call <a href="tel:+16476764408">+1 647-676-4408</a>.</p>';
   }catch(_){f.classList.add('err');st.innerHTML='That did not go through. Please call <a href="tel:+16476764408">+1 647-676-4408</a> or email <a href="mailto:Admin@utsservice.ca">Admin@utsservice.ca</a>.';btn.disabled=false;btn.textContent='Send request'}
 });})();
 

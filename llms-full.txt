@@ -51,7 +51,7 @@ Access control replaces keys with credentials you can switch on and off: fobs, c
 
 Questions:
 - Q: What happens when a fob is lost?
-  A: The lost fob is cancelled in the system and stops working right away. Nobody needs to rekey a lock or hand out new keys. A replacement fob is issued to the person who lost it.
+  A: Report the loss to management promptly. Ask the administrator to disable the credential and confirm the change at the affected doors.
 - Q: Fob, keypad or biometric: which is right for my building?
   A: Fobs and cards suit most apartment buildings and offices because each one belongs to a person and can be cancelled alone. Keypads suit low-risk shared doors. Biometric readers suit rooms where you need to be sure of the person, not just the credential.
 - Q: Does access control keep a record of who came in?
@@ -244,7 +244,7 @@ UTS Service looks after the entrances of apartment and condo buildings across th
 - Q: Can you rekey a unit between tenants?
   A: Yes. Rekeying at move-out means the last tenant’s keys no longer work, and it costs less than replacing the lock.
 - Q: What happens when a resident loses a fob?
-  A: The lost fob is cancelled in the system right away and a new one is issued. Nothing else in the building has to change.
+  A: Management can request cancellation and a replacement. If physical keys went missing too, review the locks they open.
 
 ### Retail and franchise
 UTS Service keeps storefront doors and locks working for retailers and franchise operators across the GTA. We repair and replace storefront locks, closers and panic bars, rekey after staff changes, and apply the same hardware standard at every location.

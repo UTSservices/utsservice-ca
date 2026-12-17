@@ -54,7 +54,7 @@ mio.observe($('#clients'));
 const hero=$('#hero'), stage=$('#stage'), video=$('#hero-video'), poster=$('#poster'), ringFill=$('#ring-fill');
 const chip=$('#chip'), chipTxt=$('#chip-txt');
 const PORTRAIT=matchMedia('(max-width: 720px),(orientation: portrait) and (max-width: 1024px)').matches, TOUCH=matchMedia('(pointer: coarse)').matches;
-const VIDEO_URL=PORTRAIT?'assets/hero-scrub-m.mp4':'assets/hero-scrub.mp4', VIDEO_BYTES=PORTRAIT?1061192:5634505, POSTER_URL=PORTRAIT?'assets/hero-poster-m.jpg':'assets/hero-poster.jpg';
+const VIDEO_URL=PORTRAIT?'assets/hero-scrub-m.mp4':'assets/hero-scrub.mp4', VIDEO_BYTES=PORTRAIT?1061192:3061524, POSTER_URL=PORTRAIT?'assets/hero-poster-m.jpg':'assets/hero-poster.jpg';
 const railEl=$('#rail');let railP=-1;
 const bands=$$('.band').map(el=>({el,a:+el.dataset.a,b:+el.dataset.b,op:-1,k:-1,live:null}));
 const GATES=['(orientation: landscape) and (pointer: coarse) and (max-height: 560px)','(prefers-reduced-motion: reduce)'];

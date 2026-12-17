@@ -47,7 +47,7 @@ for url in urls:
     titles.add(title)
     graph = json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',body)[1])['@graph']
     types = {item['@type'] for item in graph}
-    assert {'WebSite','Locksmith'} <= types and sum(t.endswith('Page') for t in types) == 1, url
+    assert {'WebSite','LocalBusiness'} <= types and sum(t.endswith('Page') for t in types) == 1, url
     if url != base:
         assert 'BreadcrumbList' in types
     if re.search('/(services|service-areas)/[^/]+/$',url):
@@ -82,7 +82,7 @@ for path in ['index.html', 'services/index.html', 'contact/index.html']:
         assert 'data-service="intercom" value="Intercom or buzzer"' in content
         assert sorted(re.findall('data-service="([^"]+)"',content)) == sorted(services | {"intercom"})
     nodes = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html)[1])['@graph']
-    catalog = next(n['hasOfferCatalog'] for n in nodes if n['@type']=='Locksmith')
+    catalog = next(n['hasOfferCatalog'] for n in nodes if n['@type']=='LocalBusiness')
     assert {i['itemOffered']['url'] for i in catalog['itemListElement']} == {
         base+'services/'+key+'/' for key in services}
 assert 'universal-washroom-automation' in services

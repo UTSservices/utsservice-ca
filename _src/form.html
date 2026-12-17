@@ -6,12 +6,12 @@
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="fgrid">
           <label>Name<input name="name" autocomplete="name" required></label>
-          <label>Company or building<input name="company" autocomplete="organization"></label>
+          <label>Company or building (optional)<input name="company" autocomplete="organization"></label>
           <label>Email<input type="email" name="email" autocomplete="email" required></label>
           <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
-          <label class="full">Building address<input name="address" autocomplete="street-address"></label>
-          <label>Property type<select name="property_type" required><option value="">Choose one</option><option>Apartment or condo</option><option>Retail or franchise</option><option>Office or commercial</option><option>Industrial</option><option>Government or public building</option><option>Other</option></select></label>
-          <label>Requested timing (subject to confirmation)<select name="urgency" required><option value="">Choose one</option><option>Within 3 hours</option><option>Today</option><option>Any time this week</option><option>When available</option></select></label>
+          <label class="full">Building address (optional)<input name="address" autocomplete="street-address"></label>
+          <label>Property type (optional)<select name="property_type"><option value="">Choose one</option><option>Apartment or condo</option><option>Retail or franchise</option><option>Office or commercial</option><option>Industrial</option><option>Government or public building</option><option>Other</option></select></label>
+          <label>Preferred timing (optional)<select name="urgency"><option value="">Choose one</option><option>Within 3 hours</option><option>Today</option><option>Any time this week</option><option>When available</option></select></label>
         </div>
         <fieldset><legend>What do you need? (pick any)</legend><div class="checks">
           {{OPTIONS}}

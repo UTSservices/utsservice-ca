@@ -129,7 +129,7 @@ SERVICES = [
       ('System takeovers', 'We check the installed equipment and available records before recommending what to keep.'),
       ('Entry records', 'See which credential opened which door, and when.')],
   signs=['Lost fobs that were never cancelled', 'Former tenants or staff who can still get in', 'No record of who entered or when', 'Rekeying locks after every move-out', 'Readers that fail, or only work some of the time'],
-  faqs=[('What happens when a fob is lost?', 'The lost fob is cancelled in the system and stops working right away. Nobody needs to rekey a lock or hand out new keys. A replacement fob is issued to the person who lost it.'),
+  faqs=[('What happens when a fob is lost?', 'Report the loss to management promptly. Ask the administrator to disable the credential and confirm the change at the affected doors.'),
         ('Fob, keypad or biometric: which is right for my building?', 'Fobs and cards suit most apartment buildings and offices because each one belongs to a person and can be cancelled alone. Keypads suit low-risk shared doors. Biometric readers suit rooms where you need to be sure of the person, not just the credential.'),
         ('Does access control keep a record of who came in?', 'Yes. Most systems log each entry with the credential used, the door and the time. That record helps after an incident and shows which fobs are still in use.'),
         ('Can you take over our existing fob system?', "Usually, yes. We'll look at what you have, tell you if it can be managed or should be replaced, and give you the price before any work starts."),
@@ -191,7 +191,7 @@ INDUSTRIES = [
          ('Master keys', 'The superintendent carries one key. Residents get keys that open only their own unit.')],
   faqs=[('Do you work with condo boards and superintendents?', 'Yes. We work with property managers, condo boards and on-site superintendents, and keep one record of the locks, keys and fobs for each building.'),
         ('Can you rekey a unit between tenants?', 'Yes. Rekeying at move-out means the last tenant’s keys no longer work, and it costs less than replacing the lock.'),
-        ('What happens when a resident loses a fob?', 'The lost fob is cancelled in the system right away and a new one is issued. Nothing else in the building has to change.')],
+        ('What happens when a resident loses a fob?', 'Management can request cancellation and a replacement. If physical keys went missing too, review the locks they open.')],
   svc=['access-control', 'locksmith', 'automatic-doors', 'door-repair']),
  dict(slug='retail-franchise', name='Retail and franchise', title='Storefront Locks and Doors for Retail Chains | UTS Service',
   desc='Storefront locks, panic bars, door repair and key control for stores and franchise locations across the GTA. The same standard at every site.',
@@ -244,9 +244,9 @@ GENERAL_FAQS = [
  ('How do I request service?', 'Use the online request form, email ' + EMAIL + ', or call ' + PHONE + '.'),
 ]
 
-NAV = [('Services', 'services/'), ('Buildings', 'building-program/'), ('Industries', 'industries/'), ('Areas', 'service-areas/'), ('About', 'about/'), ('FAQ', 'faq/')]
+NAV = [('Services', 'services/'), ('Buildings', 'building-program/'), ('Industries', 'industries/'), ('Areas', 'service-areas/'), ('About', 'about/'), ('Guides', 'knowledge-centre/'), ('FAQ', 'faq/')]
 
-BUSINESS = {"@type": "Locksmith", "@id": BASE + "/#business", "name": "UTS Service", "url": BASE + "/", "telephone": PHONE_TEL, "email": EMAIL,
+BUSINESS = {"@type": "LocalBusiness", "@id": BASE + "/#business", "name": "UTS Service", "url": BASE + "/", "telephone": PHONE_TEL, "email": EMAIL,
  "image": BASE + "/assets/hero-ending.jpg", "logo": BASE + "/assets/apple-touch-icon.png",
  "description": SUMMARY,
  "address": {"@type": "PostalAddress", "streetAddress": "50 Alness St, Unit 1", "addressLocality": "North York", "addressRegion": "ON", "postalCode": "M3J 2G9", "addressCountry": "CA"},
@@ -426,7 +426,7 @@ def linkrow(rel, kicker, h2, links):
     c = ''.join('<a class="lcard reveal" href="%s%s"><span>%s</span><small>%s</small></a>' % (rel, p, e(n), e(b)) for n, p, b in links)
     return f'<section class="psec"><div class="wrap"><p class="kick mono reveal">{KICK}{e(kicker)}</p><h2 class="h reveal">{e(h2)}</h2><div class="lgrid">{c}</div></div></section>'
 
-def cta(rel, h2='Let us through your front door.', p="Tell us about your building and we'll get back to you the same business day."):
+def cta(rel, h2='Request professional service.', p="Describe the problem and the building location. For 24/7 emergency service, call us directly."):
     return f'''<section class="psec" id="request"><div class="wrap"><div class="em reveal"><p class="kick mono in">{KICK}Request service</p><h2>{e(h2)}</h2><p>{e(p)}</p><div class="row"><a class="btn btn-primary" href="{rel}contact/#request">Request service</a><a class="btn btn-glass" href="{rel}contact/">Contact details</a><a class="big-call" href="tel:{PHONE_TEL}">{PHONE}</a></div></div></div></section>'''
 
 def pic(rel, s):
@@ -569,15 +569,36 @@ def reading(service=None, group=None):
             if service in (None, target) and group in (None, topic)]
 
 
+def guide_directory():
+    groups = {topic: reading(group=topic) for topic in GROUPED}
+    groups['Field guides'] = [guide_link(k) for k in GUIDES]
+    options = ''.join(f'<option>{e(topic)}</option>' for topic in groups)
+    featured = [('Entrance checklist', 'entrance-checklist'), ('Door repair or replacement', 'repair-or-replace'),
+                ('Urgent lock problems', 'unsecured-entrance')]
+    picks = ''.join(f'<a href="{slug}/">{label}</a>' for label, slug in featured)
+    html = [f"""<section class="wrap library">
+        <h2 class="h">Find a guide</h2>
+        <div class="guide-controls" hidden>
+          <label>Search guides<input type="search" placeholder="Try glass, fob or CCTV"></label>
+          <label>Topic<select><option value="">All topics</option>{options}</select></label>
+          <button type="button" class="btn btn-glass">Reset</button>
+        </div>
+        <p role="status"></p>
+        <div class="picks"><strong>Featured</strong>{picks}</div>"""]
+    for topic, links in groups.items():
+        cards = ''.join(f'<a class="lcard" href="../{path}"><span>{e(title)}</span><small>{e(desc)}</small></a>'
+                        for title, path, desc in links)
+        html.append(f'<details data-topic="{e(topic)}"><summary>{e(topic)}</summary><div class="lgrid">{cards}</div></details>')
+    return ''.join(html) + '</section>'
+
+
 def knowledge():
     trail = [('Home', ''), ('Knowledge centre', CENTRE)]
     shell(CENTRE, 'Commercial Building Service Guides | UTS Service',
           'Practical guides to storefront damage, glass, CCTV, gate faults, door hardware, locks and preventive maintenance for building managers.',
           hero('../', trail, 'Knowledge centre', 'Building service guides',
                'Observe a fault safely, record the details and decide when to call.') +
-          main(*(linkrow('../', 'Property management', group, reading(group=group)) for group in GROUPED),
-               linkrow('../', 'Field guides', 'Choose a guide for your project.',
-                       [guide_link(k) for k in GUIDES]), cta('../')), [crumbs_ld(trail)])
+          main(guide_directory(), cta('../')), [crumbs_ld(trail)])
     entries = [(k, slug, title, intro, parts, []) for k,(slug,title,intro,parts) in GUIDES.items()]
     entries.extend((service, slug, title, intro, parts[:-1], parts[-1:])
                    for slug, (_,service,title,intro,parts) in ARTICLES.items())
@@ -649,7 +670,7 @@ def build():
           hero(rel, T, 'The Building Program', 'One call. Every door.', 'Most buildings juggle a locksmith, an access company and a door guy. Then nobody owns the problem. We take all of it.') + main(
               answer('The Building Program is one account for every lock, reader and door in your buildings. Instead of calling a locksmith, an access control company and a door company, you call one team that already knows your properties.', q='What is the UTS Building Program?'),
               cards('What is included', 'Four things you stop chasing.', [
-                  ('Fob management', 'We add, cancel and audit credentials the same day.'),
+                  ('Fob management', 'We add, cancel and audit credentials.'),
                   ('Master key systems', 'Know who holds which key, and rekey when someone leaves.'),
                   ('Scheduled checks', 'Closers, strikes, hinges and readers inspected before they fail.'),
                   ('Priority line', 'Building emergencies go to the front of the queue.')], cols=2),
