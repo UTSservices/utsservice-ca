@@ -35,16 +35,18 @@ Questions:
   A: A high-security cylinder is built to resist picking, drilling and forced entry. Most also use restricted keys, which can only be copied with the owner's authorization, so you know how many keys exist.
 - Q: Can you rekey a whole building?
   A: Yes. We rekey single units at move-out and entire buildings after a change of management, a lost master key or a break-in.
+- Q: Can we rekey one suite and keep the building master key?
+  A: That depends on the cylinder and the existing key system. Tell us which staff roles still need access and whether the suite shares a key with another door. Keep key codes and photos of keys out of the request.
 
 ### Access control
 https://www.utsservice.ca/services/access-control/
 Access control replaces keys with credentials you can switch on and off: fobs, cards, PIN codes or fingerprints. UTS Service designs, installs and manages these systems for apartment buildings and businesses across the GTA, and takes over systems another company installed.
 
-- Fob and card systems: The standard for apartment buildings and offices. Tap to enter.
+- Key fob access control: Assign a card or fob to the entrances each resident or employee needs.
 - Keypads and PIN entry: Codes for staff doors, storerooms and shared spaces.
 - Biometric readers: Fingerprint entry for rooms where a shared code is not enough.
-- Fob management: We add, cancel and audit credentials for you, the same day.
-- System takeovers: Inherited a system nobody understands? We sort out what you have and run it.
+- Fob management: We add and cancel credentials and review who still needs access.
+- System takeovers: We check the installed equipment and available records before recommending what to keep.
 - Entry records: See which credential opened which door, and when.
 
 Questions:
@@ -58,17 +60,19 @@ Questions:
   A: Usually, yes. We'll look at what you have, tell you if it can be managed or should be replaced, and give you the price before any work starts.
 - Q: What happens to the doors if the power goes out?
   A: It depends on how each door is set up. Some locks release when power is lost so people can always get out, and others stay locked from the outside. Battery backup keeps readers working through short outages. We set this up door by door.
+- Q: What should we gather before changing access control providers?
+  A: List the entrances, the reader or panel brand if known and who currently manages credentials. Check whether your building has administrator access and a current service agreement. Never send passwords or fob numbers in the form.
 
 ### Door repair
 https://www.utsservice.ca/services/door-repair/
-Most door problems come from four parts: the closer, the hinges, the strike and the frame. UTS Service repairs and replaces all of them on commercial, storefront and apartment building doors across the GTA, so the door closes, latches and locks every time.
+A door that drags may have a worn pivot. A door that swings freely but will not latch may have a misaligned strike. UTS Service checks the full opening before recommending a repair or replacement for your commercial entrance.
 
 - Door closers: Adjusted or replaced so the door shuts firmly without slamming.
 - Hinges and pivots: Sagging doors rehung on hardware rated for the traffic.
 - Strikes and latches: Realigned so the door latches without a pull.
 - Frames and alignment: Bent or shifted frames corrected so the door sits square.
-- Panic bars and exit hardware: Exit devices repaired so people can always get out.
-- Door replacement: When a door is past repair, we replace it and its hardware.
+- Panic bars and exit hardware: Report a bar that sticks, fails to release or leaves the door unlatched. Treat any blocked exit as urgent.
+- Door replacement: When the door is beyond repair, we install a replacement and fit the hardware to the opening.
 
 Questions:
 - Q: Why won't my door latch?
@@ -79,6 +83,8 @@ Questions:
   A: A door closer is the arm at the top of the door that pulls it shut at a controlled speed. Set properly, it closes and latches the door without slamming. A leaking or worn closer is the most common reason a door slams or stays open.
 - Q: Why does it matter if a fire door latches?
   A: A door that fails to close or latch may compromise fire separation. Report it immediately under your building safety procedure and identify the opening for qualified review.
+- Q: Does a slamming door need a new closer?
+  A: A closer may need adjustment or replacement. Wind pressure, a binding hinge or a loose arm can also affect movement. Tell us whether the door slams throughout its swing or only in the last few inches.
 
 ### Automatic doors
 https://www.utsservice.ca/services/automatic-doors/
@@ -100,6 +106,8 @@ Questions:
   A: Yes. Sensors, motors and safety features wear with use. Scheduled checks can identify wear and changes in door movement.
 - Q: Do push-button openers help with accessibility?
   A: An operator can reduce the effort of opening the door. The route to the control, its position and the space available as the door swings also matter. Describe where visitors encounter difficulty.
+- Q: What if the outside push button works but the inside one does not?
+  A: Report which control failed and whether the same door still opens from the other side. This helps distinguish a local control fault from a shared operator problem. Keep people clear of an unsafe door.
 
 ### Door maintenance
 https://www.utsservice.ca/services/maintenance/
@@ -145,6 +153,8 @@ Questions:
   A: Yes. Select storefront and glass together. Say whether the damage is in the moving door, the side panel or the glass above the entrance.
 - Q: What if the storefront cannot be secured at closing?
   A: Call UTS Service for 24/7 emergency service. Tell us which entrance is affected and whether there is broken glass.
+- Q: What should a storefront quote include after an impact?
+  A: Identify the affected sections from a safe distance. Mention any shifted frame, cracked side panel or door that no longer closes. Keep the area clear and avoid moving damaged parts.
 
 ### Glass installation & repair
 https://www.utsservice.ca/services/glass/
@@ -159,6 +169,8 @@ Questions:
   A: No. Give the panel location and use existing records if available. Do not touch the glass or approach a loose pane.
 - Q: Can I request glass work without a new storefront?
   A: Yes. Select glass installation and repair for a single pane. Mention any visible frame damage so it can be assessed too.
+- Q: What is a sidelight and why does it matter for a glass quote?
+  A: A sidelight is a fixed glass panel beside a door. It stays in place as the door moves. Identify the panel from a safe location so the request describes the right opening. Leave damaged glass undisturbed.
 
 ### CCTV & video surveillance
 https://www.utsservice.ca/services/cctv/
@@ -201,6 +213,8 @@ Questions:
   A: Describe the part and its purpose, plus any visible manufacturer marking. We can confirm what further details are needed before quoting.
 - Q: Does a supply-only quote include labour?
   A: No. Select hardware installation as well if you would like a price for fitting the parts.
+- Q: How do I order different hardware for several similar doors?
+  A: Assign a door number to each opening. Group identical parts by model and finish, then list exceptions separately. For example, flag the one door that needs a different lever or an outside handle.
 
 ### Hardware installation
 https://www.utsservice.ca/services/hardware-installation/
@@ -215,6 +229,8 @@ Questions:
   A: Yes. Select both hardware options and tell us which openings need parts and which need fitting.
 - Q: What if the door also has a card reader?
   A: Mention the reader and how the door releases. Select access control too if you need work on the electronic system.
+- Q: What should I check before booking panic bar installation?
+  A: Tell us whether the door is single or paired, whether people need to enter from outside and whether you already have an exit device. Include any fire label details visible without disturbing the door.
 
 ### Building Program
 One account for every lock, reader and door across a portfolio of buildings: fob management, master key systems, scheduled checks and a priority line.

@@ -22,6 +22,28 @@ rd = lambda n: open(os.path.join(SRC, n), encoding='utf-8').read()
 e = html.escape
 KICK = '<svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 19V1h14v18M19 19V1h14v18"/></svg>'
 
+# Each area highlights a different example of the work listed in its directory.
+AREA_FOCUS = {
+    'toronto': ('Commercial doors and access control in Toronto',
+        'Book automatic door repair, apartment intercom service or commercial rekeying in Toronto, including North York, Scarborough and Etobicoke.',
+        'access-control', 'Apartment intercom or buzzer service', 'If visitors can call upstairs but the lobby door stays locked, describe what happens after the resident presses release.'),
+    'peel': ('Storefront and commercial door repair in Peel',
+        'Arrange storefront glass repair, entrance door service and lock replacement for shops and commercial buildings in Mississauga, Brampton and Caledon.',
+        'glass', 'Storefront glass repair', 'Identify the affected shop unit and whether the glass sits in the door or a fixed panel beside it.'),
+    'york': ('Automatic doors and building access in York Region',
+        'Request automatic door service and key fob access control for condos and offices in Vaughan, Markham, Richmond Hill and across York Region.',
+        'automatic-doors', 'Automatic door opener repair', 'For a two-door lobby, tell us whether the street door or the inner door fails to open and which control visitors use.'),
+    'durham': ('Commercial door repair and hardware in Durham',
+        'Arrange door closer repair, exit hardware installation and commercial locksmith service in Pickering, Ajax, Whitby, Oshawa and across Durham Region.',
+        'door-repair', 'Commercial door closer repair', 'If the entrance slams, tell us whether it happens on every use or only when another door opens nearby.'),
+    'halton': ('Storefronts and automatic doors in Halton Region',
+        'Plan storefront installation, commercial glass repairs or an automatic entrance upgrade in Burlington, Oakville, Milton or Halton Hills.',
+        'storefront', 'Plan a storefront installation', 'For a retail renovation, identify which parts of the entrance will stay and how customers will enter during the work.'),
+    'southern-ontario': ('Commercial doors and hardware beyond the GTA',
+        'Request door hardware supply or installation for commercial sites in Hamilton, Barrie, Guelph and Kitchener-Waterloo. Confirm scheduling by site address.',
+        'hardware-supply', 'Request a hardware supply quote', 'For a multi-site order, group parts by building and door number. Indicate which locations also need installation.'),
+}
+
 REGIONS = [
  ('toronto', 'Toronto', ['Toronto', 'North York', 'Scarborough', 'Etobicoke'],
   'Toronto is home base. Our shop is at 50 Alness St in North York, so buildings across the city are close by.'),
@@ -75,9 +97,9 @@ REGION_COPY = {
 SERVICES = [
  dict(slug='locksmith', q='What does a commercial locksmith do?', name='Locksmith', img='svc-locksmith', alt='Brushed steel lock and lever on a dark commercial door',
   title='Commercial Locksmith in Toronto and the GTA | UTS Service',
-  desc='Rekeys, master key systems, high-security locks and lockouts for apartment buildings and businesses across the GTA. One team for every door.',
+  desc='Commercial rekeying, master key systems and lock replacement for GTA offices, retail spaces and apartment buildings. Call for 24/7 emergency service.',
   h1='Commercial locksmith for buildings and businesses',
-  lede='Rekeys, master key systems and high-security locks, fixed right the first time.',
+  lede='Rekey a suite, replace a damaged lock or plan master key access for a whole building.',
   answer='UTS Service is a commercial locksmith based in North York. We rekey and replace locks, build master key systems, install high-security cylinders and handle lockouts for apartment buildings, condos, stores, offices and public buildings across the GTA.',
   do=[('Rekeying', 'New pins, new keys. The old keys stop working and the hardware stays.'),
       ('Master key systems', 'One key for the manager, separate keys for each unit or department.'),
@@ -89,46 +111,52 @@ SERVICES = [
   faqs=[('What is a master key system?', 'A master key system lets one key open many locks while every other key opens only its own door. A property manager or superintendent carries the master. Tenants, staff or departments each get a key that works on their door and nothing else.'),
         ('Should I rekey a lock or replace it?', 'Rekey when the lock works fine but you no longer trust who has keys. The pins are changed so old keys stop working, and it costs less than new hardware. Replace the lock when it is worn, damaged, or you want a higher security grade.'),
         ('What makes a lock high-security?', "A high-security cylinder is built to resist picking, drilling and forced entry. Most also use restricted keys, which can only be copied with the owner's authorization, so you know how many keys exist."),
-        ('Can you rekey a whole building?', 'Yes. We rekey single units at move-out and entire buildings after a change of management, a lost master key or a break-in.')]),
+        ('Can you rekey a whole building?', 'Yes. We rekey single units at move-out and entire buildings after a change of management, a lost master key or a break-in.'),
+        ('Can we rekey one suite and keep the building master key?', 'That depends on the cylinder and the existing key system. Tell us which staff roles still need access and whether the suite shares a key with another door. Keep key codes and photos of keys out of the request.')]),
  dict(slug='access-control', q='What is access control?', name='Access control', img='svc-access', alt='Wall-mounted access reader glowing blue in a lobby',
-  title='Access Control Systems in Toronto and the GTA | UTS Service',
-  desc='Fob, card, keypad and biometric access control for apartment buildings and businesses. Installed, managed and taken over by one team.',
-  h1='Access control that tells you who gets in',
-  lede='Fobs, cards, keypads and biometric readers, set up so you run every door from one place.',
+  title='Access Control and Intercom Service in Toronto | UTS Service',
+  desc='Key fob access control, system takeovers and apartment intercom service for Toronto and GTA buildings. Report a reader, buzzer or door release problem.',
+  h1='Access control and apartment intercom service',
+  types=['Key fob access control', 'Access control system takeover', 'Apartment intercom and buzzer service'],
+  lede='Manage resident and staff access, arrange a system takeover or report a visitor entry fault.',
   answer='Access control replaces keys with credentials you can switch on and off: fobs, cards, PIN codes or fingerprints. UTS Service designs, installs and manages these systems for apartment buildings and businesses across the GTA, and takes over systems another company installed.',
-  do=[('Fob and card systems', 'The standard for apartment buildings and offices. Tap to enter.'),
+  do=[('Key fob access control', 'Assign a card or fob to the entrances each resident or employee needs.'),
       ('Keypads and PIN entry', 'Codes for staff doors, storerooms and shared spaces.'),
       ('Biometric readers', 'Fingerprint entry for rooms where a shared code is not enough.'),
-      ('Fob management', 'We add, cancel and audit credentials for you, the same day.'),
-      ('System takeovers', 'Inherited a system nobody understands? We sort out what you have and run it.'),
+      ('Fob management', 'We add and cancel credentials and review who still needs access.'),
+      ('System takeovers', 'We check the installed equipment and available records before recommending what to keep.'),
       ('Entry records', 'See which credential opened which door, and when.')],
   signs=['Lost fobs that were never cancelled', 'Former tenants or staff who can still get in', 'No record of who entered or when', 'Rekeying locks after every move-out', 'Readers that fail, or only work some of the time'],
   faqs=[('What happens when a fob is lost?', 'The lost fob is cancelled in the system and stops working right away. Nobody needs to rekey a lock or hand out new keys. A replacement fob is issued to the person who lost it.'),
         ('Fob, keypad or biometric: which is right for my building?', 'Fobs and cards suit most apartment buildings and offices because each one belongs to a person and can be cancelled alone. Keypads suit low-risk shared doors. Biometric readers suit rooms where you need to be sure of the person, not just the credential.'),
         ('Does access control keep a record of who came in?', 'Yes. Most systems log each entry with the credential used, the door and the time. That record helps after an incident and shows which fobs are still in use.'),
         ('Can you take over our existing fob system?', "Usually, yes. We'll look at what you have, tell you if it can be managed or should be replaced, and give you the price before any work starts."),
-        ('What happens to the doors if the power goes out?', 'It depends on how each door is set up. Some locks release when power is lost so people can always get out, and others stay locked from the outside. Battery backup keeps readers working through short outages. We set this up door by door.')]),
+        ('What happens to the doors if the power goes out?', 'It depends on how each door is set up. Some locks release when power is lost so people can always get out, and others stay locked from the outside. Battery backup keeps readers working through short outages. We set this up door by door.'),
+        ('What should we gather before changing access control providers?', 'List the entrances, the reader or panel brand if known and who currently manages credentials. Check whether your building has administrator access and a current service agreement. Never send passwords or fob numbers in the form.')]),
  dict(slug='door-repair', q='Why do commercial doors stop working?', name='Door repair', img='svc-repair', alt='Steel door closer and hinge on a glass entrance door',
   title='Commercial Door Repair in Toronto and the GTA | UTS Service',
-  desc='Door closers, hinges, strikes, frames and panic bars repaired on commercial, storefront and apartment building doors across the GTA.',
-  h1='Commercial door repair that fixes the cause',
+  desc='Commercial door closer repair, hinge replacement and panic bar repair for GTA storefronts and buildings. Call for 24/7 emergency door service.',
+  h1='Commercial door repair and installation',
+  types=['Commercial door closer repair', 'Panic bar repair', 'Door replacement'],
   lede='Closers, hinges, strikes and frames that stop sticking, slamming and failing.',
-  answer='Most door problems come from four parts: the closer, the hinges, the strike and the frame. UTS Service repairs and replaces all of them on commercial, storefront and apartment building doors across the GTA, so the door closes, latches and locks every time.',
+  answer='A door that drags may have a worn pivot. A door that swings freely but will not latch may have a misaligned strike. UTS Service checks the full opening before recommending a repair or replacement for your commercial entrance.',
   do=[('Door closers', 'Adjusted or replaced so the door shuts firmly without slamming.'),
       ('Hinges and pivots', 'Sagging doors rehung on hardware rated for the traffic.'),
       ('Strikes and latches', 'Realigned so the door latches without a pull.'),
       ('Frames and alignment', 'Bent or shifted frames corrected so the door sits square.'),
-      ('Panic bars and exit hardware', 'Exit devices repaired so people can always get out.'),
-      ('Door replacement', 'When a door is past repair, we replace it and its hardware.')],
+      ('Panic bars and exit hardware', 'Report a bar that sticks, fails to release or leaves the door unlatched. Treat any blocked exit as urgent.'),
+      ('Door replacement', 'When the door is beyond repair, we install a replacement and fit the hardware to the opening.')],
   signs=["The door slams or won't close without help", "It doesn't latch unless you pull it", 'It drags on the floor or rubs the frame', 'The lock no longer lines up', 'You can see daylight around a closed door'],
   faqs=[("Why won't my door latch?", 'A door that will not latch usually has a closer that needs adjusting, hinges that have sagged, or a strike plate that no longer lines up with the latch. All three can be fixed without replacing the door.'),
         ('Should a commercial door be repaired or replaced?', 'Repair it when the door itself is sound and the problem is hardware: closer, hinges, strike or lock. Replace it when the door or frame is bent, rusted through or cracked, because new hardware on a damaged door will fail again.'),
         ('What does a door closer do?', 'A door closer is the arm at the top of the door that pulls it shut at a controlled speed. Set properly, it closes and latches the door without slamming. A leaking or worn closer is the most common reason a door slams or stays open.'),
-        ('Why does it matter if a fire door latches?', 'A door that fails to close or latch may compromise fire separation. Report it immediately under your building safety procedure and identify the opening for qualified review.')]),
+        ('Why does it matter if a fire door latches?', 'A door that fails to close or latch may compromise fire separation. Report it immediately under your building safety procedure and identify the opening for qualified review.'),
+        ('Does a slamming door need a new closer?', 'A closer may need adjustment or replacement. Wind pressure, a binding hinge or a loose arm can also affect movement. Tell us whether the door slams throughout its swing or only in the last few inches.')]),
  dict(slug='automatic-doors', q='Who installs and repairs automatic doors in the GTA?', name='Automatic doors', img='svc-auto', alt='Automatic glass sliding doors opening onto a lit lobby',
-  title='Automatic Door Installation and Repair, GTA | UTS Service',
-  desc='Sliding and swing automatic doors and push-button openers installed, repaired and maintained for commercial and apartment buildings across the GTA.',
-  h1='Automatic doors, installed and kept working',
+  title='Automatic Door Repair and Installation in Toronto | UTS Service',
+  desc='Automatic sliding door repair, swing door operators and push-button opener installation for accessible entrances in Toronto and the GTA.',
+  h1='Automatic door repair and installation',
+  types=['Automatic sliding door repair', 'Swing door operator service', 'Push-button opener installation'],
   lede='Sliding and swing operators, push-button openers and accessible entrances.',
   answer='UTS Service installs, repairs and maintains automatic doors for commercial properties and apartment buildings across the GTA. That covers sliding doors, swing door operators and push-button openers that make an entrance easier for everyone to use.',
   do=[('Sliding automatic doors', 'For lobbies and storefronts with steady foot traffic.'),
@@ -141,7 +169,8 @@ SERVICES = [
   faqs=[('Can an existing door be made automatic?', 'Often, yes. A swing door operator can be fitted to many existing doors, with a push button or sensor to trigger it. We check the door, frame and power supply first to confirm it will work.'),
         ('Sliding or swing: which automatic door do I need?', 'Sliding doors suit wide entrances with constant traffic, like lobbies and storefronts. A swing operator may suit an existing door if the frame, approach and swing clearance allow it.'),
         ('Do automatic doors need regular service?', 'Yes. Sensors, motors and safety features wear with use. Scheduled checks can identify wear and changes in door movement.'),
-        ('Do push-button openers help with accessibility?', 'An operator can reduce the effort of opening the door. The route to the control, its position and the space available as the door swings also matter. Describe where visitors encounter difficulty.')]),
+        ('Do push-button openers help with accessibility?', 'An operator can reduce the effort of opening the door. The route to the control, its position and the space available as the door swings also matter. Describe where visitors encounter difficulty.'),
+        ('What if the outside push button works but the inside one does not?', 'Report which control failed and whether the same door still opens from the other side. This helps distinguish a local control fault from a shared operator problem. Keep people clear of an unsafe door.')]),
 ]
 
 SERVICES.append(MAINTENANCE)
@@ -401,15 +430,15 @@ def cta(rel, h2='Let us through your front door.', p="Tell us about your buildin
 def pic(rel, s):
     return f'<figure class="pfig reveal"><picture><source type="image/webp" srcset="{rel}assets/{s["img"]}.webp"><img src="{rel}assets/{s["img"]}.jpg" alt="{e(s["alt"])}" loading="lazy" width="1600" height="1200"></picture></figure>'
 
-def svc_ld(name, path, desc, area=None):
-    return {"@type": "Service", "name": name, "serviceType": name,
+def svc_ld(name, path, desc, area=None, types=None):
+    return {"@type": "Service", "name": name, "serviceType": types or name,
             **({"hoursAvailable": BUSINESS["contactPoint"]["hoursAvailable"]} if path == 'emergency-service/' else {}), "description": desc, "url": BASE + '/' + path, "provider": {"@id": BASE + "/#business"}, "areaServed": area or ALL_CITIES}
 
 def main(*blocks):
     return '<main id="main" tabindex="-1">' + ''.join(blocks) + '</main>'
 
 SVC = {s['slug']: s for s in SERVICES}
-svc_blurb = {'locksmith': 'Rekeys, master keys and high-security locks', 'access-control': 'Fobs, cards, keypads and biometrics', 'door-repair': 'Closers, hinges, strikes and frames', 'automatic-doors': 'Sliding and swing operators'}
+svc_blurb = {'locksmith': 'Rekeys, master keys and high-security locks', 'access-control': 'Key fobs, cards, apartment intercoms and buzzers', 'door-repair': 'Closers, hinges, strikes and frames', 'automatic-doors': 'Sliding and swing operators'}
 
 svc_blurb['maintenance'] = 'Scheduled checks for entrances and hardware'
 CENTRE = 'knowledge-centre/'
@@ -483,9 +512,13 @@ def service_content(rel, s, trail):
             ('Universal washroom automation', 'services/universal-washroom-automation/', 'Report a privacy or occupancy indicator fault.')]))
     if key == 'access-control':
         content.insert(1, '<div id="intercom" style="scroll-margin-top:7rem">' + linkrow(
-            rel, 'Intercom troubleshooting', 'The visitor can call but the door stays locked', [
+            rel, 'Apartment intercom and buzzer service', 'Where does visitor entry fail?', [
+                ('The call does not connect', 'industries/apartments-condos/',
+                 'Tell the building manager if a listing is missing, a call goes unanswered by the system or audio works in only one direction. Note whether several units are affected.'),
+                ('The fob also fails', 'knowledge-centre/fob-entry/',
+                 'If residents have already reported trouble at the same entrance, include that detail. The reader and intercom may share door release hardware.'),
                 ('Request intercom service', 'contact/?service=intercom#request',
-                 'A conversation confirms the call connected. It does not confirm the door opened. Tell us whether the listing appeared, the call rang and both people could hear. Note whether one listing or several are affected. Leave out resident names and codes.')]) + '</div>')
+                 'If both parties can talk but the door stays locked, identify the entrance and describe what happens when the resident presses release. Leave out names, codes and suite numbers.')]) + '</div>')
     return hero(rel, trail, s['name'], s['h1'], s['lede']) + main(
         answer(s['answer'], q=s['q']), *content,
         linkrow(rel, 'Related services', 'You may also need.', related + [('All services','services/','Explore the full range')]),
@@ -554,7 +587,7 @@ def build():
     for s in SERVICES:
         p = 'services/%s/' % s['slug']; T = [('Home', ''), ('Services', 'services/'), (s['name'], p)]
         shell(p, s['title'], s['desc'], service_content(rel, s, T),
-              [crumbs_ld(T), svc_ld(s['name'], p, s['desc'])], og='assets/%s.jpg' % s['img'])
+              [crumbs_ld(T), svc_ld(s['name'], p, s['desc'], types=s.get('types'))], og='assets/%s.jpg' % s['img'])
 
     # ---- building program ----
     rel = '../'; p = 'building-program/'; T = [('Home', ''), ('Building Program', p)]
@@ -607,11 +640,11 @@ def build():
     rel = '../'; T = [('Home', ''), ('Service areas', 'service-areas/')]
     groups = ''.join('<div class="region reveal"><p class="mono rlabel"><a href="%s/">%s</a></p><ul class="cities">%s</ul></div>' % (r[0], e(r[1]), ''.join('<li>%s</li>' % e(c) for c in r[2])) for r in REGIONS)
     area_faqs = [GENERAL_FAQS[5], ('Where is UTS Service based?', 'Our shop is at 50 Alness St, Unit 1, in North York, Ontario.'), ('Do you travel outside the GTA?', 'Yes. We travel to Hamilton, Barrie, Guelph, Cambridge, Kitchener, Waterloo, St. Catharines, Niagara Falls and Brantford.')]
-    shell('service-areas/', 'Door and Lock Service in Toronto and the GTA | UTS Service',
+    shell('service-areas/', 'Commercial Door and Access Service Areas | UTS Service',
           'UTS Service covers Toronto, Peel, York, Durham and Halton regions, plus Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.',
           hero(rel, T, 'Coverage', 'Across the GTA and well beyond it.', 'Based in North York. Serving %d locations across southern Ontario.' % len(ALL_CITIES)) + main(
               answer('UTS Service is based at 50 Alness St in North York and works across Toronto, Peel, York, Durham and Halton regions. We also travel to Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.', q='Where does UTS Service work?'),
-              '<section class="psec"><div class="wrap cov"><div><p class="kick mono reveal">%sBy region</p><h2 class="h reveal">Every place we work.</h2><div class="regions">%s</div></div>%s</div></section>' % (KICK, groups, rd('map.svg')),
+              '<section class="psec"><div class="wrap cov"><div><p class="kick mono reveal">%sBy region</p><h2 class="h reveal">Cities and towns by region.</h2><div class="regions">%s</div></div>%s</div></section>' % (KICK, groups, rd('map.svg')),
               cards('Regions', 'Pick your region for the details.', [(r[1], r[3], 'service-areas/%s/' % r[0]) for r in REGIONS], cols=3, rel=rel),
               steps(rel), faq(area_faqs), cta(rel)),
           [crumbs_ld(T)])
@@ -620,28 +653,22 @@ def build():
         p = 'service-areas/%s/' % slug; T = [('Home', ''), ('Service areas', 'service-areas/'), (name, p)]
         clist = ', '.join(cities[:-1]) + ' and ' + cities[-1]
         where = 'outside the GTA' if slug == 'southern-ontario' else 'in ' + name
-        h1 = 'Commercial locksmith and access control ' + ('beyond the GTA' if slug == 'southern-ontario' else 'in ' + name)
-        qas = [('Does UTS Service work %s?' % where, 'Yes. We work in %s.' % clist),
-               ('What do you do %s?' % where, 'We handle doors, storefronts, glass, locks, CCTV, access control, door hardware and barrier arm gates. Include the site address so we can confirm the work and timing.'),
-               ('Can one account cover all our buildings %s?' % where, 'Yes. Property managers and brands with several sites can put every building on one account through our Building Program, with one team and one record of the locks, keys and fobs at each site.'),
-               ('Do you handle door emergencies %s?' % where, "Yes. Call %s for 24/7 service. Building emergencies go to the front of our queue, and we'll give you a real arrival time on the phone." % PHONE),
-               ('How do I book a visit?', 'Use the online request form, email %s, or call %s.' % (EMAIL, PHONE))]
+        h1, desc, focus, label, example = AREA_FOCUS[slug]
+        focus_path = 'services/' + focus + '/' + ('#intercom' if focus == 'access-control' else '')
         chips = '<section class="psec"><div class="wrap"><p class="kick mono reveal">%sCities and towns</p><h2 class="h reveal">Where we work %s.</h2><ul class="cities big reveal">%s</ul></div></section>' % (KICK, where, ''.join('<li>%s</li>' % e(c) for c in cities))
         others = [(r[1], 'service-areas/%s/' % r[0], ', '.join(r[2][:3]) + (' and more' if len(r[2]) > 3 else '')) for r in REGIONS if r[0] != slug]
-        desc = 'Locksmith, access control, door repair and automatic doors for buildings and businesses in %s.' % clist
-        if len(desc) > 158: desc = 'Locksmith, access control, door repair and automatic doors for apartment buildings and businesses across %s.' % ('southern Ontario' if slug == 'southern-ontario' else name)
-        shell(p, ('Locksmith and Access Control %s | UTS Service' % ('Beyond the GTA' if slug == 'southern-ontario' else 'in ' + name)), desc,
+        shell(p, h1 + ' | UTS Service', desc,
               hero(rel, T, name, h1, blurb) + main(
                   answer('Yes, UTS Service works %s. We cover %s, serving commercial properties and apartment buildings. Choose a service below or call for 24/7 emergency help.' % (where, clist), q='Does UTS Service work %s?' % where),
                   chips,
                   answer(AREA_NOTES[slug][1], 'Planning service', AREA_NOTES[slug][0]),
-                  linkrow(rel, 'Knowledge centre', 'A guide for your site.', [guide_link(AREA_NOTES[slug][2])]),
+                  linkrow(rel, 'Service and guidance', 'Planning your request', [(label, focus_path, example), guide_link(AREA_NOTES[slug][2])]),
                   '<section class="psec"><div class="wrap"><p class="kick mono reveal">%sThe buildings</p><h2 class="h reveal">What we see %s.</h2><p class="lede reveal">%s</p></div></section>' % (KICK, where, e(REGION_COPY[slug][0])),
                   cards('What we handle', 'Common work %s.' % where, REGION_COPY[slug][1], cols=2),
                   '<section class="psec"><div class="wrap"><h2 class="h">Services for your property</h2>'+directory(rel)+'</div></section>',
                   linkrow(rel, 'Other areas', 'We also work in these regions.', others),
                   cta(rel)),
-              [crumbs_ld(T), svc_ld('Commercial locksmith and access control', p, desc, cities)])
+              [crumbs_ld(T), svc_ld(h1, p, desc, cities, [item['name'] for item in SERVICES])])
 
     # ---- emergency ----
     rel = '../'; p = 'emergency-service/'; T = [('Home', ''), ('Emergency service', p)]
@@ -695,7 +722,7 @@ def build():
     blocks = [faq(GENERAL_FAQS, 'About working with us')]
     for s in SERVICES:
         blocks.append(faq(s['faqs'], s['name'], open_first=False)); allq += [q for q in s['faqs'] if q not in allq]
-    shell(p, 'Locksmith and Access Control FAQ | UTS Service',
+    shell(p, 'Commercial Door, Glass and Access FAQs | UTS Service',
           'Answers about storefronts, glass, CCTV, gates, commercial hardware, locks, access control and door repairs from UTS Service in North York.',
           hero(rel, T, 'Questions', 'Commercial service questions.', 'What property managers and business owners ask us most.') + main(*blocks, cta(rel)),
           [crumbs_ld(T), faq_ld(allq)])
