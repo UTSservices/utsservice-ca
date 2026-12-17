@@ -6,6 +6,7 @@ Two switches matter at launch:
   INDEXABLE False while this is a preview, True the day it becomes the real site
 """
 import os, json, html
+from specialties import SPECIALTIES
 from commercial import EXTRA, GROUPS, SUMMARY, RELATED, FIELD_GUIDES
 from resources import MAINTENANCE, GUIDES, AREA_NOTES
 
@@ -276,7 +277,7 @@ def faq_ld(qas):
 def crumbs_ld(trail):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + '/' + p} for i, (n, p) in enumerate(trail)]}
 
-def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',), home=False, og='assets/hero-ending.jpg'):
+def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',), home=False, og='assets/hero-ending.jpg', request_key=None):
     depth = path.count('/'); rel = '../' * depth
     req = '#request' if path in ('', 'contact/') else rel + 'contact/#request'
     url = BASE + '/' + path
@@ -294,8 +295,8 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
                     page["mainEntity"] = {"@id": node["@id"]}
         ld = entities + [page]
     graph = {"@context": "https://schema.org", "@graph": ld}
-    if path.startswith('services/') and path.count('/') == 2:
-        key = path.split('/')[1]
+    if path.startswith('services/') and path.count('/') >= 2:
+        key = request_key or path.split('/')[1]
         req = rel + 'contact/?service=' + key + '#request'
         body = body.replace(rel + 'contact/#request', req)
         if key == 'hardware-supply':
@@ -484,6 +485,36 @@ def request_form():
     return rd('form.html').replace('{{W3F_KEY}}', W3F_KEY).replace('{{OPTIONS}}', options)
 
 
+def specialty_links(parent=None):
+    return [(d['name'], d['path'], d['intro']) for d in SPECIALTIES
+            if parent is None or d['parent'] == parent]
+
+
+def build_specialties():
+    rel = '../../../'
+    for d in SPECIALTIES:
+        key = d['parent']
+        parent = SVC[key]
+        path = d['path']
+        parent_path = 'services/' + key + '/'
+        trail = [('Home', ''), ('Services', 'services/'), (parent['name'], parent_path), (d['name'], path)]
+        guide = 'storefront' if key == 'glass' else key
+        links = [(parent['name'], parent_path, svc_blurb[key]), guide_link(guide)]
+        links.extend(link for link in specialty_links(key) if link[1] != path)
+        if key == 'glass':
+            links.append(('Storefront repair', 'services/storefront/', 'For damage involving the frame or entrance.'))
+        body = hero(rel, trail, 'Toronto and the GTA', d['h1'], d['intro']) + main(
+            answer(d['answer'], q=d['question']),
+            cards('Site details', d['heading'], d['items']),
+            faq(d['faqs']),
+            linkrow(rel, 'Related resources', 'More help for your building', links),
+            cta(rel, 'Request service', 'Include your site address and the affected entrance. For 24/7 emergency service, call us.'))
+        service = svc_ld(d['h1'], path, d['desc'])
+        service['isRelatedTo'] = {'@id': BASE + '/' + parent_path + '#service'}
+        shell(path, d['title'] + ' | UTS Service', d['desc'], body,
+              [crumbs_ld(trail), service], request_key=d.get('request'))
+
+
 def service_content(rel, s, trail):
     key = s['slug']
     guide = {'universal-washroom-automation':'automatic-doors', 'glass':'storefront', 'hardware-installation':'hardware-supply'}.get(key, key)
@@ -519,6 +550,7 @@ def service_content(rel, s, trail):
                  'If residents have already reported trouble at the same entrance, include that detail. The reader and intercom may share door release hardware.'),
                 ('Request intercom service', 'contact/?service=intercom#request',
                  'If both parties can talk but the door stays locked, identify the entrance and describe what happens when the resident presses release. Leave out names, codes and suite numbers.')]) + '</div>')
+    related = specialty_links('glass' if key == 'storefront' else key) + related
     return hero(rel, trail, s['name'], s['h1'], s['lede']) + main(
         answer(s['answer'], q=s['q']), *content,
         linkrow(rel, 'Related services', 'You may also need.', related + [('All services','services/','Explore the full range')]),
@@ -577,6 +609,7 @@ def build():
           'Choose storefront or glass repair, CCTV, gates, access control, locksmith work, door maintenance, hardware supply or installation in Toronto and the GTA.',
           hero(rel, T, 'Services', 'Commercial building services', 'From a single replacement part to a new storefront. Choose a service or include several in one request.') + main(
               '<section class="psec"><div class="wrap"><h2 class="h">What do you need?</h2>'+directory(rel)+'</div></section>',
+              linkrow(rel, 'Specialized services', 'Find help by equipment or problem', specialty_links()),
               answer(SUMMARY, q='What services does UTS Service offer?'),
               linkrow(rel, 'Who we serve', 'Who we work with.', [('Building Program', 'building-program/', 'One account for every door')] + [(i['name'], 'industries/%s/' % i['slug'], i['lede']) for i in INDUSTRIES]),
               faq(GENERAL_FAQS[:5]), cta(rel)),
@@ -744,6 +777,8 @@ def build():
           hero(rel, T, 'Contact', 'Request service or a quote.', "For 24/7 emergency service, call +1 647-676-4408. For routine work, use the form below.", img='hero-ending.jpg') + main(contact, steps(rel), faq([GENERAL_FAQS[6], GENERAL_FAQS[2], GENERAL_FAQS[3], GENERAL_FAQS[5], ('What should I put in the request?', 'Tell us what you need, the property location and timing. For hardware supply, include quantities, part numbers and finishes if known. Leave passwords and access codes out of the form.')], 'Before you reach out')),
           [crumbs_ld(T), {"@type": "ContactPage", "url": BASE + '/' + p, "about": {"@id": BASE + "/#business"}}])
 
+    build_specialties()
+
     # ---- 404 ----
     body404 = f'<main id="main" tabindex="-1"><section class="psec p404"><div class="wrap"><p class="kick mono in">{KICK}404</p><h1>This door is locked.</h1><p class="lede">The page you were looking for is not here.</p><div class="row"><a class="btn btn-primary" href="/">Back to the front entrance</a><a class="btn btn-glass" href="/services/">Services</a></div></div></section></main>'
     out_pages = list(pages)
@@ -769,6 +804,9 @@ def build():
     L += ['', '## Service areas'] + ['- [%s](%s/service-areas/%s/): %s' % (r[1], BASE, r[0], ', '.join(r[2])) for r in REGIONS]
     guides = ['', '## Knowledge centre', '- [All guides](%s/knowledge-centre/)' % BASE]
     guides += ['- [%s](%s/%s)' % (title, BASE, path) for title,path,_ in map(guide_link, GUIDES)]
+    specialties = ['', '## Specialized services'] + [
+        '- [%s](%s/%s): %s' % (d['h1'], BASE, d['path'], d['desc']) for d in SPECIALTIES]
+    L += specialties
     L += guides
     L += ['', '## Company', '- [Full reference with every question and answer](%s/llms-full.txt)' % BASE, '- [About](%s/about/)' % BASE, '- [FAQ](%s/faq/)' % BASE, '- [Contact](%s/contact/)' % BASE, '- [Request service](%s/contact/#request)' % BASE, '']
     open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(L))
@@ -784,6 +822,10 @@ def build():
     F += ['', '## Service areas']
     for r in REGIONS:
         F += ['', '### %s' % r[1], 'Cities and towns: %s.' % ', '.join(r[2]), REGION_COPY[r[0]][0]]
+    F += specialties
+    for d in SPECIALTIES:
+        F += ['', '### ' + d['name'], d['answer']]
+        F += ['- Q: %s\n  A: %s' % qa for qa in d['faqs']]
     F += guides + ['', '24/7 emergency service: %s/emergency-service/' % BASE]
     F += ['', '## General questions'] + ['- Q: %s\n  A: %s' % qa for qa in GENERAL_FAQS] + ['']
     open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8').write('\n'.join(F))

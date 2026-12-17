@@ -293,6 +293,56 @@ Halton runs from lakeside condos and offices in Oakville and Burlington to fast-
 Cities and towns: Hamilton, Barrie, Guelph, Cambridge, Kitchener, Waterloo, St. Catharines, Niagara Falls, Brantford.
 Beyond the GTA we mostly work for property managers and brands with several sites, such as franchise locations, retail chains and buildings in a portfolio, who want one team and one standard across every location in Hamilton, Niagara, Kitchener-Waterloo, Guelph, Brantford and Barrie.
 
+## Specialized services
+- [Automatic door opener installation and repair](https://www.utsservice.ca/services/automatic-doors/openers/): Plan a push-button opener for a swing door or request operator repairs for an accessible entrance in Toronto and the GTA.
+- [Commercial door closer and panic bar repair](https://www.utsservice.ca/services/door-repair/closers-panic-bars/): Request commercial door closer and panic bar repair in Toronto and the GTA for slamming entrances, sticking exit devices or doors that fail to latch.
+- [Apartment intercom and buzzer service](https://www.utsservice.ca/services/access-control/intercoms/): Request apartment intercom and buzzer service for condos and rental buildings in Toronto and the GTA. Get help with directory, audio and door release faults.
+- [Key fob access control systems](https://www.utsservice.ca/services/access-control/key-fobs/): Plan key fob access for a condo, apartment building or office in Toronto and the GTA. Request reader installation, credential management or a takeover review.
+- [Storefront glass replacement](https://www.utsservice.ca/services/glass/storefront-replacement/): Request replacement glass for a Toronto or GTA retail entrance. Identify damaged door glass, fixed storefront panels and framing concerns for a quote.
+- [Commercial master key systems](https://www.utsservice.ca/services/locksmith/master-key-systems/): Plan a master key system for offices, condos or apartment buildings in Toronto and the GTA. Discuss rekeying, staff access and future tenant changes.
+
+### Automatic door openers
+Yes, when the lock, access controls and swing operator can work in sequence. On a controlled entrance the lock needs to release before the operator moves the door. UTS Service assesses the opening and the controls together.
+- Q: The opener hums but the door stays shut. What should I do?
+  A: Keep visitors clear and arrange service. A lock that has not released can look like an operator failure. Report any sound or movement you already observed without forcing the door.
+- Q: What information helps with an installation quote?
+  A: Tell us whether the entrance has one or two swinging doors, a card reader and an existing power operator. Include the location of any proposed controls and the hours when work is possible.
+
+### Door closers and panic bars
+The closer controls the return swing. The panic bar releases the latch when someone pushes to exit. If the door reaches the frame but bounces back, UTS Service checks how the latch meets the strike as well as the closer and hinges.
+- Q: Will a new closer fix a door that scrapes the threshold?
+  A: A closer cannot correct a sagging door. The technician can assess the hinges, pivots and frame clearance before quoting replacement hardware.
+- Q: What if the exit door is also connected to an alarm?
+  A: Mention the alarm, card reader or monitored contact when booking. Arrange for an authorized building representative to coordinate any necessary testing.
+
+### Apartment intercoms and buzzers
+The conversation and the command to unlock the entrance use different functions. A successful call confirms the audio connection. UTS Service can assess whether the release signal reaches the door and whether the locking hardware responds.
+- Q: Residents can enter with a fob. Is the intercom still at fault?
+  A: It could be. A working fob shows the door released for that credential at that time. The intercom may send a separate release command. Report both observations.
+- Q: Can we request a review of an older buzzer system?
+  A: Yes. Include the panel brand if known, approximate unit count and what you want to change. Leave resident names, phone numbers, entry codes and directory photos out of the form.
+
+### Key fob access control
+A reader identifies the credential. A controller checks access permissions and signals the door hardware to release. UTS Service plans reader locations, installs access control and helps building managers issue and cancel credentials.
+- Q: Can we keep our current fobs when adding another reader?
+  A: Possibly. The reader must support the credential technology and the controller must recognize the format. Provide equipment models if known. Keep credential numbers private.
+- Q: A resident lost a fob. What should management do first?
+  A: Use your authorized process to identify and disable the lost credential promptly. Confirm the change reached the relevant doors and record the replacement separately.
+
+### Storefront glass replacement
+Often, a single pane can be replaced when the surrounding frame and supports are sound. UTS Service assesses the location, glazing requirements and frame condition before confirming what needs to be ordered.
+- Q: Should I send measurements for a replacement pane?
+  A: Use an existing drawing if available. The visible glass size alone does not establish the order size. A professional should verify dimensions and glass specifications on site.
+- Q: What if the frame moved during the impact?
+  A: Include storefront repair in the request. A shifted frame may need correction before the replacement pane can be sized and fitted.
+
+### Master key systems
+A cylinder can accept an individual key and an authorized master key. For example, two tenants can each have a different suite key while a building manager holds one key that operates both. UTS Service plans those relationships and checks which locks can be rekeyed.
+- Q: Is a master key the same as having all doors keyed alike?
+  A: No. Keyed-alike locks share the same operating key. A master key system allows individual doors or groups to have different keys while a designated key works across the group.
+- Q: What if a master key is missing?
+  A: Notify the authorized building contact immediately. Review which openings the missing key operates and discuss rekeying with a commercial locksmith. Never submit key codes, key photos or an access chart through the public form.
+
 ## Knowledge centre
 - [All guides](https://www.utsservice.ca/knowledge-centre/)
 - [Why a commercial door closes but fails to latch](https://www.utsservice.ca/knowledge-centre/door-wont-latch/)

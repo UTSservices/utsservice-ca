@@ -1,0 +1,96 @@
+"""Focused service pages. Parent keys also identify the existing request choices."""
+SPECIALTIES = [
+    dict(parent='automatic-doors', slug='openers', name='Automatic door openers',
+         title='Automatic Door Opener Installation & Repair in Toronto',
+         desc='Plan a push-button opener for a swing door or request operator repairs for an accessible entrance in Toronto and the GTA.',
+         h1='Automatic door opener installation and repair',
+         intro='Adding a push button to a lobby door? Start with the route a visitor takes from the sidewalk to the inside of the building.',
+         question='Can a power operator work with a locked entrance?',
+         answer='Yes, when the lock, access controls and swing operator can work in sequence. On a controlled entrance the lock needs to release before the operator moves the door. UTS Service assesses the opening and the controls together.',
+         heading='What changes the scope of the work?',
+         items=[
+             ('Existing swing door', 'A dragging door puts extra load on an operator. We check the frame, pivots, available mounting space and power before recommending a retrofit.'),
+             ('Button location', 'A person approaching in a wheelchair needs room to reach the control and wait clear of the moving door. Include both the approach and the return route in the assessment.'),
+             ('Two sets of doors', 'In a vestibule, someone may clear the first door and still be unable to reach the next button. Identify the exact point where the person needs help.')],
+         faqs=[
+             ('The opener hums but the door stays shut. What should I do?', 'Keep visitors clear and arrange service. A lock that has not released can look like an operator failure. Report any sound or movement you already observed without forcing the door.'),
+             ('What information helps with an installation quote?', 'Tell us whether the entrance has one or two swinging doors, a card reader and an existing power operator. Include the location of any proposed controls and the hours when work is possible.')]),
+    dict(parent='door-repair', slug='closers-panic-bars', name='Door closers and panic bars',
+         title='Commercial Door Closer & Panic Bar Repair in Toronto',
+         desc='Request commercial door closer and panic bar repair in Toronto and the GTA for slamming entrances, sticking exit devices or doors that fail to latch.',
+         h1='Commercial door closer and panic bar repair',
+         intro='A door can open easily and still leave the building unsecured after someone walks through.',
+         question='Is it the closer or the exit device?',
+         answer='The closer controls the return swing. The panic bar releases the latch when someone pushes to exit. If the door reaches the frame but bounces back, UTS Service checks how the latch meets the strike as well as the closer and hinges.',
+         heading='What did the last person using the door notice?',
+         items=[
+             ('The door slams', 'Tell us whether the door races from fully open or accelerates just before it shuts. Mention any oil visible around the closer body.'),
+             ('The bar sticks', 'A push bar that binds or fails to release can compromise an exit. Follow the building’s emergency procedures immediately. Never tie the bar down or block the exit.'),
+             ('Only one door catches', 'On a pair of doors, identify the affected side as seen from inside. Changes in alignment on one leaf can affect how both doors secure.')],
+         faqs=[
+             ('Will a new closer fix a door that scrapes the threshold?', 'A closer cannot correct a sagging door. The technician can assess the hinges, pivots and frame clearance before quoting replacement hardware.'),
+             ('What if the exit door is also connected to an alarm?', 'Mention the alarm, card reader or monitored contact when booking. Arrange for an authorized building representative to coordinate any necessary testing.')]),
+    dict(parent='access-control', slug='intercoms', name='Apartment intercoms and buzzers', request='intercom',
+         title='Apartment Intercom & Buzzer Service in Toronto',
+         desc='Request apartment intercom and buzzer service for condos and rental buildings in Toronto and the GTA. Get help with directory, audio and door release faults.',
+         h1='Apartment intercom and buzzer service',
+         intro='A visitor finds the name, calls upstairs and speaks to the resident. The lobby door still will not open.',
+         question='Why can the call work when the door will not unlock?',
+         answer='The conversation and the command to unlock the entrance use different functions. A successful call confirms the audio connection. UTS Service can assess whether the release signal reaches the door and whether the locking hardware responds.',
+         heading='Narrow down a visitor entry problem',
+         items=[
+             ('One listing fails', 'If the issue began after a move, ask management to verify the directory entry and call destination privately. Report when the problem started.'),
+             ('Calls connect without audio', 'Note who cannot hear whom. One-way audio across several calls gives a technician different information from a single missed call.'),
+             ('Several entrances share a panel', 'Identify the panel used and the door the visitor expected to open. Note any similar reports from the garage or a second lobby.')],
+         faqs=[
+             ('Residents can enter with a fob. Is the intercom still at fault?', 'It could be. A working fob shows the door released for that credential at that time. The intercom may send a separate release command. Report both observations.'),
+             ('Can we request a review of an older buzzer system?', 'Yes. Include the panel brand if known, approximate unit count and what you want to change. Leave resident names, phone numbers, entry codes and directory photos out of the form.')]),
+    dict(parent='access-control', slug='key-fobs', name='Key fob access control',
+         title='Key Fob Access Control Systems in Toronto & the GTA',
+         desc='Plan key fob access for a condo, apartment building or office in Toronto and the GTA. Request reader installation, credential management or a takeover review.',
+         h1='Key fob access control systems',
+         intro='Give residents, staff and contractors access to the doors they need during the hours they need them.',
+         question='What does a building need for key fob entry?',
+         answer='A reader identifies the credential. A controller checks access permissions and signals the door hardware to release. UTS Service plans reader locations, installs access control and helps building managers issue and cancel credentials.',
+         heading='Plan permissions before ordering fobs',
+         items=[
+             ('Map shared doors', 'List each entrance once. A resident might need the lobby and bicycle room while a delivery contractor only needs the receiving entrance.'),
+             ('Set access hours', 'Identify doors with different weekday, weekend or holiday schedules. Assign someone to approve temporary changes and review expiry dates.'),
+             ('Plan a changeover', 'Before switching providers, confirm who controls the system records and whether the existing credentials and readers are compatible with the proposed setup.')],
+         faqs=[
+             ('Can we keep our current fobs when adding another reader?', 'Possibly. The reader must support the credential technology and the controller must recognize the format. Provide equipment models if known. Keep credential numbers private.'),
+             ('A resident lost a fob. What should management do first?', 'Use your authorized process to identify and disable the lost credential promptly. Confirm the change reached the relevant doors and record the replacement separately.')]),
+    dict(parent='glass', slug='storefront-replacement', name='Storefront glass replacement',
+         title='Storefront Glass Replacement in Toronto & the GTA',
+         desc='Request replacement glass for a Toronto or GTA retail entrance. Identify damaged door glass, fixed storefront panels and framing concerns for a quote.',
+         h1='Storefront glass replacement',
+         intro='Keep people clear of cracked or loose glass. Call for 24/7 emergency service if the opening is unsafe or cannot be secured.',
+         question='Can we replace one pane and keep the storefront?',
+         answer='Often, a single pane can be replaced when the surrounding frame and supports are sound. UTS Service assesses the location, glazing requirements and frame condition before confirming what needs to be ordered.',
+         heading='Which part of the storefront is damaged?',
+         items=[
+             ('Glass in a moving door', 'Report any change in how the door hangs or closes since the impact. Avoid operating a damaged door to demonstrate the problem.'),
+             ('Fixed display panel', 'Describe its location relative to the entrance. Existing drawings or glazing records can help identify tint, finish or an insulated unit.'),
+             ('Glass above the door', 'An overhead panel is called a transom. Keep the area below clear and advise us about any canopy or sign that may affect safe access.')],
+         faqs=[
+             ('Should I send measurements for a replacement pane?', 'Use an existing drawing if available. The visible glass size alone does not establish the order size. A professional should verify dimensions and glass specifications on site.'),
+             ('What if the frame moved during the impact?', 'Include storefront repair in the request. A shifted frame may need correction before the replacement pane can be sized and fitted.')]),
+    dict(parent='locksmith', slug='master-key-systems', name='Master key systems',
+         title='Commercial Master Key Systems in Toronto & the GTA',
+         desc='Plan a master key system for offices, condos or apartment buildings in Toronto and the GTA. Discuss rekeying, staff access and future tenant changes.',
+         h1='Commercial master key systems',
+         intro='Start with the people who need access and the doors they are responsible for.',
+         question='How does a master key system work?',
+         answer='A cylinder can accept an individual key and an authorized master key. For example, two tenants can each have a different suite key while a building manager holds one key that operates both. UTS Service plans those relationships and checks which locks can be rekeyed.',
+         heading='Three decisions for a building manager',
+         items=[
+             ('Group doors by role', 'Separate tenant areas, common rooms and staff spaces. A maintenance team may need several mechanical rooms without needing access to tenant offices.'),
+             ('Allow for turnover', 'Identify suites that change hands often. Plan how a single lock can be rekeyed while retaining authorized management access where the system allows.'),
+             ('Control key issue', 'Decide who approves copies, records each handover and follows up on returns. Keep the detailed key register in a secure location.')],
+         faqs=[
+             ('Is a master key the same as having all doors keyed alike?', 'No. Keyed-alike locks share the same operating key. A master key system allows individual doors or groups to have different keys while a designated key works across the group.'),
+             ('What if a master key is missing?', 'Notify the authorized building contact immediately. Review which openings the missing key operates and discuss rekeying with a commercial locksmith. Never submit key codes, key photos or an access chart through the public form.')]),
+]
+
+for page in SPECIALTIES:
+    page['path'] = 'services/{parent}/{slug}/'.format(**page)

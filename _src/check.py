@@ -1,4 +1,5 @@
 """Run from the repository root with Python 3.9+ after building."""
+from specialties import SPECIALTIES
 import json, re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -53,9 +54,23 @@ for url in urls:
         assert 'Service' in types
     if re.search('/knowledge-centre/[^/]+/$',url):
         assert 'TechArticle' in types
+# Specialist pages reuse their parent form choice unless they have a dedicated option.
+assert len({d['path'] for d in SPECIALTIES}) == 6
+for d in SPECIALTIES:
+    path = d['path']
+    assert base+path in urls
+    page = Path(path,'index.html').read_text()
+    assert 'contact/?service='+d.get('request', d['parent'])+'#request' in page
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',page)[1])['@graph']
+    service, = [n for n in graph if n['@type']=='Service']
+    assert service['url'] == base+path
+    for source in ['services/', 'services/'+d['parent']+'/']:
+        assert any(src==base+source and dest.path=='/'+path for src,dest in links), path
+    for ref in ['llms.txt','llms-full.txt']:
+        assert base+path in Path(ref).read_text()
 # Each service must be discoverable without JavaScript and selectable on both forms.
 services = {u[len(base+'services/'):].strip('/') for u in urls
-            if u.startswith(base+'services/') and u != base+'services/'}
+            if u.startswith(base+'services/') and u[len(base):].count('/') == 2}
 for path in ['index.html', 'services/index.html', 'contact/index.html']:
     html = Path(path).read_text()
     content = html.split('<main ',1)[1].split('</main>')[0]
