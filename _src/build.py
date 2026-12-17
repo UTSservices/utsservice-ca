@@ -6,6 +6,7 @@ Two switches matter at launch:
   INDEXABLE False while this is a preview, True the day it becomes the real site
 """
 import os, json, html
+from articles import ARTICLES, GROUPED
 from specialties import SPECIALTIES
 from commercial import EXTRA, GROUPS, SUMMARY, RELATED, FIELD_GUIDES
 from resources import MAINTENANCE, GUIDES, AREA_NOTES
@@ -500,6 +501,7 @@ def build_specialties():
         trail = [('Home', ''), ('Services', 'services/'), (parent['name'], parent_path), (d['name'], path)]
         guide = 'storefront' if key == 'glass' else key
         links = [(parent['name'], parent_path, svc_blurb[key]), guide_link(guide)]
+        links.extend(reading(path[len('services/'):-1]))
         links.extend(link for link in specialty_links(key) if link[1] != path)
         if key == 'glass':
             links.append(('Storefront repair', 'services/storefront/', 'For damage involving the frame or entrance.'))
@@ -550,7 +552,7 @@ def service_content(rel, s, trail):
                  'If residents have already reported trouble at the same entrance, include that detail. The reader and intercom may share door release hardware.'),
                 ('Request intercom service', 'contact/?service=intercom#request',
                  'If both parties can talk but the door stays locked, identify the entrance and describe what happens when the resident presses release. Leave out names, codes and suite numbers.')]) + '</div>')
-    related = specialty_links('glass' if key == 'storefront' else key) + related
+    related = reading(key) + specialty_links('glass' if key == 'storefront' else key) + related
     return hero(rel, trail, s['name'], s['h1'], s['lede']) + main(
         answer(s['answer'], q=s['q']), *content,
         linkrow(rel, 'Related services', 'You may also need.', related + [('All services','services/','Explore the full range')]),
@@ -561,17 +563,34 @@ def guide_link(key):
     slug, title, intro, _ = GUIDES[key]
     return title, CENTRE + slug + '/', intro
 
+def reading(service=None, group=None):
+    return [(title, CENTRE + slug + '/', intro)
+            for slug, (topic, target, title, intro, _) in ARTICLES.items()
+            if service in (None, target) and group in (None, topic)]
+
+
 def knowledge():
     trail = [('Home', ''), ('Knowledge centre', CENTRE)]
     shell(CENTRE, 'Commercial Building Service Guides | UTS Service',
           'Practical guides to storefront damage, glass, CCTV, gate faults, door hardware, locks and preventive maintenance for building managers.',
           hero('../', trail, 'Knowledge centre', 'Building service guides',
                'Observe a fault safely, record the details and decide when to call.') +
-          main(linkrow('../', 'Field guides', 'Choose a guide for your project.',
+          main(*(linkrow('../', 'Property management', group, reading(group=group)) for group in GROUPED),
+               linkrow('../', 'Field guides', 'Choose a guide for your project.',
                        [guide_link(k) for k in GUIDES]), cta('../')), [crumbs_ld(trail)])
-    for key, (slug, title, intro, sections) in GUIDES.items():
+    entries = [(k, slug, title, intro, parts, []) for k,(slug,title,intro,parts) in GUIDES.items()]
+    entries.extend((service, slug, title, intro, parts[:-1], parts[-1:])
+                   for slug, (_,service,title,intro,parts) in ARTICLES.items())
+    for target, slug, title, intro, sections, questions in entries:
+        emergency = target == 'emergency'
+        key = 'door-repair' if emergency else target.split('/')[0]
+        destination = 'services/' + target + '/'
+        name = next((d['name'] for d in SPECIALTIES if d['path'] == destination), SVC[key]['name'])
+        if emergency:
+            name, destination = 'Commercial door repair', 'services/door-repair/'
+
         path = CENTRE + slug + '/'
-        crumbs = trail + [(SVC[key]['name'], path)]
+        crumbs = trail + [(title, path)]
         article = {"@type":"TechArticle", "@id":BASE+'/'+path+'#article',
                    "headline":title, "description":intro, "inLanguage":"en-CA",
                    "mainEntityOfPage":{"@id":BASE+'/'+path+'#webpage'},
@@ -579,12 +598,12 @@ def knowledge():
                    "image":BASE+'/assets/'+SVC[key]['img']+'.jpg'}
         shell(path, title+' | UTS Service', intro,
               hero('../../', crumbs, 'Technical guide', title, intro) +
-              main('<article>', *(answer(body, 'Step %d' % n, heading)
-                   for n,(heading,body) in enumerate(sections,1)), '</article>',
+              main('<article>', *(answer(body, ('Part' if questions else 'Step') + ' %d' % n, heading)
+                   for n,(heading,body) in enumerate(sections,1)), '</article>', faq(questions, 'Common question') if questions else '',
                    linkrow('../../', 'Next steps', 'Find the right service.', [
-                       (SVC[key]['name'], 'services/'+key+'/', svc_blurb[key]),
+                       (name, destination, svc_blurb[key]),
                        ('24/7 emergency service','emergency-service/','For urgent door, lock or access problems'),
-                       ('Knowledge centre',CENTRE,'Browse all guides')])),
+                       ('Knowledge centre',CENTRE,'Browse all guides')]), cta('../../', 'Need help at your building?', 'Request service in Toronto and the GTA. For 24/7 emergency service, call us directly.') if questions else ''),
               [crumbs_ld(crumbs), article], og='assets/'+SVC[key]['img']+'.jpg')
 
 def build():
@@ -717,7 +736,7 @@ def build():
                   ('Access system down', 'Readers dead, fobs rejected, doors not releasing.'),
                   ('After a break-in', 'Doors and locks secured, then repaired properly.'),
                   ('Lost master key', 'The affected locks rekeyed so the lost key is useless.')], cols=3),
-              faq(em_faqs),
+              faq(em_faqs), linkrow(rel, 'Knowledge centre', 'After hours', reading('emergency')),
               linkrow(rel, 'Stop the next one', 'Most emergencies start as small problems.', [('Building Program', 'building-program/', 'Scheduled checks and a priority line'), ('Door repair', 'services/door-repair/', 'Fix it before it fails'), ('Automatic doors', 'services/automatic-doors/', 'Regular service')]),
               cta(rel, 'Call now: ' + PHONE, 'Or send the details through the request form and we will call you back.')),
           [crumbs_ld(T), svc_ld('Emergency locksmith and door service', p, 'Emergency door, lock and access control service for buildings across the GTA.')])
@@ -803,7 +822,7 @@ def build():
     L += ['- [%s](%s/industries/%s/): %s' % (i['name'], BASE, i['slug'], i['answer']) for i in INDUSTRIES]
     L += ['', '## Service areas'] + ['- [%s](%s/service-areas/%s/): %s' % (r[1], BASE, r[0], ', '.join(r[2])) for r in REGIONS]
     guides = ['', '## Knowledge centre', '- [All guides](%s/knowledge-centre/)' % BASE]
-    guides += ['- [%s](%s/%s)' % (title, BASE, path) for title,path,_ in map(guide_link, GUIDES)]
+    guides += ['- [%s](%s/%s)' % (title, BASE, path) for title,path,_ in list(map(guide_link, GUIDES)) + reading()]
     specialties = ['', '## Specialized services'] + [
         '- [%s](%s/%s): %s' % (d['h1'], BASE, d['path'], d['desc']) for d in SPECIALTIES]
     L += specialties
