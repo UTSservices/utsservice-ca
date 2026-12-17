@@ -1,6 +1,9 @@
 {
   "trailingSlash": true,
   "cleanUrls": true,
+  "redirects": [
+    {"source": "/our-services/", "destination": "/services/", "permanent": true}
+  ],
   "headers": [
     {
       "source": "/_src/(.*)",
