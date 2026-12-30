@@ -354,6 +354,8 @@ A cylinder can accept an individual key and an authorized master key. For exampl
 - [How to prepare a door hardware list for a quote](https://www.utsservice.ca/knowledge-centre/door-hardware-schedule/)
 - [How to describe a useful CCTV view](https://www.utsservice.ca/knowledge-centre/camera-view-planning/)
 - [What to record after a parking barrier fault](https://www.utsservice.ca/knowledge-centre/parking-gate-service-log/)
+- [Why won't my automatic door close?](https://www.utsservice.ca/knowledge-centre/automatic-door-wont-close/)
+- [Automatic door push button only works sometimes](https://www.utsservice.ca/knowledge-centre/automatic-door-push-button/)
 - [Should you repair or replace a commercial door?](https://www.utsservice.ca/knowledge-centre/repair-or-replace/)
 - [Why is an automatic door slow to open?](https://www.utsservice.ca/knowledge-centre/slow-automatic-door/)
 - [Planning an accessible entrance in Ontario](https://www.utsservice.ca/knowledge-centre/accessible-entrance-plan/)

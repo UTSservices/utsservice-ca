@@ -2,6 +2,18 @@
 
 GROUPED = {
 'Doors and accessibility': """
+automatic-door-wont-close|automatic-doors|Why won't my automatic door close?
+If your automatic door stays open unless someone pulls it shut, don’t force it. Here’s what to report for commercial door repair in Toronto and the GTA.
+Does it stay wide open or start to close?|For a powered lobby or storefront door, describe what staff saw during normal use. If the door stays open after everyone has passed, a presence sensor may still be detecting something, or the operator may be set to hold the door open. If it starts to close and then reopens, an obstruction or a sensor detecting movement nearby could explain the reversal.
+Could the motor or gears be damaged?|If the door opens but won’t close on its own, mention any grinding or slipping and where the door stops. A technician can check the arm and gearbox on a powered swing door or the drive belt on an automatic sliding door. Worn gears or a damaged drive can interrupt closing. Motor repair or replacement may be an option once the technician rules out a control fault or resistance to movement. Manual door closers and residential garage or patio doors need a different assessment.
+When should we call for service?|Request service as soon as the door stops closing reliably. If the building cannot be secured, movement is unsafe or an exit is affected, call 647-676-4408 for urgent service. Keep people clear of the door, leave exits unobstructed and follow the building’s emergency plan. Never bypass a sensor or adjust the operator. Call 911 for immediate danger.
+
+automatic-door-push-button|automatic-doors/openers|Automatic door push button only works sometimes
+Does the push plate work only in one spot, or do you have to hold it for more than a second? Here’s when to call for opener repair in Toronto and the GTA.
+Where does the button respond?|If only one corner of the “Push to Open” plate works, tell the technician which corner and which side of the entrance. A worn switch behind the plate may need replacement. A loose plate or a wiring fault can cause a similar problem. Use what visitors have already noticed. Don’t ask anyone to press harder or try to reproduce the fault.
+Do you have to hold it, or does the door open late?|“I have to hold the button down” tells a technician something different from “I can let go and the door opens a moment later.” At a secured condo entrance, a pause after a brief press may be the time it takes for the lock to release. If the button misses a press, a technician can check the switch and wiring. For wireless buttons, the technician can also check the transmitter, receiver and battery if fitted.
+Should we wait until it stops working completely?|Request service when an ordinary press becomes unreliable. Someone who needs the powered entrance may be unable to use it even if staff know the right spot. Tell UTS which entrance is affected and whether the inside and outside buttons behave differently. Direct visitors to a safe accessible route where available and keep exits clear. If safe entry or exit is at risk, follow the building’s emergency plan and call 647-676-4408 for urgent door service. Call 911 for immediate danger.
+
 repair-or-replace|door-repair|Should you repair or replace a commercial door?
 A worn pivot can make a sound door scrape. Before ordering a new door, find out whether the panel, frame or supporting hardware has moved.
 Read the wear pattern|A fresh scrape at the bottom corner opposite the hinges can point to a sagging panel. A tight spot halfway up the frame after a cart impact suggests a different problem. Photograph the full opening and the contact point from a safe position.
