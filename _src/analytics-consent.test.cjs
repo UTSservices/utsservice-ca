@@ -39,6 +39,9 @@ test('opt-in sends one current pageview and future leads only',()=>{
   h.window.utsAnalyticsTrack('generate_lead',{uts_service:'automatic-doors'});
   assert.deepEqual(h.events(),['page_view','generate_lead']);
   assert.equal(h.stored.get('uts-analytics-consent-v1'),'allow');
+  const early=h.commands().findIndex(x=>x[0]==='set'&&x[1].send_page_view===false);
+  assert.ok(early>=0 && early<h.commands().findIndex(x=>x[0]==='js'));
+  assert.equal(h.commands()[early][1].allow_google_signals,false);
   const granted=h.commands().find(x=>x[0]==='consent'&&x[1]==='update')[2];
   assert.equal(granted.analytics_storage,'granted'); assert.equal(granted.ad_storage,'denied');
   assert.equal(granted.ad_user_data,'denied'); assert.equal(granted.ad_personalization,'denied');
@@ -74,4 +77,19 @@ test('event parameters exclude form PII and arbitrary event names',()=>{
  const ev=h.commands().filter(x=>x[0]==='event');
  assert.equal(ev.length,1);
  assert.deepEqual(JSON.parse(JSON.stringify(ev[0][2])),{uts_page:'/contact/',uts_referrer:'google',uts_service:'automatic-doors'});
+});
+
+test('the site does not queue raw events ahead of consent or tag configuration',()=>{
+  const h=harness();
+  const listeners={};
+  const document={referrer:'',querySelector:()=>({href:'https://www.utsservice.ca/contact/'}),
+    addEventListener:(key,fn)=>{listeners[key]=fn}};
+  vm.runInNewContext(fs.readFileSync('_src/visibility.js','utf8'),{window:h.window,document,URL});
+  listeners['uts:sent']({detail:['locksmith']});
+  assert.equal(h.window.dataLayer,undefined);
+  h.clicks['uts-privacy-allow']();
+  assert.deepEqual(h.events(),['page_view']);
+  listeners['uts:sent']({detail:['locksmith']});
+  assert.deepEqual(h.events(),['page_view','generate_lead']);
+  assert.ok(h.window.dataLayer.every(entry=>!entry.event));
 });

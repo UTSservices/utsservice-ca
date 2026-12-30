@@ -104,7 +104,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)r
   }catch(_){f.classList.add('err');st.innerHTML='That did not go through. Please call <a href="tel:+16476764408">+1 647-676-4408</a> or email <a href="mailto:Admin@utsservice.ca">Admin@utsservice.ca</a>.';btn.disabled=false;btn.textContent='Send request'}
 });})();
 
-// Keep preview events local. Only the production head initializes gtag.
+// Route events only through the consent gate. A raw dataLayer event can start Google’s automatic page view.
 (() => {
   const canonical = document.querySelector('link[rel=canonical]');
   if (!canonical) return;
@@ -118,10 +118,8 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)r
   const domain = Object.keys(hosts).find(d => host === d || host.endsWith('.' + d));
   const source = !host ? 'unknown' : host === location.hostname ? 'internal' : hosts[domain] || 'other';
   const emit = (event, services = []) => {
-    window.dataLayer = window.dataLayer || [];
     const params = {uts_page:page, uts_referrer:source};
     if (services.length) params.uts_service = services.length === 1 ? services[0] : services.includes('hardware-supply') && services.includes('hardware-installation') ? 'hardware-both' : 'multiple';
-    window.dataLayer.push({event, ...params});
     const name = event === 'uts_view' ? 'page_view' :
                  event === 'uts_request_success' ? 'generate_lead' : event;
     if (typeof window.utsAnalyticsTrack === 'function') window.utsAnalyticsTrack(name, params);

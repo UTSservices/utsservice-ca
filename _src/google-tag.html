@@ -17,14 +17,17 @@
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('consent','default',{...deniedAds,analytics_storage:'denied'});
     window.gtag('consent','update',{...deniedAds,analytics_storage:'granted'});
-    window.gtag('js',new Date());
-    window.gtag('config',id,{
+    // Apply these before tag initialization too, so only sendPage emits a view.
+    const settings = {
       send_page_view: false,
       allow_google_signals:false,
       allow_ad_personalization_signals:false,
       page_location:location.origin + location.pathname,
       page_referrer:document.referrer ? new URL(document.referrer).origin : ''
-    });
+    };
+    window.gtag('set',settings);
+    window.gtag('js',new Date());
+    window.gtag('config',id,settings);
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
