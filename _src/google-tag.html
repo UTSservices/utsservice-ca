@@ -1,23 +1,100 @@
 <script>
 (() => {
-  if (!['https://www.utsservice.ca', 'https://utsservice.ca'].includes(location.origin)) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  window.gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied',
-    ad_personalization: 'denied', analytics_storage: 'denied'
-  });
-  window.gtag('js', new Date());
   const id = 'G-FBTDJ3ZKVH';
-  // Send a single explicit page view with the same attribution as lead events.
-  window.gtag('config', id, {
-    send_page_view: false,
-    page_location: location.origin + location.pathname,
-    page_referrer: document.referrer ? new URL(document.referrer).origin : ''
-  });
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-  document.head.appendChild(tag);
+  const production = ['https://www.utsservice.ca', 'https://utsservice.ca'].includes(location.origin);
+  const storageKey = 'uts-analytics-consent-v1';
+  const deniedAds = {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  let preference = null, loaded = false, pageView = null, pageSent = false;
+  try { const v = localStorage.getItem(storageKey); if (v === 'allow' || v === 'deny') preference = v; } catch (_) {}
+  const enable = () => {
+    if (!production) return;
+    window['ga-disable-' + id] = false;
+    if (loaded) {
+      window.gtag('consent','update',{...deniedAds,analytics_storage:'granted'});
+      return;
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('consent','default',{...deniedAds,analytics_storage:'denied'});
+    window.gtag('consent','update',{...deniedAds,analytics_storage:'granted'});
+    window.gtag('js',new Date());
+    window.gtag('config',id,{
+      send_page_view: false,
+      allow_google_signals:false,
+      allow_ad_personalization_signals:false,
+      page_location:location.origin + location.pathname,
+      page_referrer:document.referrer ? new URL(document.referrer).origin : ''
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(tag);
+    loaded = true;
+  };
+  const sendPage = () => {
+    if (!production || preference !== 'allow' || !loaded || pageSent || pageView === null) return;
+    window.gtag('event','page_view',pageView);
+    pageSent = true;
+  };
+  // Only controlled event names and non-personal parameters may reach GA.
+  window.utsAnalyticsTrack = (name, params = {}) => {
+    const safe = {};
+    if (typeof params.uts_page === 'string' && /^\/[a-z0-9/-]*$/i.test(params.uts_page)) safe.uts_page = params.uts_page;
+    if (['chatgpt','gemini','perplexity','claude','copilot','google','bing','unknown','internal','other'].includes(params.uts_referrer)) safe.uts_referrer = params.uts_referrer;
+    if (['locksmith','access-control','door-repair','automatic-doors','maintenance','universal-washroom-automation','storefront','glass','cctv','barrier-arm-gates','hardware-supply','hardware-installation','hardware-both','fire-rated-doors','intercom','other','multiple'].includes(params.uts_service)) safe.uts_service = params.uts_service;
+    if (name === 'page_view') { pageView = safe; sendPage(); return; }
+    if (production && preference === 'allow' && loaded && ['generate_lead','uts_call_click','uts_email_click','uts_request_click'].includes(name)) window.gtag('event',name,safe);
+  };
+  const setPreference = value => {
+    preference = value;
+    try { localStorage.setItem(storageKey,value); } catch (_) {}
+    if (value === 'allow') { enable(); sendPage(); }
+    else if (loaded) {
+      window.gtag('consent','update',{...deniedAds,analytics_storage:'denied'});
+      window['ga-disable-' + id] = true;
+    }
+  };
+  if (preference === 'allow') enable();
+  const wire = () => {
+    const panel=document.getElementById('uts-privacy'), opener=document.getElementById('uts-privacy-open');
+    const allow=document.getElementById('uts-privacy-allow'), deny=document.getElementById('uts-privacy-deny'), close=document.getElementById('uts-privacy-close');
+    const info=document.getElementById('uts-privacy-info'), details=document.getElementById('uts-privacy-details');
+    if (!panel || !opener || !allow || !deny || !close || !info || !details) return;
+    const summary = document.getElementById('uts-privacy-summary');
+    let fromFooter = false;
+    const expand = show => {
+      details.hidden = !show;
+      info.setAttribute('aria-expanded', String(show));
+      info.textContent = show ? 'Less' : 'Details';
+    };
+    const hide = () => {
+      panel.hidden = true;
+      expand(false);
+      if (fromFooter) opener.focus({preventScroll:true});
+      fromFooter = false;
+    };
+    const choose = value => {setPreference(value);hide();};
+    opener.hidden = false;
+    panel.hidden = preference !== null;
+    // Keep the mobile service buttons and hero clear even when the notice wraps.
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--cookie-height', panel.offsetHeight + 'px');
+      }).observe(panel);
+    }
+    opener.addEventListener('click', () => {
+      fromFooter = true;
+      if (preference) summary.textContent = preference === 'allow' ? 'Analytics cookies are on.' : 'Analytics cookies are off.';
+      panel.hidden = false;
+      info.focus();
+    });
+    info.addEventListener('click', () => expand(details.hidden));
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+    allow.addEventListener('click',()=>choose('allow'));
+    deny.addEventListener('click',()=>choose('deny'));
+    close.addEventListener('click',hide);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);
+  else wire();
 })();
 </script>

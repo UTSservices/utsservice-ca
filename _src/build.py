@@ -370,6 +370,7 @@ def shell(path, title, desc, body, ld, extra_head='', scripts=('assets/site.js',
     <div><h2>Service areas</h2><ul>{area_links}</ul></div>
     <div><h2>Company</h2><ul><li><a href="{rel}about/">About</a></li><li><a href="{rel}knowledge-centre/">Knowledge centre</a></li><li><a href="{rel}faq/">FAQ</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{req}">Request service</a></li></ul></div>
     <p class="legal">© 2026 UTS Service. All rights reserved.</p>
+{rd("privacy-footer.html") if path != "404" else ""}
   </div>
 </footer>
 <div class="sticky-call">

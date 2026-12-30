@@ -4,25 +4,102 @@
 <meta charset="utf-8">
 <script>
 (() => {
-  if (!['https://www.utsservice.ca', 'https://utsservice.ca'].includes(location.origin)) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  window.gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied',
-    ad_personalization: 'denied', analytics_storage: 'denied'
-  });
-  window.gtag('js', new Date());
   const id = 'G-FBTDJ3ZKVH';
-  // Send a single explicit page view with the same attribution as lead events.
-  window.gtag('config', id, {
-    send_page_view: false,
-    page_location: location.origin + location.pathname,
-    page_referrer: document.referrer ? new URL(document.referrer).origin : ''
-  });
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-  document.head.appendChild(tag);
+  const production = ['https://www.utsservice.ca', 'https://utsservice.ca'].includes(location.origin);
+  const storageKey = 'uts-analytics-consent-v1';
+  const deniedAds = {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  let preference = null, loaded = false, pageView = null, pageSent = false;
+  try { const v = localStorage.getItem(storageKey); if (v === 'allow' || v === 'deny') preference = v; } catch (_) {}
+  const enable = () => {
+    if (!production) return;
+    window['ga-disable-' + id] = false;
+    if (loaded) {
+      window.gtag('consent','update',{...deniedAds,analytics_storage:'granted'});
+      return;
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('consent','default',{...deniedAds,analytics_storage:'denied'});
+    window.gtag('consent','update',{...deniedAds,analytics_storage:'granted'});
+    window.gtag('js',new Date());
+    window.gtag('config',id,{
+      send_page_view: false,
+      allow_google_signals:false,
+      allow_ad_personalization_signals:false,
+      page_location:location.origin + location.pathname,
+      page_referrer:document.referrer ? new URL(document.referrer).origin : ''
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(tag);
+    loaded = true;
+  };
+  const sendPage = () => {
+    if (!production || preference !== 'allow' || !loaded || pageSent || pageView === null) return;
+    window.gtag('event','page_view',pageView);
+    pageSent = true;
+  };
+  // Only controlled event names and non-personal parameters may reach GA.
+  window.utsAnalyticsTrack = (name, params = {}) => {
+    const safe = {};
+    if (typeof params.uts_page === 'string' && /^\/[a-z0-9/-]*$/i.test(params.uts_page)) safe.uts_page = params.uts_page;
+    if (['chatgpt','gemini','perplexity','claude','copilot','google','bing','unknown','internal','other'].includes(params.uts_referrer)) safe.uts_referrer = params.uts_referrer;
+    if (['locksmith','access-control','door-repair','automatic-doors','maintenance','universal-washroom-automation','storefront','glass','cctv','barrier-arm-gates','hardware-supply','hardware-installation','hardware-both','fire-rated-doors','intercom','other','multiple'].includes(params.uts_service)) safe.uts_service = params.uts_service;
+    if (name === 'page_view') { pageView = safe; sendPage(); return; }
+    if (production && preference === 'allow' && loaded && ['generate_lead','uts_call_click','uts_email_click','uts_request_click'].includes(name)) window.gtag('event',name,safe);
+  };
+  const setPreference = value => {
+    preference = value;
+    try { localStorage.setItem(storageKey,value); } catch (_) {}
+    if (value === 'allow') { enable(); sendPage(); }
+    else if (loaded) {
+      window.gtag('consent','update',{...deniedAds,analytics_storage:'denied'});
+      window['ga-disable-' + id] = true;
+    }
+  };
+  if (preference === 'allow') enable();
+  const wire = () => {
+    const panel=document.getElementById('uts-privacy'), opener=document.getElementById('uts-privacy-open');
+    const allow=document.getElementById('uts-privacy-allow'), deny=document.getElementById('uts-privacy-deny'), close=document.getElementById('uts-privacy-close');
+    const info=document.getElementById('uts-privacy-info'), details=document.getElementById('uts-privacy-details');
+    if (!panel || !opener || !allow || !deny || !close || !info || !details) return;
+    const summary = document.getElementById('uts-privacy-summary');
+    let fromFooter = false;
+    const expand = show => {
+      details.hidden = !show;
+      info.setAttribute('aria-expanded', String(show));
+      info.textContent = show ? 'Less' : 'Details';
+    };
+    const hide = () => {
+      panel.hidden = true;
+      expand(false);
+      if (fromFooter) opener.focus({preventScroll:true});
+      fromFooter = false;
+    };
+    const choose = value => {setPreference(value);hide();};
+    opener.hidden = false;
+    panel.hidden = preference !== null;
+    // Keep the mobile service buttons and hero clear even when the notice wraps.
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--cookie-height', panel.offsetHeight + 'px');
+      }).observe(panel);
+    }
+    opener.addEventListener('click', () => {
+      fromFooter = true;
+      if (preference) summary.textContent = preference === 'allow' ? 'Analytics cookies are on.' : 'Analytics cookies are off.';
+      panel.hidden = false;
+      info.focus();
+    });
+    info.addEventListener('click', () => expand(details.hidden));
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+    allow.addEventListener('click',()=>choose('allow'));
+    deny.addEventListener('click',()=>choose('deny'));
+    close.addEventListener('click',hide);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);
+  else wire();
 })();
 </script>
 
@@ -91,6 +168,28 @@
     <div><h2>Service areas</h2><ul><li><a href="../../service-areas/toronto/">Toronto</a></li><li><a href="../../service-areas/peel/">Peel Region</a></li><li><a href="../../service-areas/york/">York Region</a></li><li><a href="../../service-areas/durham/">Durham Region</a></li><li><a href="../../service-areas/halton/">Halton Region</a></li><li><a href="../../service-areas/southern-ontario/">Beyond the GTA</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="../../about/">About</a></li><li><a href="../../knowledge-centre/">Knowledge centre</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../contact/?service=universal-washroom-automation#request">Request service</a></li></ul></div>
     <p class="legal">© 2026 UTS Service. All rights reserved.</p>
+<button class="privacy-open" type="button" id="uts-privacy-open" aria-controls="uts-privacy" hidden>Cookie settings</button>
+<aside class="privacy-panel" id="uts-privacy" aria-label="Analytics cookies" hidden>
+  <div class="privacy-bar">
+    <div class="privacy-copy">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.5 11.5a5 5 0 0 1-5.6-4.2 5 5 0 0 1-4.3-4.8 9.5 9.5 0 1 0 9.9 9Z"/>
+        <path d="M8 9h.3M7.5 15h.3M13 12h.3M14 17h.3"/>
+      </svg>
+      <p id="uts-privacy-summary">Optional cookies help us measure site visits.</p>
+      <button type="button" id="uts-privacy-info" aria-expanded="false" aria-controls="uts-privacy-details">Details</button>
+      <p id="uts-privacy-details" hidden>Google Analytics measures page views, clicks and successful service requests. No ad tracking. Change your choice anytime in Cookie settings.</p>
+    </div>
+    <div class="privacy-actions">
+      <button type="button" id="uts-privacy-allow">Accept analytics</button>
+      <button type="button" id="uts-privacy-deny">Reject</button>
+    </div>
+    <button type="button" class="privacy-close" id="uts-privacy-close" aria-label="Close without changing cookie settings">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m4 4 10 10M4 14 14 4"/></svg>
+    </button>
+  </div>
+</aside>
+
   </div>
 </footer>
 <div class="sticky-call">

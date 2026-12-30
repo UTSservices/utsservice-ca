@@ -90,6 +90,7 @@ document.addEventListener('visibilitychange',()=>document.body.classList.toggle(
 /* service request form (Web3Forms) */
 (()=>{const f=document.getElementById('reqform');if(!f)return;const st=f.querySelector('[data-status]'),btn=f.querySelector('button[type=submit]'),orig=st.innerHTML;
 f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)return;
+  if (!['https://www.utsservice.ca','https://utsservice.ca'].includes(location.origin)) { st.textContent='Preview only: no service request was sent.'; return; }
   const d=new FormData(f);const svc=d.getAll('service');d.delete('service');d.set('services',svc.join(', ')||'Not specified');d.delete('botcheck');
   const n=new Date(),pad=x=>String(x).padStart(2,'0'),rnd=Array.from(crypto.getRandomValues(new Uint8Array(3)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
   const ref=pad(n.getMonth()+1)+pad(n.getDate())+'-'+pad(n.getHours())+pad(n.getMinutes())+pad(n.getSeconds())+'-'+rnd;
@@ -123,7 +124,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(f.botcheck.checked)r
     window.dataLayer.push({event, ...params});
     const name = event === 'uts_view' ? 'page_view' :
                  event === 'uts_request_success' ? 'generate_lead' : event;
-    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+    if (typeof window.utsAnalyticsTrack === 'function') window.utsAnalyticsTrack(name, params);
   };
   emit('uts_view');
   document.addEventListener('click', e => {

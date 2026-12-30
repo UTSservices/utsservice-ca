@@ -18,7 +18,7 @@
     window.dataLayer.push({event, ...params});
     const name = event === 'uts_view' ? 'page_view' :
                  event === 'uts_request_success' ? 'generate_lead' : event;
-    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+    if (typeof window.utsAnalyticsTrack === 'function') window.utsAnalyticsTrack(name, params);
   };
   emit('uts_view');
   document.addEventListener('click', e => {
