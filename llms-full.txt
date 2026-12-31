@@ -111,14 +111,14 @@ Questions:
 
 ### Door maintenance
 https://www.utsservice.ca/services/maintenance/
-Start with the busiest entrance, the accessible route and any door with repeat service calls. UTS Service can check the hardware and access equipment together. If a door is unsafe or will not secure, call for 24/7 emergency service instead of waiting for a scheduled visit.
+Start with the busiest entrance, the accessible route and any door with repeat service calls. The scope depends on your building. We discuss which doors and equipment to include before the visit. If a door is unsafe or will not secure, call for 24/7 emergency service instead of waiting for a scheduled visit.
 
 - Closing and latching: Check whether the door returns to its frame and catches without an extra pull.
-- Hinges and pivots: Look for wear and uneven clearances that can put pressure on the latch.
+- Hinges and pivots: Look for wear and uneven gaps between the door and frame.
 - Locks and strikes: Review binding keys and latches that scrape the strike.
-- Automatic entrances: Check operator movement and activation at the accessible entrance.
+- Automatic entrances: Check how the door moves and responds to the push button.
 - Controlled entry: Compare reader responses with what the lock and door actually do.
-- Recurring faults: Review previous calls by door so a seasonal problem is included in the visit.
+- Recurring faults: Review past service calls for patterns, such as a lobby door that sticks each winter.
 
 Questions:
 - Q: How often should we schedule door maintenance?
@@ -310,6 +310,8 @@ Yes, when the lock, access controls and swing operator can work in sequence. On 
 
 ### Door closers and panic bars
 The closer controls the return swing. The panic bar releases the latch when someone pushes to exit. If the door reaches the frame but bounces back, UTS Service checks how the latch meets the strike as well as the closer and hinges.
+- Q: What should I report about a slow closer?
+  A: Tell us if the door stops at the same point, if cold or wind makes a difference, or if it has started slamming. Mention any oil on the closer, door or floor. Keep people away from spills, leave the closer alone and don’t prop the door open. If this is an exit or fire door, or the entrance won’t secure, report it promptly under your building procedures and request service.
 - Q: Will a new closer fix a door that scrapes the threshold?
   A: A closer cannot correct a sagging door. The technician can assess the hinges, pivots and frame clearance before quoting replacement hardware.
 - Q: What if the exit door is also connected to an alarm?

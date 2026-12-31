@@ -2,22 +2,29 @@ MAINTENANCE = dict(
     slug='maintenance', name='Door maintenance', img='svc-repair',
     alt='Closer and hinge on a glass entrance door',
     title='Commercial Door Maintenance in Toronto and the GTA | UTS Service',
-    desc='Plan preventive maintenance for commercial doors, automatic operators, locks and readers with UTS Service in Toronto and the GTA.',
-    h1='Preventive maintenance for commercial doors',
+    desc='Talk to UTS Service about routine maintenance for commercial and apartment building doors, including automatic doors, closers, locks and storefronts.',
+    h1='Plan routine maintenance for your building’s doors',
+    hero_lede='For property managers looking after commercial and multi-residential buildings in Toronto and the GTA.',
     lede='Plan checks around the entrances your tenants, staff and visitors rely on most.',
     q='Which doors should we schedule first?',
-    answer='Start with the busiest entrance, the accessible route and any door with repeat service calls. UTS Service can check the hardware and access equipment together. If a door is unsafe or will not secure, call for 24/7 emergency service instead of waiting for a scheduled visit.',
+    answer='Start with the busiest entrance, the accessible route and any door with repeat service calls. The scope depends on your building. We discuss which doors and equipment to include before the visit. If a door is unsafe or will not secure, call for 24/7 emergency service instead of waiting for a scheduled visit.',
     do=[
         ('Closing and latching', 'Check whether the door returns to its frame and catches without an extra pull.'),
-        ('Hinges and pivots', 'Look for wear and uneven clearances that can put pressure on the latch.'),
+        ('Hinges and pivots', 'Look for wear and uneven gaps between the door and frame.'),
         ('Locks and strikes', 'Review binding keys and latches that scrape the strike.'),
-        ('Automatic entrances', 'Check operator movement and activation at the accessible entrance.'),
+        ('Automatic entrances', 'Check how the door moves and responds to the push button.'),
         ('Controlled entry', 'Compare reader responses with what the lock and door actually do.'),
-        ('Recurring faults', 'Review previous calls by door so a seasonal problem is included in the visit.')],
-    signs=['The closing speed changes with the weather', 'Staff have to pull a door shut', 'A push plate works intermittently', 'The same entrance keeps appearing in the repair log'],
+        ('Recurring faults', 'Review past service calls for patterns, such as a lobby door that sticks each winter.')],
+    signs=['The lobby door sticks in winter', 'Someone has to pull the automatic door closed',
+           'The accessible door button works only in one spot', 'The same entrance keeps appearing in the repair log'],
     faqs=[
         ('How often should we schedule door maintenance?', 'Use the equipment instructions, traffic level and repair history to plan visits. A busy lobby and a seldom-used storage door may need different schedules.'),
-        ('What should we prepare before a maintenance visit?', 'List each entrance by name, the symptoms and when they occur. Include the person who can authorize access and any restrictions on work hours.')])
+        ('What should we prepare before a maintenance visit?', 'List each entrance by name, the symptoms and when they occur. Include the person who can authorize access and any restrictions on work hours.')],
+    visit_faqs=[
+        ('Should we send access codes?', 'No. Give us the name of the person who can arrange access. Leave out passwords, fob codes and key codes.'),
+        ('Can we include several buildings?', 'Yes. Include each address and list the entrances you want us to look at there.'),
+        ('Can maintenance prevent every breakdown?', 'No. A visit may reveal wear or a recurring fault, but equipment can still fail.'),
+        ('Which problems should we report right away?', 'If the building cannot be secured, a door moves unpredictably or an exit is affected, don’t wait for a routine visit. Keep people clear, follow building procedures and call 647-676-4408 for service. Call 911 if there is immediate danger.')])
 
 # Each guide links to the corresponding service and vice versa.
 GUIDES = {

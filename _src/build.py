@@ -6,7 +6,7 @@ Two switches matter at launch:
   INDEXABLE False while this is a preview, True the day it becomes the real site
 """
 import os, json, html
-from articles import ARTICLES, GROUPED
+from articles import ARTICLES, CALL_NOTES, GROUPED
 from specialties import SPECIALTIES
 from commercial import EXTRA, GROUPS, SUMMARY, RELATED, FIELD_GUIDES
 from resources import MAINTENANCE, GUIDES, AREA_NOTES
@@ -167,7 +167,10 @@ SERVICES = [
       ('Sensors and safety checks', 'We check sensor response and door movement. Report unexpected contact immediately and keep people clear.'),
       ('Repairs', "Doors that stick, shudder or stop are diagnosed and fixed."),
       ('Scheduled maintenance', 'Regular visits that catch wear before the door fails.')],
-  signs=['Doors that open slowly, partly or not at all', "Doors that don't sense people", 'Doors that close too fast', "An entrance that isn't accessible", 'A door that is noisy or shudders'],
+  signs=['The door opens on its own, but someone has to push or pull it closed.', 'The door stays open after everyone has gone through.',
+         'Doors that open slowly, partly or not at all', "Doors that don't sense people", 'Doors that close too fast', "An entrance that isn't accessible", 'A door that is noisy or shudders'],
+  visit_faqs=[('Our automatic door opens but we have to close it by hand. What could it be?',
+         'The door isn’t finishing its normal cycle. The gearbox, drive, motor or controls may be involved, or the door may be meeting resistance. An on-site evaluation is needed. Please don’t make closing it by hand part of the routine. Keep people clear, follow building procedures and request service. Tell us whether the door swings or slides, how far it moves, whether you hear any new noise and whether it locks.')],
   faqs=[('Can an existing door be made automatic?', 'Often, yes. A swing door operator can be fitted to many existing doors, with a push button or sensor to trigger it. We check the door, frame and power supply first to confirm it will work.'),
         ('Sliding or swing: which automatic door do I need?', 'Sliding doors suit wide entrances with constant traffic, like lobbies and storefronts. A swing operator may suit an existing door if the frame, approach and swing clearance allow it.'),
         ('Do automatic doors need regular service?', 'Yes. Sensors, motors and safety features wear with use. Scheduled checks can identify wear and changes in door movement.'),
@@ -506,9 +509,12 @@ def build_specialties():
         links.extend(link for link in specialty_links(key) if link[1] != path)
         if key == 'glass':
             links.append(('Storefront repair', 'services/storefront/', 'For damage involving the frame or entrance.'))
+        if d['slug'] == 'closers-panic-bars':
+            links.extend([article_link('closer-selection'), (*service_link('maintenance'), svc_blurb['maintenance'])])
         body = hero(rel, trail, 'Toronto and the GTA', d['h1'], d['intro']) + main(
             answer(d['answer'], q=d['question']),
             cards('Site details', d['heading'], d['items']),
+            answer(d['extra_answer'][1], 'Manual door closers', d['extra_answer'][0]) if 'extra_answer' in d else '',
             faq(d['faqs']),
             linkrow(rel, 'Related resources', 'More help for your building', links),
             cta(rel, 'Request service', 'Include your site address and the affected entrance. For 24/7 emergency service, call us.'))
@@ -533,10 +539,13 @@ def service_content(rel, s, trail):
         preparation = checklist('Your request', 'Details to include.', s['signs'], aside)
         content = [overview, preparation, faq(s['faqs'])]
     else:
-        content = [cards('What we do', 'What is included.', s['do']),
+        heading = 'What a visit can look at' if key == 'maintenance' else 'What is included.'
+        content = [cards('What we do', heading, s['do']),
                    checklist('When to call', 'Signs it is time to call us.', s['signs'], pic(rel, s)),
-                   steps(rel), faq(s['faqs']),
+                   steps(rel), faq(s.get('visit_faqs', []) + s['faqs']),
                    linkrow(rel, 'Knowledge centre', 'Before a service visit.', [guide_link(key)])]
+    if key == 'maintenance':
+        content.insert(2, answer('Start with the building address. For each entrance, describe the problem and when it happens. Include an access contact and any limits on work hours.', 'Your request', 'Getting started'))
     if key == 'automatic-doors':
         content.insert(1, cards('Accessible entrances', 'Choosing controls for an existing entrance', [
             ('Push plate', 'A visitor presses a control to request opening. Can someone reach it from the approach without moving into the swing path?'),
@@ -553,8 +562,11 @@ def service_content(rel, s, trail):
                  'If residents have already reported trouble at the same entrance, include that detail. The reader and intercom may share door release hardware.'),
                 ('Request intercom service', 'contact/?service=intercom#request',
                  'If both parties can talk but the door stays locked, identify the entrance and describe what happens when the resident presses release. Leave out names, codes and suite numbers.')]) + '</div>')
-    related = reading(key) + specialty_links('glass' if key == 'storefront' else key) + related
-    return hero(rel, trail, s['name'], s['h1'], s['lede']) + main(
+    guides = reading(key)
+    if key == 'automatic-doors':
+        guides.append(article_link('automatic-door-push-button'))
+    related = guides + specialty_links('glass' if key == 'storefront' else key) + related
+    return hero(rel, trail, s['name'], s['h1'], s.get('hero_lede', s['lede'])) + main(
         answer(s['answer'], q=s['q']), *content,
         linkrow(rel, 'Related services', 'You may also need.', related + [('All services','services/','Explore the full range')]),
         cta(rel, 'Request a hardware quote.' if key == 'hardware-supply' else 'Tell us what you need.'))
@@ -562,6 +574,10 @@ def service_content(rel, s, trail):
 
 def guide_link(key):
     slug, title, intro, _ = GUIDES[key]
+    return title, CENTRE + slug + '/', intro
+
+def article_link(slug):
+    _, _, title, intro, _ = ARTICLES[slug]
     return title, CENTRE + slug + '/', intro
 
 def reading(service=None, group=None):
@@ -618,14 +634,24 @@ def knowledge():
                    "mainEntityOfPage":{"@id":BASE+'/'+path+'#webpage'},
                    "author":{"@id":BUSINESS["@id"]}, "publisher":{"@id":BUSINESS["@id"]},
                    "image":BASE+'/assets/'+SVC[key]['img']+'.jpg'}
+        notes, more = '', []
+        if slug in CALL_NOTES:
+            heading, items, question = CALL_NOTES[slug]
+            notes = cards('Service request', heading, items)
+            if slug == 'automatic-door-wont-close':
+                notes += answer('Observe from a clear spot during normal use. Never stand in the doorway to test a sensor or push a powered door through its travel.', 'Safe observation')
+            questions = questions + [question]
+            more.append(guide_link('automatic-doors'))
+            if slug == 'automatic-door-wont-close':
+                more.append((*service_link('maintenance'), svc_blurb['maintenance']))
         shell(path, title+' | UTS Service', intro,
               hero('../../', crumbs, 'Technical guide', title, intro) +
               main('<article>', *(answer(body, ('Part' if questions else 'Step') + ' %d' % n, heading)
-                   for n,(heading,body) in enumerate(sections,1)), '</article>', faq(questions, 'Common question') if questions else '',
+                   for n,(heading,body) in enumerate(sections,1)), notes, '</article>', faq(questions, 'Common questions' if notes else 'Common question') if questions else '',
                    linkrow('../../', 'Next steps', 'Find the right service.', [
                        (name, destination, svc_blurb[key]),
                        ('24/7 emergency service','emergency-service/','For urgent door, lock or access problems'),
-                       ('Knowledge centre',CENTRE,'Browse all guides')]), cta('../../', 'Need help at your building?', 'Request service in Toronto and the GTA. For 24/7 emergency service, call us directly.') if questions else ''),
+                       ('Knowledge centre',CENTRE,'Browse all guides')] + more), cta('../../', 'Need help at your building?', 'Request service in Toronto and the GTA. For 24/7 emergency service, call us directly.') if questions else ''),
               [crumbs_ld(crumbs), article], og='assets/'+SVC[key]['img']+'.jpg')
 
 def build():

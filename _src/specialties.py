@@ -27,7 +27,10 @@ SPECIALTIES = [
              ('The door slams', 'Tell us whether the door races from fully open or accelerates just before it shuts. Mention any oil visible around the closer body.'),
              ('The bar sticks', 'A push bar that binds or fails to release can compromise an exit. Follow the building’s emergency procedures immediately. Never tie the bar down or block the exit.'),
              ('Only one door catches', 'On a pair of doors, identify the affected side as seen from inside. Changes in alignment on one leaf can affect how both doors secure.')],
+         extra_answer=('The door closes too slowly or stays open',
+                       'A manual closer should return the door to the frame at a controlled speed. If the door drifts, stops short or stays open, a technician can assess the closer for wear or an adjustment issue and check for binding hinges, wind pressure or a loose arm.'),
          faqs=[
+             ('What should I report about a slow closer?', 'Tell us if the door stops at the same point, if cold or wind makes a difference, or if it has started slamming. Mention any oil on the closer, door or floor. Keep people away from spills, leave the closer alone and don’t prop the door open. If this is an exit or fire door, or the entrance won’t secure, report it promptly under your building procedures and request service.'),
              ('Will a new closer fix a door that scrapes the threshold?', 'A closer cannot correct a sagging door. The technician can assess the hinges, pivots and frame clearance before quoting replacement hardware.'),
              ('What if the exit door is also connected to an alarm?', 'Mention the alarm, card reader or monitored contact when booking. Arrange for an authorized building representative to coordinate any necessary testing.')]),
     dict(parent='access-control', slug='intercoms', name='Apartment intercoms and buzzers', request='intercom',

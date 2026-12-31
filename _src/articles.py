@@ -134,3 +134,28 @@ for group, entries in GROUPED.items():
         slug, service, title = header.split('|')
         assert slug not in ARTICLES and len(parts) == 3
         ARTICLES[slug] = (group, service, title, intro, [tuple(p.split('|')) for p in parts])
+
+
+# Additional call preparation for existing guides. Keep directory summaries unchanged.
+CALL_NOTES = {
+    'automatic-door-wont-close': (
+        'What to have ready when you call',
+        [('Which entrance?', 'Name the entrance and tell us whether the door swings or slides.'),
+         ('Where does it stop?', 'Does it stay fully open, stop partway or start to close and then reverse?'),
+         ('Any new sounds?', 'Mention any grinding, slipping or new noise as the door moves.'),
+         ('What’s near the doorway?', 'Mention any cart, sign, display or mat close to the opening.'),
+         ('When does it happen?', 'Tell us when you first noticed it and how often it happens.'),
+         ('Can people exit normally?', 'Tell us if anyone has difficulty leaving or if the building cannot be secured.')],
+        ('Can you tell what is wrong over the phone?',
+         'No. A worn gearbox, a drive or motor problem, a control fault and a sensor detecting something nearby can look alike. A technician needs to assess the door on site.')),
+    'automatic-door-push-button': (
+        'Match what you see to what you tell us',
+        [('Only one spot works', 'Which corner or edge responds? Is the plate inside or outside?'),
+         ('The button needs a long press', 'Roughly how long do visitors hold it down? Does it happen every time?'),
+         ('Only one button works', 'Tell us whether the inside or outside button still opens the door.'),
+         ('The plate is loose or cracked', 'When did you notice the damage? Mention any bump or impact and when it happened.'),
+         ('A touchless switch misses a wave', 'Does it miss every wave or just some of them?'),
+         ('What needs checking?', 'A worn switch, wiring or another fault could be involved. The button and door need to be assessed together.')],
+        ('Can we put up a “press harder” sign?',
+         'Please don’t. Some visitors depend on the button to enter independently. Direct them to another accessible entrance if one is available, ask staff to offer help and request service.')),
+}
